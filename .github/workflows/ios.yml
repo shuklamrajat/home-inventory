@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write   # only to push the proof to the ios-proof branch
 
 concurrency:
   group: ios-${{ github.ref }}
@@ -112,6 +112,38 @@ jobs:
       - name: Summary
         if: always()
         run: cat out/ios/summary.txt >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+
+      - name: Save the proof to the ios-proof branch
+        if: always()
+        env:
+          DEST_DIR: run-${{ github.run_number }}/${{ env.APP_NAME }}/${{ matrix.device }}
+          REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+        run: |
+          [ -d out/ios ] || { echo "nothing to save"; exit 0; }
+          dest=$(mktemp -d)
+          if ! git clone -q --depth 1 --branch ios-proof "$REMOTE" "$dest" 2>/dev/null; then
+            git init -q "$dest"
+            git -C "$dest" checkout -q --orphan ios-proof
+            git -C "$dest" remote add origin "$REMOTE"
+          fi
+          d="$dest/$DEST_DIR"
+          mkdir -p "$d"
+          cp out/ios/summary.txt out/ios/*.log "$d"/ 2>/dev/null || true
+          cp -r out/ios/files out/ios/crash "$d"/ 2>/dev/null || true
+          # Stills, and the videos when they are small enough for git.
+          if [ -d out/ios/shots ]; then
+            (cd out/ios && find shots \( -name '*.png' -o -name '*.mp4' \) -size -40M) | while read -r f; do
+              mkdir -p "$d/$(dirname "$f")"; cp "out/ios/$f" "$d/$f"
+            done
+          fi
+          git -C "$dest" add -A
+          git -C "$dest" -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "iOS proof $DEST_DIR"
+          for i in 1 2 3 4 5 6; do
+            git -C "$dest" pull -q --rebase origin ios-proof 2>/dev/null || true
+            git -C "$dest" push -q origin HEAD:ios-proof && exit 0
+            sleep $((i * 5))
+          done
+          echo "::warning::could not push the proof"
 
       - name: Keep the proof
         if: always()

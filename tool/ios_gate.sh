@@ -23,6 +23,8 @@
 # Exit codes, also written to $out/status: 0 all passed, 1 something failed.
 # Usage: tool/ios_gate.sh <app dir> <bundle id> <simulator udid> <out dir> <label>
 set -uo pipefail
+# macOS has no GNU timeout: perl's alarm does the same job.
+limit() { local secs=$1; shift; perl -e 'alarm shift; exec @ARGV or die "exec: $!"' "$secs" "$@"; }
 app=$1 bundle=$2 udid=$3 out=$4 label=$5
 rm -rf "$out"
 mkdir -p "$out"
@@ -80,7 +82,7 @@ for t in "$app"/integration_test/*_test.dart; do
   ) &
   shots=$!
   start=$(date +%s)
-  (cd "$app" && timeout 1200 flutter test "integration_test/$name.dart" -d "$udid" --reporter expanded \
+  (cd "$app" && limit 1200 flutter test "integration_test/$name.dart" -d "$udid" --reporter expanded \
     --dart-define=ARTIFACT_DIR="$art" \
     --dart-define=ADMOB_BANNER_ID=ca-app-pub-0000000000000000/0000000000) > "$out/$name.log" 2>&1
   rc=$?
@@ -100,8 +102,10 @@ for t in "$app"/integration_test/*_test.dart; do
     echo "FAIL $name: iOS wrote a crash report (${secs}s): $(basename -a $crashed | tr '\n' ' ')" | tee -a "$out/summary.txt"
     status=1
   else
-    echo "FAIL $name (${secs}s$([ $rc -eq 124 ] && echo ', over its 20-minute limit')):" | tee -a "$out/summary.txt"
+    echo "FAIL $name (${secs}s$([ $rc -eq 142 ] && echo ', over its 20-minute limit')):" | tee -a "$out/summary.txt"
     grep -E '══╡|Expected:|Actual:|Which:|^\s*#[0-9] |The following|Error' "$out/$name.log" | head -n 25 | tee -a "$out/summary.txt"
+    echo "---- last lines of $name.log ----"
+    tail -n 40 "$out/$name.log"
     status=1
   fi
   # The test's own expected-vs-observed record, when it writes one.

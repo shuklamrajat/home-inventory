@@ -45,6 +45,18 @@ class E2eDriver {
 
   Future<void> tap(Finder f) async {
     await reveal(f);
+    // A message bar still on screen can cover the button, as it would for a
+    // person: they wait a moment or swipe it away, so do the same.
+    final bars = find.byType(SnackBar);
+    if (bars.evaluate().isNotEmpty && f.evaluate().isNotEmpty) {
+      final target = tester.getRect(f.first);
+      if (bars.evaluate().any((e) => tester.getRect(find.byWidget(e.widget)).overlaps(target))) {
+        for (final m in find.byType(ScaffoldMessenger).evaluate()) {
+          ((m as StatefulElement).state as ScaffoldMessengerState).removeCurrentSnackBar();
+        }
+        await tester.pumpAndSettle();
+      }
+    }
     await tester.tap(f.first);
     await tester.pumpAndSettle();
   }
