@@ -219,7 +219,9 @@ def main():
     if [r["versionCodes"] for r in alpha] != [["2"]] or alpha[0]["status"] != "draft":
         failures.append(f"first automatic upload: alpha track is {alpha}, want one draft of 2")
     notes = alpha[0].get("releaseNotes", [{}])[0].get("text", "") if alpha else ""
-    if not notes.startswith("First release"):
+    import re
+    want = re.search(r"^## What's new\s*\n+```text\n(.*?)\n```", open(a.listing).read(), re.S | re.M)
+    if not want or notes != want.group(1).strip():
         failures.append(f"release notes not taken from listing: {notes[:60]!r}")
     up = [e for e in fake.log if e["path"].endswith("/bundles")][-1]
     if up["bytes"] != 3 * 1024 * 1024 or up["content_type"] != "application/octet-stream":
