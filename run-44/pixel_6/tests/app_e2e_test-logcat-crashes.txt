@@ -1,0 +1,2 @@
+12-24 15:07:20.479   558   591 W ActivityManager: Slow operation: 99ms so far, now at startProcess: done updating pids map
+12-24 15:07:25.511   558   591 W ActivityManager: Slow operation: 55ms so far, now at startProcess: returned from zygote!
