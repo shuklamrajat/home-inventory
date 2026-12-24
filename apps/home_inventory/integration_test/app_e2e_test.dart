@@ -153,6 +153,35 @@ void main() {
         [for (final r in await db.select(db.rooms).get()) r.name],
       );
 
+      // A mistyped room: renamed from its own screen, then deleted while empty.
+      await d.tapKey('add-room');
+      await tester.enterText(find.byKey(const Key('room-name-field')), 'Atic');
+      await d.tapKey('room-add-ok');
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+      await tester.pumpAndSettle();
+      final attic = await roomId('Atic');
+      await d.tap(find.byKey(Key('room-$attic')));
+      await d.tapKey('room-menu');
+      await d.tapKey('room-rename');
+      await tester.enterText(find.byKey(const Key('room-rename-field')), 'Attic');
+      await d.tapKey('room-rename-ok');
+      log.check('renamed room shows its new name at once', 'Attic', await d.textOf('room-title'));
+      log.check(
+        'rename is stored',
+        ['Living room', 'Kitchen', 'Bedroom', 'Office', 'Garage', 'Basement', 'Attic'],
+        [for (final r in await db.select(db.rooms).get()) r.name],
+      );
+      await d.tapKey('room-menu');
+      await d.tapKey('room-delete');
+      await d.tapKey('confirm-ok');
+      await d.waitUntil(() => !d.exists('room-menu'), 'room screen closed after delete');
+      log.check('back on Rooms after deleting the room', true, find.byKey(Key('room-$attic')).evaluate().isEmpty);
+      log.check(
+        'empty room deleted',
+        ['Living room', 'Kitchen', 'Bedroom', 'Office', 'Garage', 'Basement'],
+        [for (final r in await db.select(db.rooms).get()) r.name],
+      );
+
       // 1. MacBook: two photos and a receipt, warranty from months.
       await d.tapKey('add-item');
       await attach('add-photo');
@@ -173,6 +202,11 @@ void main() {
       );
       await shots.take('3_item');
       await saveAndReturn();
+      log.check(
+        'first item: the running home value is announced',
+        true,
+        find.textContaining('Your first item is in. Your home is worth ').evaluate().isNotEmpty,
+      );
 
       // 2. TV: current value lower than price paid.
       await d.tapKey('add-item');
@@ -276,6 +310,17 @@ void main() {
         stored = filesOnDisk().length;
       }
       log.check('paywall was reached at the 26th item', true, paywallSeen);
+      // A room that still holds things can't be deleted: nothing is lost.
+      await d.tapKey('room-menu');
+      await d.tapKey('room-delete');
+      await d.waitFor(find.byKey(const Key('room-not-empty')));
+      log.check(
+        'deleting Basement with 26 items is refused with the count',
+        'Basement still has 26 items',
+        tester.widget<Text>(find.descendant(of: find.byKey(const Key('room-not-empty')), matching: find.byType(Text)).first).data,
+      );
+      await d.tap(find.text('OK'));
+      log.check('Basement and its items are still there', 26, (await db.select(db.items).get()).where((i) => i.roomId == basement).length);
       await tester.pageBack();
       await tester.pumpAndSettle();
       log.check('Basement after 26 items', '26 items', await d.textOf('room-count-$basement'));

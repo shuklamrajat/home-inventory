@@ -50,12 +50,44 @@ class _ItemEditScreenState extends ConsumerState<ItemEditScreen> {
   bool _saved = false;
   bool _busy = false;
   late final InventoryRepository _repo;
+  late final String _opened;
+
+  String _snap() => formSnapshot([
+    _name,
+    _category,
+    _brand,
+    _serial,
+    _purchased,
+    _price,
+    _value,
+    _warrantyEnds,
+    _warrantyMonths,
+    _notes,
+    _roomId,
+    _pending.length,
+  ]);
+  bool get _dirty => _snap() != _opened;
 
   @override
   void initState() {
     super.initState();
     _roomId = widget.item?.roomId ?? widget.initialRoomId;
     _repo = ref.read(repositoryProvider);
+    for (final c in [
+      _name,
+      _category,
+      _brand,
+      _serial,
+      _purchased,
+      _price,
+      _value,
+      _warrantyEnds,
+      _warrantyMonths,
+      _notes,
+    ]) {
+      c.addListener(() => setState(() {}));
+    }
+    _opened = _snap();
   }
 
   @override
@@ -166,6 +198,24 @@ class _ItemEditScreenState extends ConsumerState<ItemEditScreen> {
       await repo.addAttachment(id, x.kind, x.fileName);
     }
     _saved = true;
+    if (widget.item == null && mounted) {
+      // The running total, right after something new is counted; the very
+      // first item gets confetti.
+      final all = await repo.db.select(repo.db.items).get();
+      if (mounted) {
+        final total = Money.format(
+          all.fold(0, (a, i) => a + valueOf(i)),
+          currency: ref.read(coreSettingsProvider).currency,
+        );
+        showSnack(
+          context,
+          all.length == 1
+              ? 'Your first item is in. Your home is worth $total so far.'
+              : 'Added ${_name.text.trim()}. Your home is now worth $total.',
+        );
+        if (all.length == 1) celebrate(context);
+      }
+    }
     await ref.read(ratingPrompterProvider).recordCompletedTask();
     if (mounted) Navigator.pop(context, id);
   }
@@ -193,188 +243,195 @@ class _ItemEditScreenState extends ConsumerState<ItemEditScreen> {
       for (final a in stored) (kind: a.kind, fileName: a.fileName, att: a as Attachment?),
       for (final x in _pending) (kind: x.kind, fileName: x.fileName, att: null),
     ];
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.item == null ? 'New item' : 'Edit item'),
-        actions: [
-          if (widget.item != null)
-            IconButton(
-              key: const Key('delete-item'),
-              tooltip: 'Delete item',
-              icon: const Icon(Icons.delete_outline),
-              onPressed: _delete,
-            ),
-          TextButton(key: const Key('save-item'), onPressed: _busy ? null : _save, child: const Text('Save')),
-        ],
-      ),
-      body: Form(
-        key: _form,
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            Builder(
-              builder: (context) => Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final s in shown)
-                    Stack(
-                      children: [
-                        Container(
-                          key: Key('thumb-${s.fileName}'),
-                          width: 84,
-                          height: 84,
-                          decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), color: Colors.black12),
-                          clipBehavior: Clip.antiAlias,
-                          child: dir != null
-                              ? Image.file(
-                                  File(p.join(dir, s.fileName)),
-                                  fit: BoxFit.cover,
-                                  errorBuilder: (_, _, _) => const Icon(Icons.broken_image),
-                                )
-                              : null,
-                        ),
-                        Positioned(
-                          left: 4,
-                          bottom: 4,
-                          child: Icon(
-                            s.kind == 'receipt' ? Icons.receipt_long : Icons.photo,
-                            size: 16,
-                            color: Colors.white,
+    return LeaveGuard(
+      dirty: _dirty && !_busy,
+      title: widget.item == null ? 'Discard this item?' : 'Discard changes?',
+      body: widget.item == null
+          ? 'It hasn’t been saved${_pending.isEmpty ? '' : ', and the photos you added go with it'}.'
+          : 'Your edits to this item won’t be saved.',
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(widget.item == null ? 'New item' : 'Edit item'),
+          actions: [
+            if (widget.item != null)
+              IconButton(
+                key: const Key('delete-item'),
+                tooltip: 'Delete item',
+                icon: const Icon(Icons.delete_outline),
+                onPressed: _delete,
+              ),
+            TextButton(key: const Key('save-item'), onPressed: _busy ? null : _save, child: const Text('Save')),
+          ],
+        ),
+        body: Form(
+          key: _form,
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              Builder(
+                builder: (context) => Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final s in shown)
+                      Stack(
+                        children: [
+                          Container(
+                            key: Key('thumb-${s.fileName}'),
+                            width: 84,
+                            height: 84,
+                            decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), color: Colors.black12),
+                            clipBehavior: Clip.antiAlias,
+                            child: dir != null
+                                ? Image.file(
+                                    File(p.join(dir, s.fileName)),
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (_, _, _) => const Icon(Icons.broken_image),
+                                  )
+                                : null,
                           ),
-                        ),
-                        if (s.att != null)
                           Positioned(
-                            right: 0,
-                            top: 0,
-                            child: IconButton(
-                              tooltip: 'Remove picture',
-                              icon: const Icon(Icons.close, size: 16),
-                              onPressed: () => ref.read(repositoryProvider).removeAttachment(s.att!),
+                            left: 4,
+                            bottom: 4,
+                            child: Icon(
+                              s.kind == 'receipt' ? Icons.receipt_long : Icons.photo,
+                              size: 16,
+                              color: Colors.white,
                             ),
                           ),
-                      ],
-                    ),
+                          if (s.att != null)
+                            Positioned(
+                              right: 0,
+                              top: 0,
+                              child: IconButton(
+                                tooltip: 'Remove picture',
+                                icon: const Icon(Icons.close, size: 16),
+                                onPressed: () => ref.read(repositoryProvider).removeAttachment(s.att!),
+                              ),
+                            ),
+                        ],
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  OutlinedButton.icon(
+                    key: const Key('add-photo'),
+                    icon: const Icon(Icons.add_a_photo_outlined),
+                    label: const Text('Photo'),
+                    onPressed: () => _pick('photo'),
+                  ),
+                  const SizedBox(width: 8),
+                  OutlinedButton.icon(
+                    key: const Key('add-receipt'),
+                    icon: const Icon(Icons.receipt_long),
+                    label: const Text('Receipt'),
+                    onPressed: () => _pick('receipt'),
+                  ),
                 ],
               ),
-            ),
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                OutlinedButton.icon(
-                  key: const Key('add-photo'),
-                  icon: const Icon(Icons.add_a_photo_outlined),
-                  label: const Text('Photo'),
-                  onPressed: () => _pick('photo'),
-                ),
-                const SizedBox(width: 8),
-                OutlinedButton.icon(
-                  key: const Key('add-receipt'),
-                  icon: const Icon(Icons.receipt_long),
-                  label: const Text('Receipt'),
-                  onPressed: () => _pick('receipt'),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            TextFormField(
-              key: const Key('item-name'),
-              controller: _name,
-              decoration: const InputDecoration(labelText: 'What is it?'),
-              validator: (v) => (v ?? '').trim().isEmpty ? 'Give it a name' : null,
-            ),
-            const SizedBox(height: 12),
-            DropdownButtonFormField<int>(
-              key: const Key('item-room'),
-              initialValue: _roomId,
-              decoration: const InputDecoration(labelText: 'Room'),
-              items: [for (final r in rooms) DropdownMenuItem(value: r.id, child: Text(r.name))],
-              onChanged: (v) => setState(() => _roomId = v),
-              validator: (v) => v == null ? 'Pick a room' : null,
-            ),
-            const SizedBox(height: 12),
-            TextFormField(
-              key: const Key('item-category'),
-              controller: _category,
-              decoration: const InputDecoration(labelText: 'Category'),
-            ),
-            const SizedBox(height: 12),
-            TextFormField(
-              key: const Key('item-brand'),
-              controller: _brand,
-              decoration: const InputDecoration(labelText: 'Brand'),
-            ),
-            const SizedBox(height: 12),
-            TextFormField(
-              key: const Key('item-serial'),
-              controller: _serial,
-              decoration: const InputDecoration(labelText: 'Serial number'),
-            ),
-            const SizedBox(height: 12),
-            TextFormField(
-              key: const Key('item-purchased'),
-              controller: _purchased,
-              decoration: const InputDecoration(labelText: 'Purchase date', hintText: 'YYYY-MM-DD'),
-              validator: _optionalDate,
-            ),
-            const SizedBox(height: 12),
-            TextFormField(
-              key: const Key('item-price'),
-              controller: _price,
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
-              decoration: const InputDecoration(labelText: 'Price paid'),
-              validator: _moneyError,
-            ),
-            const SizedBox(height: 12),
-            TextFormField(
-              key: const Key('item-value'),
-              controller: _value,
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
-              decoration: const InputDecoration(
-                labelText: 'Current value (optional)',
-                helperText: 'Leave empty to use the price paid',
+              const SizedBox(height: 12),
+              TextFormField(
+                key: const Key('item-name'),
+                controller: _name,
+                decoration: const InputDecoration(labelText: 'What is it?'),
+                validator: (v) => (v ?? '').trim().isEmpty ? 'Give it a name' : null,
               ),
-              validator: _moneyError,
-            ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(
-                  child: TextFormField(
-                    key: const Key('item-warranty-months'),
-                    controller: _warrantyMonths,
-                    keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(labelText: 'Warranty (months)'),
-                    onChanged: (_) => _applyMonths(),
-                    validator: (v) =>
-                        (v ?? '').trim().isEmpty || int.tryParse(v!.trim()) != null ? null : 'Whole months',
-                  ),
+              const SizedBox(height: 12),
+              DropdownButtonFormField<int>(
+                key: const Key('item-room'),
+                initialValue: _roomId,
+                decoration: const InputDecoration(labelText: 'Room'),
+                items: [for (final r in rooms) DropdownMenuItem(value: r.id, child: Text(r.name))],
+                onChanged: (v) => setState(() => _roomId = v),
+                validator: (v) => v == null ? 'Pick a room' : null,
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                key: const Key('item-category'),
+                controller: _category,
+                decoration: const InputDecoration(labelText: 'Category'),
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                key: const Key('item-brand'),
+                controller: _brand,
+                decoration: const InputDecoration(labelText: 'Brand'),
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                key: const Key('item-serial'),
+                controller: _serial,
+                decoration: const InputDecoration(labelText: 'Serial number'),
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                key: const Key('item-purchased'),
+                controller: _purchased,
+                decoration: const InputDecoration(labelText: 'Purchase date', hintText: 'YYYY-MM-DD'),
+                validator: _optionalDate,
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                key: const Key('item-price'),
+                controller: _price,
+                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                decoration: const InputDecoration(labelText: 'Price paid'),
+                validator: _moneyError,
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                key: const Key('item-value'),
+                controller: _value,
+                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                decoration: const InputDecoration(
+                  labelText: 'Current value (optional)',
+                  helperText: 'Leave empty to use the price paid',
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: TextFormField(
-                    key: const Key('item-warranty-ends'),
-                    controller: _warrantyEnds,
-                    decoration: const InputDecoration(labelText: 'Warranty ends', hintText: 'YYYY-MM-DD'),
-                    validator: _optionalDate,
+                validator: _moneyError,
+              ),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  Expanded(
+                    child: TextFormField(
+                      key: const Key('item-warranty-months'),
+                      controller: _warrantyMonths,
+                      keyboardType: TextInputType.number,
+                      decoration: const InputDecoration(labelText: 'Warranty (months)'),
+                      onChanged: (_) => _applyMonths(),
+                      validator: (v) =>
+                          (v ?? '').trim().isEmpty || int.tryParse(v!.trim()) != null ? null : 'Whole months',
+                    ),
                   ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            TextFormField(
-              key: const Key('item-notes'),
-              controller: _notes,
-              maxLines: 3,
-              decoration: const InputDecoration(labelText: 'Notes'),
-            ),
-            const SizedBox(height: 16),
-            FilledButton(
-              key: const Key('save-item-bottom'),
-              onPressed: _busy ? null : _save,
-              child: const Text('Save'),
-            ),
-          ],
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: TextFormField(
+                      key: const Key('item-warranty-ends'),
+                      controller: _warrantyEnds,
+                      decoration: const InputDecoration(labelText: 'Warranty ends', hintText: 'YYYY-MM-DD'),
+                      validator: _optionalDate,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                key: const Key('item-notes'),
+                controller: _notes,
+                maxLines: 3,
+                decoration: const InputDecoration(labelText: 'Notes'),
+              ),
+              const SizedBox(height: 16),
+              FilledButton(
+                key: const Key('save-item-bottom'),
+                onPressed: _busy ? null : _save,
+                child: const Text('Save'),
+              ),
+            ],
+          ),
         ),
       ),
     );

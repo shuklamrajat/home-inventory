@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -13,12 +14,22 @@ abstract class FileSharer {
 }
 
 class SystemFileSharer implements FileSharer {
+  /// iPad shows the share sheet as a popover, which must point at a spot on
+  /// the screen or iOS refuses to show it. The middle of the screen works for
+  /// every button that shares; phones ignore it.
+  static Rect _origin() {
+    final view = WidgetsBinding.instance.platformDispatcher.views.first;
+    final size = view.physicalSize / view.devicePixelRatio;
+    return Rect.fromCenter(center: size.center(Offset.zero), width: 1, height: 1);
+  }
+
   @override
   Future<void> share(File file, {required String mimeType, String? subject}) async {
     await SharePlus.instance.share(
       ShareParams(
         files: [XFile(file.path, mimeType: mimeType)],
         subject: subject,
+        sharePositionOrigin: _origin(),
       ),
     );
   }

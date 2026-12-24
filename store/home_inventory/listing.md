@@ -9,7 +9,7 @@ field, so they are worked into the title, short and full description.
 |---|---|---|
 | App name (30) | Housetally: Home Inventory | 26 |
 | Short description (80) | Home inventory with photos, receipts & warranty tracker. Claim-ready PDF report. | 80 |
-| Full description (4000) | below | 3824 |
+| Full description (4000) | below | 3943 |
 | Category | House & Home (Play) / Lifestyle (App Store) | |
 | Contains ads | Yes: one AdMob banner on the main screen (paid Pro will remove it) | |
 | In-app purchases | Yes: Pro $19.99/year with 7-day free trial, or $39.99 once | |
@@ -76,6 +76,7 @@ Housetally is a little house that keeps count, so you don't have to. It's design
 • No account and no sign-up
 • One small banner ad; nothing you enter is ever used for ads
 • Your photos and details are stored on your phone and never uploaded by us
+• Back up every room, item, photo and receipt to a file you keep (Drive, Files or email) and restore it on a new phone
 • Delete an item and its photos and receipts are deleted from your phone too
 • Exports only go where you choose to send them
 
@@ -102,5 +103,5 @@ Questions or ideas? We read every message, and the best ideas end up in the app.
 ## What's new
 
 ```text
-First release: rooms, items with photos and receipts, warranty countdowns, total home value, a dark mode, and the claim-ready PDF and CSV report with Pro.
+New: back up everything, photos included, to a file you keep and restore it on a new phone, rename or delete rooms, and no more lost edits when you tap Back.
 ```

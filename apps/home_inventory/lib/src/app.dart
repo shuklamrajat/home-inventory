@@ -1,6 +1,7 @@
 import 'package:app_core/app_core.dart';
 import 'package:flutter/material.dart';
 
+import 'data/repository.dart';
 import 'ui/home_screen.dart';
 import 'ui/logo.dart';
 import 'ui/scenes.dart';
@@ -9,6 +10,7 @@ const featureUnlimitedItems = 'unlimited_items';
 const featureExport = 'export';
 
 const inventoryConfig = AppConfig(
+  version: inventoryAppVersion,
   appName: 'Housetally',
   tagline: 'Everything you own, ready for an insurance claim',
   privacyPolicyUrl: 'https://shuklamrajat.github.io/widdle-privacy/housetally/',

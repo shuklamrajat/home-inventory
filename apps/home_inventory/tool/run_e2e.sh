@@ -30,8 +30,12 @@ xvfb-run -a flutter test integration_test/ads_e2e_test.dart -d linux \
 mkdir -p "$ART/tour"
 xvfb-run -a flutter test integration_test/tour_e2e_test.dart -d linux \
   --dart-define=ARTIFACT_DIR="$ART" 2>&1 | tee "$ART/tour/run.log"
+# Backup and restore: save, keep working, restore, refuse bad files, undo.
+mkdir -p "$ART/backup"
+xvfb-run -a flutter test integration_test/backup_e2e_test.dart -d linux \
+  --dart-define=ARTIFACT_DIR="$ART" 2>&1 | tee "$ART/backup/run.log"
 status=0
-for r in "$ART/result.json" "$ART"/free_build/result.json "$ART"/ads/*/result.json "$ART"/tour/result.json; do
+for r in "$ART/result.json" "$ART"/free_build/result.json "$ART"/ads/*/result.json "$ART"/tour/result.json "$ART"/backup/result.json; do
   python3 -c "import json,sys;d=json.load(open(sys.argv[1]));print(sys.argv[1].split('e2e/')[-1],'checks passed:',sum(c['pass'] for c in d['checks']),'/',len(d['checks']));sys.exit(0 if d['passed'] else 1)" "$r" || status=1
 done
 exit $status

@@ -27,6 +27,26 @@ final attachmentsDirProvider = Provider<Future<Directory> Function()>(
   },
 );
 
+/// The version name in pubspec.yaml, written into backups and shown under About.
+const inventoryAppVersion = '0.1.0';
+
+/// Backup and restore of everything in the app (Settings > Backup and restore).
+final inventoryBackupProvider = Provider<CoreBackup>(
+  (ref) => CoreBackup(
+    db: ref.watch(inventoryDbProvider),
+    app: 'housetally',
+    appName: 'Housetally',
+    appVersion: inventoryAppVersion,
+    labels: const {'rooms': 'rooms', 'items': 'items'},
+    dir: ref.watch(coreBackupDirProvider),
+    filesDir: ref.watch(attachmentsDirProvider),
+    clock: ref.watch(clockProvider),
+  ),
+);
+
+/// Puts the backup service behind the shared Settings row.
+final inventoryBackupOverride = coreBackupProvider.overrideWith((ref) => ref.watch(inventoryBackupProvider));
+
 class PickedImage {
   const PickedImage(this.bytes, this.extension);
   final Uint8List bytes;

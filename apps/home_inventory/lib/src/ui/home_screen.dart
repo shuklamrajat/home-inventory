@@ -64,11 +64,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       appBar: AppBar(
         title: Row(
           mainAxisSize: MainAxisSize.min,
-          children: [
-            const BrandLogo(size: 30),
-            const SizedBox(width: 8),
-            Text(ref.watch(appConfigProvider).appName),
-          ],
+          children: [const BrandLogo(size: 30), const SizedBox(width: 8), Text(ref.watch(appConfigProvider).appName)],
         ),
         actions: [
           PopupMenuButton<String>(
@@ -284,8 +280,15 @@ class _RoomShareBar extends StatelessWidget {
                 Expanded(child: ColoredBox(color: brand.onBrand.withValues(alpha: 0.2)))
               else ...[
                 for (final (v, col) in parts)
-                  Expanded(flex: (v / total * 1000 * t).round().clamp(1, 1000), child: ColoredBox(color: col)),
-                if (t < 1) Expanded(flex: ((1 - t) * 1000).round().clamp(1, 1000), child: ColoredBox(color: brand.onBrand.withValues(alpha: 0.2))),
+                  Expanded(
+                    flex: (v / total * 1000 * t).round().clamp(1, 1000),
+                    child: ColoredBox(color: col),
+                  ),
+                if (t < 1)
+                  Expanded(
+                    flex: ((1 - t) * 1000).round().clamp(1, 1000),
+                    child: ColoredBox(color: brand.onBrand.withValues(alpha: 0.2)),
+                  ),
               ],
             ],
           ),
@@ -483,19 +486,93 @@ class RoomScreen extends ConsumerWidget {
   final Room room;
   final VoidCallback onAddItem;
 
+  Future<String?> _askName(BuildContext context, String current) {
+    final c = TextEditingController(text: current);
+    return showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        icon: const Icon(Icons.edit_outlined),
+        title: const Text('Rename room'),
+        content: TextField(
+          key: const Key('room-rename-field'),
+          controller: c,
+          autofocus: true,
+          textCapitalization: TextCapitalization.words,
+          decoration: const InputDecoration(hintText: 'e.g. Kitchen, Garage, Office'),
+          onSubmitted: (v) => Navigator.pop(ctx, v),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          FilledButton(
+            key: const Key('room-rename-ok'),
+            onPressed: () => Navigator.pop(ctx, c.text),
+            child: const Text('Rename'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _rename(BuildContext context, WidgetRef ref, Room current) async {
+    final name = await _askName(context, current.name);
+    if (name == null || name.trim().isEmpty || name.trim() == current.name) return;
+    await ref.read(repositoryProvider).renameRoom(current.id, name);
+  }
+
+  Future<void> _delete(BuildContext context, WidgetRef ref, Room current, int itemCount) async {
+    if (itemCount > 0) {
+      // Deleting a room never deletes belongings: they have to go somewhere.
+      await showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          key: const Key('room-not-empty'),
+          title: Text('${current.name} still has ${itemCount == 1 ? '1 item' : '$itemCount items'}'),
+          content: const Text('Move them to another room, or delete them, and then delete the room.'),
+          actions: [FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('OK'))],
+        ),
+      );
+      return;
+    }
+    final sure = await confirmDialog(
+      context,
+      'Delete ${current.name}?',
+      'The room is empty, so nothing else is removed.',
+    );
+    if (!sure) return;
+    final done = await ref.read(repositoryProvider).deleteRoom(current.id);
+    if (done && context.mounted) Navigator.pop(context);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Read the room again so a rename shows at once.
+    final current =
+        (ref.watch(roomsProvider).value ?? const <Room>[]).where((r) => r.id == room.id).firstOrNull ?? room;
     final items = (ref.watch(itemsProvider).value ?? const <Item>[]).where((i) => i.roomId == room.id).toList();
     return Scaffold(
       appBar: AppBar(
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(roomIcon(room.name)),
+            Icon(roomIcon(current.name)),
             const SizedBox(width: 8),
-            Flexible(child: Text(room.name)),
+            Flexible(
+              child: Text(current.name, key: const Key('room-title'), overflow: TextOverflow.ellipsis),
+            ),
           ],
         ),
+        actions: [
+          PopupMenuButton<String>(
+            key: const Key('room-menu'),
+            tooltip: 'Room options',
+            onSelected: (v) =>
+                v == 'rename' ? _rename(context, ref, current) : _delete(context, ref, current, items.length),
+            itemBuilder: (_) => const [
+              PopupMenuItem(key: Key('room-rename'), value: 'rename', child: Text('Rename room')),
+              PopupMenuItem(key: Key('room-delete'), value: 'delete', child: Text('Delete room')),
+            ],
+          ),
+        ],
       ),
       body: items.isEmpty
           ? const EmptyState(

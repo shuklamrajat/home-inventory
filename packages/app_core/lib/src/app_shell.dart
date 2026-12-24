@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'ads/ads.dart';
+import 'backup/core_backup.dart';
 import 'onboarding/onboarding.dart';
 import 'settings/settings.dart';
 import 'theme/app_theme.dart';
@@ -21,10 +22,30 @@ class CoreApp extends ConsumerStatefulWidget {
 class _CoreAppState extends ConsumerState<CoreApp> {
   final _navigatorKey = GlobalKey<NavigatorState>();
 
+  AppLifecycleListener? _life;
+
   @override
   void initState() {
     super.initState();
     Future.microtask(() => ref.read(adsControllerProvider.notifier).start());
+    // The daily automatic backup: at launch, and when the app goes to the
+    // background, so the day's entries are in it. At most one a day.
+    Future.microtask(_autoBackup);
+    _life = AppLifecycleListener(onPause: _autoBackup);
+  }
+
+  Future<void> _autoBackup() async {
+    try {
+      await ref.read(coreBackupProvider)?.maybeAutoBackup();
+    } catch (_) {
+      // A full phone, say. The Backup screen says when the last copy was made.
+    }
+  }
+
+  @override
+  void dispose() {
+    _life?.dispose();
+    super.dispose();
   }
 
   @override
