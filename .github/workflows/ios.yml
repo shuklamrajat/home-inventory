@@ -69,7 +69,9 @@ jobs:
           [ "$crypto" = "false" ] || { echo "::error::ITSAppUsesNonExemptEncryption should be false (the apps use no encryption of their own)"; exit 1; }
           # The iOS project and the built app's settings (not the code: the
           # privacy policy's web address is meant to be in there).
-          if grep -rl 'com\.shuklamrajat' ios "$plist" 2>/dev/null | grep -v '/Pods/' | head -n 3; then
+          old=$(grep -rl 'com\.shuklamrajat' ios "$plist" 2>/dev/null | grep -v '/Pods/' || true)
+          if [ -n "$old" ]; then
+            echo "$old"
             echo "::error::The old com.shuklamrajat id is still in the iOS project"; exit 1
           fi
           case "$gad" in ca-app-pub-3940256099942544*) echo "::warning::$APP_NAME uses Google's test AdMob app id on iOS; real ids before App Store release." ;; esac
