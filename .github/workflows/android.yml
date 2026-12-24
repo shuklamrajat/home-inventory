@@ -20,7 +20,7 @@ name: Android build
 on:
   push:
     # gate/* branches run the build and the emulator check without uploading.
-    branches: [main, 'gate/**']
+    branches: [main, 'gate/**', 'release/**']
   workflow_dispatch:
 
 permissions:

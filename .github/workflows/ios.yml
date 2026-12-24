@@ -1,0 +1,118 @@
+name: iOS build and simulator check
+
+# The iPhone and iPad half of the release gate. On a GitHub Mac it:
+#   1. builds each app for iPhone in release mode, unsigned (nothing goes to
+#      Apple; signing and TestFlight come later), and checks the built app's
+#      bundle id, name, version and ads setup;
+#   2. on an iPhone and an iPad simulator, opens the app on its own twice and
+#      runs every end-to-end test in integration_test/, recording video and
+#      stills (tool/ios_gate.sh).
+# Artifacts: ios-proof-<app>-<device>-<run>.
+
+on:
+  push:
+    branches: ['release/**', 'gate/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        app:
+          - { dir: apps/home_inventory, bundle: com.studioswiddle.housetally, name: Housetally }
+        device: [iphone, ipad]
+    env:
+      APP_DIR: ${{ matrix.app.dir }}
+      BUNDLE: ${{ matrix.app.bundle }}
+      APP_NAME: ${{ matrix.app.name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.9
+          channel: stable
+          cache: true
+
+      - name: Get packages
+        run: flutter pub get
+
+      - name: Build for iPhone, release, unsigned
+        working-directory: ${{ env.APP_DIR }}
+        run: flutter build ios --release --no-codesign --build-number=${{ github.run_number }}
+
+      - name: Check the built app's id, name, version and ads setup
+        working-directory: ${{ env.APP_DIR }}
+        run: |
+          plist=build/ios/iphoneos/Runner.app/Info.plist
+          id=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$plist")
+          shown=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$plist")
+          version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$plist")
+          build=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$plist")
+          gad=$(/usr/libexec/PlistBuddy -c 'Print :GADApplicationIdentifier' "$plist" 2>/dev/null || true)
+          crypto=$(/usr/libexec/PlistBuddy -c 'Print :ITSAppUsesNonExemptEncryption' "$plist" 2>/dev/null || true)
+          echo "id=$id name=$shown version=$version build=$build admob=$gad encryption=$crypto"
+          [ "$id" = "$BUNDLE" ] || { echo "::error::Bundle id is $id, want $BUNDLE"; exit 1; }
+          [ "$shown" = "$APP_NAME" ] || { echo "::error::Home screen name is $shown, want $APP_NAME"; exit 1; }
+          [ "$build" = "${{ github.run_number }}" ] || { echo "::error::Build number is $build"; exit 1; }
+          [ -n "$gad" ] || { echo "::error::No GADApplicationIdentifier: the ads SDK stops the app at launch without one"; exit 1; }
+          [ "$crypto" = "false" ] || { echo "::error::ITSAppUsesNonExemptEncryption should be false (the apps use no encryption of their own)"; exit 1; }
+          if grep -rl shuklamrajat ios build/ios/iphoneos/Runner.app 2>/dev/null | grep -v '/Pods/' | head -n 3; then
+            echo "::error::The old com.shuklamrajat id is still in the iOS project"; exit 1
+          fi
+          case "$gad" in ca-app-pub-3940256099942544*) echo "::warning::$APP_NAME uses Google's test AdMob app id on iOS; real ids before App Store release." ;; esac
+
+      - name: Build for the simulator
+        working-directory: ${{ env.APP_DIR }}
+        run: flutter build ios --simulator --debug
+
+      - name: Start the simulator
+        id: sim
+        run: |
+          sudo systemsetup -settimezone America/New_York >/dev/null 2>&1 || true
+          udid=$(python3 - "${{ matrix.device }}" <<'PY'
+          import json, re, subprocess, sys
+          kind = sys.argv[1]
+          data = json.loads(subprocess.check_output(['xcrun', 'simctl', 'list', '-j']))
+          runtimes = [r for r in data['runtimes'] if r.get('isAvailable') and r['name'].startswith('iOS')]
+          runtime = max(runtimes, key=lambda r: [int(x) for x in r['version'].split('.')])
+          types = [t['name'] for t in runtime.get('supportedDeviceTypes', [])] or [t['name'] for t in data['devicetypes']]
+          if kind == 'iphone':
+              want = [t for t in types if re.fullmatch(r'iPhone \d+ Pro', t)] or [t for t in types if t.startswith('iPhone')]
+          else:
+              want = [t for t in types if t.startswith('iPad Pro 13')] or [t for t in types if t.startswith('iPad Air 13')] or [t for t in types if t.startswith('iPad')]
+          name = want[-1]
+          udid = subprocess.check_output(['xcrun', 'simctl', 'create', f'gate-{kind}', name, runtime['identifier']], text=True).strip()
+          print(udid)
+          print(f'{name}, {runtime["name"]}', file=sys.stderr)
+          PY
+          )
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+          echo "label=$(xcrun simctl list devices | grep "$udid" | sed -E 's/ *\(.*//; s/^ *//')" >> "$GITHUB_OUTPUT"
+
+      - name: Launch twice, then run every end-to-end test on the simulator
+        run: tool/ios_gate.sh "$APP_DIR" "$BUNDLE" "${{ steps.sim.outputs.udid }}" "out/ios" "${{ steps.sim.outputs.label }}"
+
+      - name: Summary
+        if: always()
+        run: cat out/ios/summary.txt >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+
+      - name: Keep the proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-proof-${{ env.APP_NAME }}-${{ matrix.device }}-${{ github.run_number }}
+          path: out/ios
+          if-no-files-found: warn
