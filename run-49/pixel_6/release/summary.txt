@@ -1,0 +1,4 @@
+Device: pixel_6 API 35, part: release
+Release APK session: 4/5 checks passed
+  FAIL the session finished without an error: want None, got 'adb shell input keyevent KEYCODE_BACK failed: adb: device offline\n'
+RESULT: release on pixel_6 API 35 FAILED
