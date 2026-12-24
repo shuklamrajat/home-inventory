@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 
 import '../settings/settings.dart';
 import '../export/export_service.dart';
+import '../ui/brand.dart';
 import '../ui/motion.dart';
 import '../ui/panels.dart';
 import 'core_backup.dart';
@@ -179,6 +180,7 @@ class _CoreBackupScreenState extends ConsumerState<CoreBackupScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final brand = BrandColors.of(context);
     final list = ref.watch(_backupListProvider);
     final now = _svc.clock();
     final latest = list.value?.firstOrNull;
@@ -191,7 +193,13 @@ class _CoreBackupScreenState extends ConsumerState<CoreBackupScreen> {
             child: BrandPanel(
               child: ListTile(
                 key: const Key('backup-status'),
-                leading: const Icon(Icons.verified_user_outlined),
+                textColor: brand.onBrand,
+                iconColor: brand.onBrand,
+                contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                leading: Float(
+                  amplitude: 3,
+                  child: Icon(latest == null ? Icons.shield_outlined : Icons.verified_user_rounded, size: 34),
+                ),
                 title: Text(
                   latest == null ? 'No backup yet' : 'Last backup',
                   style: const TextStyle(fontWeight: FontWeight.w800),
@@ -201,6 +209,7 @@ class _CoreBackupScreenState extends ConsumerState<CoreBackupScreen> {
                       ? 'A copy is made on this phone once a day while you use the app.'
                       : _when(latest.createdAt, now),
                   key: const Key('backup-last'),
+                  style: TextStyle(color: brand.onBrand.withValues(alpha: 0.85)),
                 ),
               ),
             ),
