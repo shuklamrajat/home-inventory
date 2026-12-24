@@ -102,10 +102,22 @@ for t in "$app"/integration_test/*_test.dart; do
   fi
   timeout 30 adb logcat -c 2>/dev/null || true
   start=$(date +%s)
-  (cd "$app" && timeout 900 flutter test "integration_test/$name.dart" -d "$dev" --reporter expanded \
-    --dart-define=ARTIFACT_DIR="$art" \
-    --dart-define=ADMOB_BANNER_ID=ca-app-pub-0000000000000000/0000000000) > "$out/$name.log" 2>&1
-  rc=$?
+  # One retry, only when the test never started: the emulator's debug link
+  # dropped while the test was loading (the app code had not run yet).
+  for attempt in 1 2; do
+    (cd "$app" && timeout 900 flutter test "integration_test/$name.dart" -d "$dev" --reporter expanded \
+      --dart-define=ARTIFACT_DIR="$art" \
+      --dart-define=ADMOB_BANNER_ID=ca-app-pub-0000000000000000/0000000000) > "$out/$name.log" 2>&1
+    rc=$?
+    [ $rc -eq 0 ] && break
+    grep -q -- '+0 -1: loading .*\[E\]' "$out/$name.log" || break
+    grep -qE 'Service has disappeared|Service connection disposed|Failed to start Dart Development Service|VmServiceDisappeared' "$out/$name.log" || break
+    [ $attempt -eq 1 ] || break
+    device_ok || break
+    cp "$out/$name.log" "$out/$name-attempt1.log"
+    echo "RETRY $name: the test never started (the emulator's debug link dropped while loading)" | tee -a "$out/summary.txt"
+    timeout 60 adb uninstall "$pkg" >/dev/null 2>&1 || true
+  done
   timeout 60 adb logcat -d > "$out/$name-logcat.txt" 2>/dev/null || true
   mkdir -p "$out/files/$name"
   timeout 60 adb shell run-as "$pkg" tar -cf - cache/e2e 2>/dev/null | tar -xf - -C "$out/files/$name" 2>/dev/null || true

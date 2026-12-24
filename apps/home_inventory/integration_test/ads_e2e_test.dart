@@ -35,7 +35,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 const artifactRoot = String.fromEnvironment('ARTIFACT_DIR', defaultValue: 'test-artifacts/manual-ads');
 const definedBannerId = String.fromEnvironment('ADMOB_BANNER_ID');
-const testUnit = 'banner:${TestAdIds.androidBanner}';
+// The app asks for Apple's test banner on iPhone and Google's elsewhere.
+final testUnit = 'banner:${Platform.isIOS ? TestAdIds.iosBanner : TestAdIds.androidBanner}';
 
 class _Run {
   _Run(this.tester, this.name, this.ads) : log = E2eLog('home_inventory: $name', '$artifactRoot/$name');

@@ -72,14 +72,18 @@ void main() {
       // The sheet is iOS's own window; give it time to slide up.
       await Future<void>.delayed(const Duration(seconds: 5));
       await tester.pump();
-      final files = backups.existsSync() ? backups.listSync().whereType<File>().toList() : <File>[];
-      log.check('the backup file was written before the sheet opened', 1, files.length);
+      // Only the backup the button saved: the daily automatic one may be there too.
+      final files = backups.existsSync()
+          ? backups.listSync().whereType<File>().where((f) => f.path.contains('-manual-')).toList()
+          : <File>[];
+      log.check('the saved backup file was written before the sheet opened', 1, files.length);
       log.check('no error while opening the share sheet', <String>[], [for (final e in errors) '$e']);
       log.check('no error dialog in the app', false, d.exists('restore-refused'));
     } catch (e, st) {
       log.check('no exception', 'none', '$e\n$st');
     }
     log.write();
+    FlutterError.onError = oldOnError;
     expect(log.failures, isEmpty, reason: 'see $artifactRoot/share/result.json');
   });
 }

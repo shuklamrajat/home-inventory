@@ -43,10 +43,13 @@ if [ -n "$runner" ]; then
   touch "$out/.before-launch"
   ok=1
   for n in 1 2; do
-    xcrun simctl launch "$udid" "$bundle" > "$out/launch-$n.txt" 2>&1 || ok=0
+    xcrun simctl launch "$udid" "$bundle" > "$out/launch-$n.txt" 2>&1 || { ok=0; echo "launch $n: simctl launch failed: $(cat "$out/launch-$n.txt")" | tee -a "$out/summary.txt"; }
     sleep 12
     xcrun simctl io "$udid" screenshot "$out/shots/launch/launch-$n.png" >/dev/null 2>&1 || true
-    xcrun simctl spawn "$udid" launchctl list 2>/dev/null | grep -q "$bundle" || ok=0
+    # Read the whole list first: grep -q stops early, and with pipefail the
+    # cut-off launchctl reads as a failure even when the app is running.
+    running=$(xcrun simctl spawn "$udid" launchctl list 2>/dev/null || true)
+    echo "$running" | grep "$bundle" > "$out/launchctl-$n.txt" || { ok=0; echo "launch $n: $bundle not in launchctl list" | tee -a "$out/summary.txt"; }
     xcrun simctl terminate "$udid" "$bundle" >/dev/null 2>&1 || true
     sleep 2
   done

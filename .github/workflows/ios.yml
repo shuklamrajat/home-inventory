@@ -128,7 +128,7 @@ jobs:
           fi
           d="$dest/$DEST_DIR"
           mkdir -p "$d"
-          cp out/ios/summary.txt out/ios/*.log "$d"/ 2>/dev/null || true
+          cp out/ios/summary.txt out/ios/*.log out/ios/launch*.txt "$d"/ 2>/dev/null || true
           cp -r out/ios/files out/ios/crash "$d"/ 2>/dev/null || true
           # Stills, and the videos when they are small enough for git.
           if [ -d out/ios/shots ]; then
