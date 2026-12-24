@@ -1,0 +1,57 @@
+{
+  "scenario": "home_inventory: outside_eea",
+  "timeZone": "EST",
+  "inputs": {},
+  "files": [
+    "ad_events.txt"
+  ],
+  "passed": false,
+  "checks": [
+    {
+      "name": "(#6): no consent form outside the EEA/UK",
+      "expected": [
+        "consent",
+        "init",
+        "banner:ca-app-pub-3940256099942544/9214589741"
+      ],
+      "observed": [
+        "consent",
+        "init",
+        "banner:ca-app-pub-3940256099942544/2435281174"
+      ],
+      "pass": false
+    },
+    {
+      "name": "(#12): the failed banner leaves no gap and no spinner",
+      "expected": [
+        false,
+        0.0,
+        false
+      ],
+      "observed": [
+        false,
+        0.0,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "name": "(#14): no retry loop after the failure",
+      "expected": 1,
+      "observed": 1,
+      "pass": true
+    },
+    {
+      "name": "(#6): no privacy choices row outside the EEA/UK",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "next launch: the banner shows and sits on the navigation",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    }
+  ]
+}

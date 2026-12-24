@@ -1,0 +1,197 @@
+{
+  "scenario": "home_inventory: backup with photos, restore, refusals, undo",
+  "timeZone": "EST",
+  "inputs": {},
+  "files": [
+    "housetally-backup.json"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "home value before the backup",
+      "expected": "$2,849.00",
+      "observed": "$2,849.00",
+      "pass": true
+    },
+    {
+      "name": "three photos and receipts on the phone",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "backup holds every table",
+      "expected": [
+        "rooms",
+        "items",
+        "attachments"
+      ],
+      "observed": [
+        "rooms",
+        "items",
+        "attachments"
+      ],
+      "pass": true
+    },
+    {
+      "name": "backup holds both items and three attachments",
+      "expected": [
+        2,
+        3
+      ],
+      "observed": [
+        2,
+        3
+      ],
+      "pass": true
+    },
+    {
+      "name": "backup carries every photo and receipt file",
+      "expected": [
+        "120c7855-8a1c-4426-93be-10f97ded0a8b.png",
+        "e62a18ef-caa3-4ec3-8152-7849a0b577d7.png",
+        "fe5df2ff-ddd4-439b-99a1-b68952f6d006.png"
+      ],
+      "observed": [
+        "120c7855-8a1c-4426-93be-10f97ded0a8b.png",
+        "e62a18ef-caa3-4ec3-8152-7849a0b577d7.png",
+        "fe5df2ff-ddd4-439b-99a1-b68952f6d006.png"
+      ],
+      "pass": true
+    },
+    {
+      "name": "bike photo left the phone, lamp photo arrived",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "a PDF is refused",
+      "expected": "This isn’t a Housetally backup file.",
+      "observed": "This isn’t a Housetally backup file.",
+      "pass": true
+    },
+    {
+      "name": "another app’s backup is refused, naming it",
+      "expected": "This backup is from Wrenchnote, not Housetally.",
+      "observed": "This backup is from Wrenchnote, not Housetally.",
+      "pass": true
+    },
+    {
+      "name": "a backup from a newer version is refused",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "an edited backup is refused",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "a backup with a damaged photo is refused",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "refused files changed nothing, on disk too",
+      "expected": [
+        "item 1 MacBook Pro 14",
+        "item 3 Floor lamp",
+        "att 1 1 photo e62a18ef-caa3-4ec3-8152-7849a0b577d7.png",
+        "att 2 1 receipt 120c7855-8a1c-4426-93be-10f97ded0a8b.png",
+        "att 4 3 photo 9e26ce54-d2a0-4553-a23f-f1d8ead45324.png",
+        "files 120c7855-8a1c-4426-93be-10f97ded0a8b.png,9e26ce54-d2a0-4553-a23f-f1d8ead45324.png,e62a18ef-caa3-4ec3-8152-7849a0b577d7.png"
+      ],
+      "observed": [
+        "item 1 MacBook Pro 14",
+        "item 3 Floor lamp",
+        "att 1 1 photo e62a18ef-caa3-4ec3-8152-7849a0b577d7.png",
+        "att 2 1 receipt 120c7855-8a1c-4426-93be-10f97ded0a8b.png",
+        "att 4 3 photo 9e26ce54-d2a0-4553-a23f-f1d8ead45324.png",
+        "files 120c7855-8a1c-4426-93be-10f97ded0a8b.png,9e26ce54-d2a0-4553-a23f-f1d8ead45324.png,e62a18ef-caa3-4ec3-8152-7849a0b577d7.png"
+      ],
+      "pass": true
+    },
+    {
+      "name": "preview counts what the file holds",
+      "expected": "It holds 5 rooms, 2 items, 3 photos and receipts.",
+      "observed": "It holds 5 rooms, 2 items, 3 photos and receipts.",
+      "pass": true
+    },
+    {
+      "name": "Cancel changes nothing",
+      "expected": [
+        "item 1 MacBook Pro 14",
+        "item 3 Floor lamp",
+        "att 1 1 photo e62a18ef-caa3-4ec3-8152-7849a0b577d7.png",
+        "att 2 1 receipt 120c7855-8a1c-4426-93be-10f97ded0a8b.png",
+        "att 4 3 photo 9e26ce54-d2a0-4553-a23f-f1d8ead45324.png",
+        "files 120c7855-8a1c-4426-93be-10f97ded0a8b.png,9e26ce54-d2a0-4553-a23f-f1d8ead45324.png,e62a18ef-caa3-4ec3-8152-7849a0b577d7.png"
+      ],
+      "observed": [
+        "item 1 MacBook Pro 14",
+        "item 3 Floor lamp",
+        "att 1 1 photo e62a18ef-caa3-4ec3-8152-7849a0b577d7.png",
+        "att 2 1 receipt 120c7855-8a1c-4426-93be-10f97ded0a8b.png",
+        "att 4 3 photo 9e26ce54-d2a0-4553-a23f-f1d8ead45324.png",
+        "files 120c7855-8a1c-4426-93be-10f97ded0a8b.png,9e26ce54-d2a0-4553-a23f-f1d8ead45324.png,e62a18ef-caa3-4ec3-8152-7849a0b577d7.png"
+      ],
+      "pass": true
+    },
+    {
+      "name": "restore brings back the bike with its photo, and drops the lamp and its photo",
+      "expected": [
+        "item 1 MacBook Pro 14",
+        "item 2 Road bike",
+        "att 1 1 photo e62a18ef-caa3-4ec3-8152-7849a0b577d7.png",
+        "att 2 1 receipt 120c7855-8a1c-4426-93be-10f97ded0a8b.png",
+        "att 3 2 photo fe5df2ff-ddd4-439b-99a1-b68952f6d006.png",
+        "files 120c7855-8a1c-4426-93be-10f97ded0a8b.png,e62a18ef-caa3-4ec3-8152-7849a0b577d7.png,fe5df2ff-ddd4-439b-99a1-b68952f6d006.png"
+      ],
+      "observed": [
+        "item 1 MacBook Pro 14",
+        "item 2 Road bike",
+        "att 1 1 photo e62a18ef-caa3-4ec3-8152-7849a0b577d7.png",
+        "att 2 1 receipt 120c7855-8a1c-4426-93be-10f97ded0a8b.png",
+        "att 3 2 photo fe5df2ff-ddd4-439b-99a1-b68952f6d006.png",
+        "files 120c7855-8a1c-4426-93be-10f97ded0a8b.png,e62a18ef-caa3-4ec3-8152-7849a0b577d7.png,fe5df2ff-ddd4-439b-99a1-b68952f6d006.png"
+      ],
+      "pass": true
+    },
+    {
+      "name": "a safety copy of the replaced data was kept",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "the home value redraws",
+      "expected": "$2,849.00",
+      "observed": "$2,849.00",
+      "pass": true
+    },
+    {
+      "name": "safety copy brings back the lamp and its photo",
+      "expected": [
+        "item 1 MacBook Pro 14",
+        "item 3 Floor lamp",
+        "att 1 1 photo e62a18ef-caa3-4ec3-8152-7849a0b577d7.png",
+        "att 2 1 receipt 120c7855-8a1c-4426-93be-10f97ded0a8b.png",
+        "att 4 3 photo 9e26ce54-d2a0-4553-a23f-f1d8ead45324.png",
+        "files 120c7855-8a1c-4426-93be-10f97ded0a8b.png,9e26ce54-d2a0-4553-a23f-f1d8ead45324.png,e62a18ef-caa3-4ec3-8152-7849a0b577d7.png"
+      ],
+      "observed": [
+        "item 1 MacBook Pro 14",
+        "item 3 Floor lamp",
+        "att 1 1 photo e62a18ef-caa3-4ec3-8152-7849a0b577d7.png",
+        "att 2 1 receipt 120c7855-8a1c-4426-93be-10f97ded0a8b.png",
+        "att 4 3 photo 9e26ce54-d2a0-4553-a23f-f1d8ead45324.png",
+        "files 120c7855-8a1c-4426-93be-10f97ded0a8b.png,9e26ce54-d2a0-4553-a23f-f1d8ead45324.png,e62a18ef-caa3-4ec3-8152-7849a0b577d7.png"
+      ],
+      "pass": true
+    }
+  ]
+}

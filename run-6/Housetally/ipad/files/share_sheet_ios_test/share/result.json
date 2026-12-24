@@ -1,0 +1,27 @@
+{
+  "scenario": "home_inventory: real iOS share sheet",
+  "timeZone": "EST",
+  "inputs": {},
+  "files": [],
+  "passed": false,
+  "checks": [
+    {
+      "name": "the backup file was written before the sheet opened",
+      "expected": 1,
+      "observed": 2,
+      "pass": false
+    },
+    {
+      "name": "no error while opening the share sheet",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "name": "no error dialog in the app",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    }
+  ]
+}
