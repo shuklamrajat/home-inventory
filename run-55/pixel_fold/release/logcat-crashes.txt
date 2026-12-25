@@ -1,0 +1,16 @@
+12-25 07:20:51.272   580   613 W ActivityManager: Slow operation: 149ms so far, now at startProcess: returned from zygote!
+12-25 07:20:51.280   580   613 W ActivityManager: Slow operation: 157ms so far, now at startProcess: done updating battery stats
+12-25 07:20:51.280   580   613 W ActivityManager: Slow operation: 157ms so far, now at startProcess: building log message
+12-25 07:20:51.280   580   613 W ActivityManager: Slow operation: 157ms so far, now at startProcess: starting to update pids map
+12-25 07:20:51.360   580   613 W ActivityManager: Slow operation: 238ms so far, now at startProcess: done updating pids map
+12-25 07:23:50.962  1092  1189 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1189 (bt_stack_manage), pid 1092 (droid.bluetooth)
+12-25 07:25:19.473   580   613 W ActivityManager: Slow operation: 88ms so far, now at startProcess: returned from zygote!
+12-25 07:25:19.474   580   613 W ActivityManager: Slow operation: 88ms so far, now at startProcess: done updating battery stats
+12-25 07:25:19.474   580   613 W ActivityManager: Slow operation: 88ms so far, now at startProcess: building log message
+12-25 07:25:19.474   580   613 W ActivityManager: Slow operation: 88ms so far, now at startProcess: starting to update pids map
+12-25 07:25:19.474   580   613 W ActivityManager: Slow operation: 88ms so far, now at startProcess: done updating pids map
+12-25 07:27:35.385   580   613 W ActivityManager: Slow operation: 72ms so far, now at startProcess: returned from zygote!
+12-25 07:27:35.711   580   613 W ActivityManager: Slow operation: 398ms so far, now at startProcess: done updating battery stats
+12-25 07:27:35.711   580   613 W ActivityManager: Slow operation: 398ms so far, now at startProcess: building log message
+12-25 07:27:35.711   580   613 W ActivityManager: Slow operation: 398ms so far, now at startProcess: starting to update pids map
+12-25 07:27:35.831   580   613 W ActivityManager: Slow operation: 518ms so far, now at startProcess: done updating pids map
