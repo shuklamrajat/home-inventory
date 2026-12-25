@@ -1,0 +1,213 @@
+{
+  "scenario": "home_inventory: eea",
+  "timeZone": "EST",
+  "inputs": {
+    "ADMOB_BANNER_ID passed to this debug run": "ca-app-pub-0000000000000000/0000000000"
+  },
+  "files": [
+    "ad_events.txt"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "launch 1: an item added with no consent given",
+      "expected": "$120.00",
+      "observed": "$120.00",
+      "pass": true
+    },
+    {
+      "name": "launch 1 (#1, #2): consent asked, nothing else requested",
+      "expected": [
+        "consent",
+        "form"
+      ],
+      "observed": [
+        "consent",
+        "form"
+      ],
+      "pass": true
+    },
+    {
+      "name": "launch 1 (#12): no banner and no gap above the navigation",
+      "expected": [
+        false,
+        0.0
+      ],
+      "observed": [
+        false,
+        0.0
+      ],
+      "pass": true
+    },
+    {
+      "name": "launch 1 (#5): no privacy choices row before any answer",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "launch 2 (#1): consent, then SDK start, then one banner",
+      "expected": [
+        "consent",
+        "form",
+        "consent",
+        "form",
+        "init",
+        "banner:ca-app-pub-3940256099942544/2435281174"
+      ],
+      "observed": [
+        "consent",
+        "form",
+        "consent",
+        "form",
+        "init",
+        "banner:ca-app-pub-3940256099942544/2435281174"
+      ],
+      "pass": true
+    },
+    {
+      "name": "launch 2 (#17): debug build uses Google's test unit, not the one passed in",
+      "expected": "banner:ca-app-pub-3940256099942544/2435281174",
+      "observed": "banner:ca-app-pub-3940256099942544/2435281174",
+      "pass": true
+    },
+    {
+      "name": "launch 2 (#9): ads show while Pro is free for everyone",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "launch 2 (#11): banner sits on top of the navigation bar",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "launch 2 (#11): banner is clear of the add button",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "launch 2: the dock holds the banner (60) and its seam (3), nothing more",
+      "expected": 63.0,
+      "observed": 63.0,
+      "pass": true
+    },
+    {
+      "name": "launch 2: the navigation bar stays at the bottom edge",
+      "expected": 1276.0,
+      "observed": 1276.0,
+      "pass": true
+    },
+    {
+      "name": "launch 2: banner carries an \"Ad\" tag",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "launch 2 (#11): no banner on the item form",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "launch 2: item added with the banner showing",
+      "expected": "$420.00",
+      "observed": "$420.00",
+      "pass": true
+    },
+    {
+      "name": "launch 2: Settings says Pro is free for now and ads keep it free",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "launch 2 (#5): privacy choices row shown once the SDK needs it",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "launch 2 (#7): banner leaves straight after the change",
+      "expected": [
+        false,
+        0.0
+      ],
+      "observed": [
+        false,
+        0.0
+      ],
+      "pass": true
+    },
+    {
+      "name": "launch 2 (#15): the banner was freed",
+      "expected": 1,
+      "observed": 1,
+      "pass": true
+    },
+    {
+      "name": "launch 2 (#14): one banner request so far, despite moving around",
+      "expected": 1,
+      "observed": 1,
+      "pass": true
+    },
+    {
+      "name": "launch 2 (#7): banner returns when ads are allowed again",
+      "expected": 2,
+      "observed": 2,
+      "pass": true
+    },
+    {
+      "name": "launch 3 (#3): last consent stands when the check fails",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "launch 3 (#4): the form never showed again after the answer",
+      "expected": 2,
+      "observed": 2,
+      "pass": true
+    },
+    {
+      "name": "launch 3: the SDK started once on each launch that could request ads (2 and 3)",
+      "expected": 2,
+      "observed": 2,
+      "pass": true
+    },
+    {
+      "name": "launch 4 (#9): billing live, not paid: ads show",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "launch 4 (#8): paid Pro removes the banner at once",
+      "expected": [
+        false,
+        0.0
+      ],
+      "observed": [
+        false,
+        0.0
+      ],
+      "pass": true
+    },
+    {
+      "name": "launch 4 (#15): that banner was freed",
+      "expected": 4,
+      "observed": 4,
+      "pass": true
+    },
+    {
+      "name": "launch 4: Settings shows Pro as active",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    }
+  ]
+}

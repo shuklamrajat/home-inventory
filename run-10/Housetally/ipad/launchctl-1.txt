@@ -1,0 +1,1 @@
+19880	0	UIKitApplication:com.studioswiddle.housetally[2a29][rb-legacy]
