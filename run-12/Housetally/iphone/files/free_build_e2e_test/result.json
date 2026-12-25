@@ -1,0 +1,105 @@
+{
+  "scenario": "home_inventory: Housetally as shipped now: every Pro feature free, privacy link",
+  "timeZone": "EST",
+  "inputs": {},
+  "files": [
+    "inventory.csv"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "desktop build shows no ad",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "26th item: no paywall",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "26 items saved",
+      "expected": 26,
+      "observed": 26,
+      "pass": true
+    },
+    {
+      "name": "total after the 26th item",
+      "expected": "$550.00",
+      "observed": "$550.00",
+      "pass": true
+    },
+    {
+      "name": "export: no paywall",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "CSV lists the lawn mower and all 26 items",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "Settings says Pro is free for now",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "tapping the Pro row opens no paywall",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "privacy policy opens this app's own page",
+      "expected": [
+        "https://shuklamrajat.github.io/widdle-privacy/housetally/"
+      ],
+      "observed": [
+        "https://shuklamrajat.github.io/widdle-privacy/housetally/"
+      ],
+      "pass": true
+    },
+    {
+      "name": "no error after the link opened",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "no browser: the address is shown instead",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "About row names the app, its version and its maker",
+      "expected": "Housetally | Everything you own, ready for an insurance claim\nVersion 0.1.0 · Made by Devs at Widdle Studios",
+      "observed": "Housetally | Everything you own, ready for an insurance claim\nVersion 0.1.0 · Made by Devs at Widdle Studios",
+      "pass": true
+    },
+    {
+      "name": "About row shows the drawn logo, not the plain brand dot",
+      "expected": 1,
+      "observed": 1,
+      "pass": true
+    },
+    {
+      "name": "after a restart: 27th item still free",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "nothing about Pro was stored on the phone",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+24516	0	UIKitApplication:com.studioswiddle.housetally[15e6][rb-legacy]
