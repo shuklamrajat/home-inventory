@@ -1,0 +1,51 @@
+{
+  "scenario": "home_inventory: main screens at device size",
+  "timeZone": "EST",
+  "inputs": {},
+  "files": [],
+  "passed": true,
+  "checks": [
+    {
+      "name": "welcome: drawn at 1125x2436 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "name": "rooms: drawn at 1125x2436 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "name": "items: drawn at 1125x2436 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "name": "warranties: drawn at 1125x2436 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "name": "new_item: drawn at 1125x2436 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "name": "settings: drawn at 1125x2436 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "name": "backup: drawn at 1125x2436 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    }
+  ]
+}
