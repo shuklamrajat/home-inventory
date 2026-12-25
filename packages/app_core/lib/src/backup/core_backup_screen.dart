@@ -90,8 +90,12 @@ class _CoreBackupScreenState extends ConsumerState<CoreBackupScreen> {
       // The share sheet or the file picker failed: say so rather than nothing.
       if (mounted) await _refused('Something went wrong, and nothing in the app was changed. ($e)');
     } finally {
-      if (mounted) setState(() => _busy = false);
-      ref.invalidate(_backupListProvider);
+      // The person may have left this screen while the job ran (Back during a
+      // restore): the job still finishes, but this screen must not be touched.
+      if (mounted) {
+        setState(() => _busy = false);
+        ref.invalidate(_backupListProvider);
+      }
     }
   }
 
@@ -114,12 +118,13 @@ class _CoreBackupScreenState extends ConsumerState<CoreBackupScreen> {
   });
 
   Future<void> _restoreBytes(Uint8List bytes) => _run(() async {
-    final preview = _svc.inspect(bytes);
+    final svc = _svc;
+    final preview = svc.inspect(bytes);
     if (!mounted) return;
     final ok = await _confirm(preview);
-    if (ok != true) return;
-    await _svc.restore(preview);
-    if (mounted) _snack('Restored the backup from ${_when(preview.createdAt, _svc.clock())}.');
+    if (ok != true || !mounted) return;
+    await svc.restore(preview);
+    if (mounted) _snack('Restored the backup from ${_when(preview.createdAt, svc.clock())}.');
   });
 
   Future<bool?> _confirm(CoreBackupPreview b) {

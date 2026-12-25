@@ -67,6 +67,11 @@ else
   status=1
 fi
 
+# True once the log shows a test running (any line past "loading").
+test_started() {
+  grep -E '^[0-9]{2}:[0-9]{2} \+[0-9]+( -[0-9]+)?: ' "$1" 2>/dev/null | grep -qv ': loading '
+}
+
 for t in "$app"/integration_test/*_test.dart; do
   name=$(basename "$t" .dart)
   art="$out/files/$name"
@@ -85,10 +90,34 @@ for t in "$app"/integration_test/*_test.dart; do
   ) &
   shots=$!
   start=$(date +%s)
-  (cd "$app" && limit 1200 flutter test "integration_test/$name.dart" -d "$udid" --reporter expanded \
-    --dart-define=ARTIFACT_DIR="$art" \
-    --dart-define=ADMOB_BANNER_ID=ca-app-pub-0000000000000000/0000000000) > "$out/$name.log" 2>&1
-  rc=$?
+  # A test that is built and installed but never starts (the app sits on its
+  # launch screen because the test runner never attached) is stopped after 5
+  # minutes and run once more. A test that started is never retried.
+  for attempt in 1 2; do
+    (cd "$app" && limit 1200 flutter test "integration_test/$name.dart" -d "$udid" --reporter expanded \
+      --dart-define=ARTIFACT_DIR="$art" \
+      --dart-define=ADMOB_BANNER_ID=ca-app-pub-0000000000000000/0000000000) > "$out/$name.log" 2>&1 &
+    tp=$!
+    built=0; stuck=0
+    while kill -0 "$tp" 2>/dev/null; do
+      sleep 10
+      if [ $built -eq 0 ] && grep -q 'Xcode build done' "$out/$name.log"; then built=$(date +%s); fi
+      if [ $built -gt 0 ] && ! test_started "$out/$name.log" && [ $(( $(date +%s) - built )) -gt 300 ]; then
+        stuck=1
+        pkill -TERM -P "$tp" 2>/dev/null; kill "$tp" 2>/dev/null
+        break
+      fi
+    done
+    wait "$tp"; rc=$?
+    [ $stuck -eq 1 ] && rc=143
+    [ $rc -eq 0 ] && break
+    test_started "$out/$name.log" && break
+    [ $attempt -eq 1 ] || break
+    cp "$out/$name.log" "$out/$name-attempt1.log"
+    echo "RETRY $name: the test never started on the simulator (stuck on the launch screen)" | tee -a "$out/summary.txt"
+    xcrun simctl terminate "$udid" "$bundle" >/dev/null 2>&1 || true
+    xcrun simctl uninstall "$udid" "$bundle" >/dev/null 2>&1 || true
+  done
   secs=$(( $(date +%s) - start ))
   # One last picture of where the test ended, then stop the recorders.
   xcrun simctl io "$udid" screenshot "$out/shots/$name/zz-end.png" >/dev/null 2>&1 || true
@@ -105,7 +134,7 @@ for t in "$app"/integration_test/*_test.dart; do
     echo "FAIL $name: iOS wrote a crash report (${secs}s): $(basename -a $crashed | tr '\n' ' ')" | tee -a "$out/summary.txt"
     status=1
   else
-    echo "FAIL $name (${secs}s$([ $rc -eq 142 ] && echo ', over its 20-minute limit')):" | tee -a "$out/summary.txt"
+    echo "FAIL $name (${secs}s$([ $rc -eq 142 ] && echo ', over its 20-minute limit')$([ $rc -eq 143 ] && echo ', never started on the simulator, twice')):" | tee -a "$out/summary.txt"
     grep -E '══╡|Expected:|Actual:|Which:|^\s*#[0-9] |The following|Error' "$out/$name.log" | head -n 25 | tee -a "$out/summary.txt"
     echo "---- last lines of $name.log ----"
     tail -n 40 "$out/$name.log"
