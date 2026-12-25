@@ -13,7 +13,12 @@ name: TestFlight upload
 # The key's id and the team's issuer id are names, not secrets: they are
 # below (a repo secret of the same name overrides them).
 
+# Start it by pushing a tag named testflight-<app>-<anything>, for example
+# testflight-wagebird-1 (a run started from the Actions page works too once
+# this file is on the default branch).
 on:
+  push:
+    tags: ['testflight-*']
   workflow_dispatch:
     inputs:
       app:
@@ -38,7 +43,15 @@ jobs:
     steps:
       - name: Skip apps that were not picked
         id: pick
-        run: echo "go=${{ matrix.app.name == inputs.app }}" >> "$GITHUB_OUTPUT"
+        env:
+          PICKED: ${{ inputs.app || github.ref_name }}
+          NAME: ${{ matrix.app.name }}
+        run: |
+          picked=$(echo "$PICKED" | tr '[:upper:]' '[:lower:]')
+          name=$(echo "$NAME" | tr '[:upper:]' '[:lower:]')
+          case "$picked" in "$name"|testflight-"$name"-*) go=true ;; *) go=false ;; esac
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+          echo "$NAME: $go"
 
       - uses: actions/checkout@v4
         if: steps.pick.outputs.go == 'true'
