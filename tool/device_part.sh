@@ -113,6 +113,7 @@ for t in "$app"/integration_test/*_test.dart; do
     grep -q -- '+0 -1: loading .*\[E\]' "$out/$name.log" || break
     grep -qE 'Service has disappeared|Service connection disposed|Failed to start Dart Development Service|VmServiceDisappeared' "$out/$name.log" || break
     [ $attempt -eq 1 ] || break
+    timeout 90 adb wait-for-device >/dev/null 2>&1 || true
     device_ok || break
     cp "$out/$name.log" "$out/$name-attempt1.log"
     echo "RETRY $name: the test never started (the emulator's debug link dropped while loading)" | tee -a "$out/summary.txt"
