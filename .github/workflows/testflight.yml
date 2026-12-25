@@ -31,7 +31,23 @@ permissions:
   contents: read
 
 jobs:
+  key:
+    # Quick check on a Linux machine, so a missing key shows in seconds
+    # rather than after waiting for a Mac.
+    runs-on: ubuntu-latest
+    steps:
+      - name: Is the App Store Connect key secret there?
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          if [ -z "$ASC_KEY_P8" ]; then
+            echo "::error::This repo has no ASC_KEY_P8 repository secret (Settings > Secrets and variables > Actions > Repository secrets)"; exit 1
+          fi
+          head -n 1 <<< "$ASC_KEY_P8" | grep -q -- '-----BEGIN PRIVATE KEY-----' || { echo "::error::ASC_KEY_P8 is there but doesn't start like a .p8 key file"; exit 1; }
+          echo "ASC_KEY_P8 is there and looks like a key file"
+
   testflight:
+    needs: key
     runs-on: macos-latest
     timeout-minutes: 90
     strategy:
