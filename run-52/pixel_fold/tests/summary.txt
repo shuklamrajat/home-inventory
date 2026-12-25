@@ -1,0 +1,20 @@
+Device: pixel_fold API 35, part: tests
+PASS ads_e2e_test (101s)
+PASS app_e2e_test (255s)
+FAIL backup_e2e_test (96s):
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+#0      ConsumerStatefulElement._assertNotDisposed (package:flutter_riverpod/src/core/consumer.dart:471:7)
+#1      ConsumerStatefulElement.invalidate (package:flutter_riverpod/src/core/consumer.dart:575:5)
+#2      _CoreBackupScreenState._run (package:app_core/src/backup/core_backup_screen.dart:94:11)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown running a test (but after the test had completed):
+#0      ChangeNotifier.debugAssertNotDisposed.<anonymous closure> (package:flutter/src/foundation/change_notifier.dart:184:9)
+#1      ChangeNotifier.debugAssertNotDisposed (package:flutter/src/foundation/change_notifier.dart:191:6)
+#2      ChangeNotifier.notifyListeners (package:flutter/src/foundation/change_notifier.dart:414:27)
+#3      FocusManager.applyFocusChangesIfNeeded (package:flutter/src/widgets/focus_manager.dart:2016:7)
+PASS free_build_e2e_test (62s)
+PASS screens_ios_test (38s)
+PASS share_sheet_ios_test (42s)
+PASS tour_e2e_test (52s)
+RESULT: tests on pixel_fold API 35 FAILED
