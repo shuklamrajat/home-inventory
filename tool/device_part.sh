@@ -17,6 +17,10 @@ mkdir -p "$out"
 out=$(cd "$out" && pwd)
 status_file=${STATUS_FILE:-$out/status}
 
+# True once the log shows a test running (any line past "loading").
+test_started() {
+  grep -E '^[0-9]{2}:[0-9]{2} \+[0-9]+( -[0-9]+)?: ' "$1" 2>/dev/null | grep -qv ': loading '
+}
 device_ok() {
   [ "$(timeout 20 adb get-state 2>/dev/null)" = device ] &&
     [ "$(timeout 20 adb shell echo ok 2>/dev/null | tr -d '\r')" = ok ]
@@ -107,16 +111,33 @@ for t in "$app"/integration_test/*_test.dart; do
   for attempt in 1 2; do
     (cd "$app" && timeout 900 flutter test "integration_test/$name.dart" -d "$dev" --reporter expanded \
       --dart-define=ARTIFACT_DIR="$art" \
-      --dart-define=ADMOB_BANNER_ID=ca-app-pub-0000000000000000/0000000000) > "$out/$name.log" 2>&1
-    rc=$?
+      --dart-define=ADMOB_BANNER_ID=ca-app-pub-0000000000000000/0000000000) > "$out/$name.log" 2>&1 &
+    tp=$!
+    # A test that was installed but never starts is stopped after 5 minutes,
+    # instead of sitting out the whole 15-minute limit.
+    installed=0; stuck=0
+    while kill -0 "$tp" 2>/dev/null; do
+      sleep 10
+      if [ $installed -eq 0 ] && grep -q '^Installing build/' "$out/$name.log"; then installed=$(date +%s); fi
+      if [ $installed -gt 0 ] && ! test_started "$out/$name.log" && [ $(( $(date +%s) - installed )) -gt 300 ]; then
+        stuck=1
+        pkill -TERM -P "$tp" 2>/dev/null; kill "$tp" 2>/dev/null
+        break
+      fi
+    done
+    wait "$tp"; rc=$?
+    [ $stuck -eq 1 ] && rc=125
     [ $rc -eq 0 ] && break
-    grep -q -- '+0 -1: loading .*\[E\]' "$out/$name.log" || break
-    grep -qE 'Service has disappeared|Service connection disposed|Failed to start Dart Development Service|VmServiceDisappeared' "$out/$name.log" || break
+    test_started "$out/$name.log" && break
+    if [ $stuck -eq 0 ]; then
+      grep -q -- '+0 -1: loading .*\[E\]' "$out/$name.log" || break
+      grep -qE 'Service has disappeared|Service connection disposed|Failed to start Dart Development Service|VmServiceDisappeared' "$out/$name.log" || break
+    fi
     [ $attempt -eq 1 ] || break
     timeout 90 adb wait-for-device >/dev/null 2>&1 || true
     device_ok || break
     cp "$out/$name.log" "$out/$name-attempt1.log"
-    echo "RETRY $name: the test never started (the emulator's debug link dropped while loading)" | tee -a "$out/summary.txt"
+    echo "RETRY $name: the test never started (the emulator's debug link dropped or hung while loading)" | tee -a "$out/summary.txt"
     timeout 60 adb uninstall "$pkg" >/dev/null 2>&1 || true
   done
   timeout 60 adb logcat -d > "$out/$name-logcat.txt" 2>/dev/null || true
@@ -133,7 +154,7 @@ for t in "$app"/integration_test/*_test.dart; do
     [ $status -eq 0 ] && status=3
     break
   else
-    echo "FAIL $name (${secs}s$([ $rc -eq 124 ] && echo ', over its 15-minute limit')):" | tee -a "$out/summary.txt"
+    echo "FAIL $name (${secs}s$([ $rc -eq 124 ] && echo ', over its 15-minute limit')$([ $rc -eq 125 ] && echo ', never started on the emulator, twice')):" | tee -a "$out/summary.txt"
     grep -E '══╡|Expected:|Actual:|Which:|^\s*#[0-9] |The following' "$out/$name.log" | head -n 25 | tee -a "$out/summary.txt"
     status=1
   fi
