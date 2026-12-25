@@ -29,12 +29,16 @@ jobs:
       fail-fast: false
       matrix:
         app:
-          - { dir: apps/home_inventory, bundle: com.studioswiddle.housetally, name: Housetally }
+          - { dir: apps/home_inventory, bundle: com.studioswiddle.housetally, name: Housetally, admob_app: 'ca-app-pub-4772684050013957~6917569897', admob_banner: 'ca-app-pub-4772684050013957/6777969092' }
         device: [iphone, ipad]
     env:
       APP_DIR: ${{ matrix.app.dir }}
       BUNDLE: ${{ matrix.app.bundle }}
       APP_NAME: ${{ matrix.app.name }}
+      # The app's own AdMob ids (studioswiddle AdMob account). The app id is in
+      # Info.plist; the banner unit goes into release builds only.
+      ADMOB_APP_ID: ${{ matrix.app.admob_app }}
+      ADMOB_BANNER_ID: ${{ matrix.app.admob_banner }}
     steps:
       - uses: actions/checkout@v4
 
@@ -49,7 +53,7 @@ jobs:
 
       - name: Build for iPhone, release, unsigned
         working-directory: ${{ env.APP_DIR }}
-        run: flutter build ios --release --no-codesign --build-number=${{ github.run_number }}
+        run: flutter build ios --release --no-codesign --build-number=${{ github.run_number }} --dart-define=ADMOB_BANNER_ID="$ADMOB_BANNER_ID"
 
       - name: Check the built app's id, name, version and ads setup
         working-directory: ${{ env.APP_DIR }}
@@ -66,6 +70,8 @@ jobs:
           [ "$shown" = "$APP_NAME" ] || { echo "::error::Home screen name is $shown, want $APP_NAME"; exit 1; }
           [ "$build" = "${{ github.run_number }}" ] || { echo "::error::Build number is $build"; exit 1; }
           [ -n "$gad" ] || { echo "::error::No GADApplicationIdentifier: the ads SDK stops the app at launch without one"; exit 1; }
+          [ "$gad" = "$ADMOB_APP_ID" ] || { echo "::error::GADApplicationIdentifier is $gad, want this app's own AdMob app $ADMOB_APP_ID"; exit 1; }
+          grep -aqF "$ADMOB_BANNER_ID" build/ios/iphoneos/Runner.app/Frameworks/App.framework/App || { echo "::error::The release code doesn't carry banner unit $ADMOB_BANNER_ID"; exit 1; }
           [ "$crypto" = "false" ] || { echo "::error::ITSAppUsesNonExemptEncryption should be false (the apps use no encryption of their own)"; exit 1; }
           # The iOS project and the built app's settings (not the code: the
           # privacy policy's web address is meant to be in there).

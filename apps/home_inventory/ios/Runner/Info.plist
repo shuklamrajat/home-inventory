@@ -4,7 +4,7 @@
 <dict>
 	<!-- Google's sample AdMob app id (test ads only); replace before an iOS release. -->
 	<key>GADApplicationIdentifier</key>
-	<string>ca-app-pub-3940256099942544~1458002511</string>
+	<string>ca-app-pub-4772684050013957~6917569897</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
