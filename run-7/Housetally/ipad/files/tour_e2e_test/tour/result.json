@@ -1,0 +1,415 @@
+{
+  "scenario": "home_inventory: tour",
+  "timeZone": "EST",
+  "inputs": {},
+  "files": [
+    "stop_1.png",
+    "stop_2.png",
+    "stop_3.png",
+    "stop_4.png",
+    "stop_5.png",
+    "stop_6.png",
+    "ad_events.txt"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "launch 1 (#1, #2): no tour while consent is pending",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "launch 1: the consent step is still running",
+      "expected": [
+        "consent"
+      ],
+      "observed": [
+        "consent"
+      ],
+      "pass": true
+    },
+    {
+      "name": "launch 1 (#2): consent form and SDK start came first, then the tour",
+      "expected": [
+        "consent",
+        "form",
+        "init"
+      ],
+      "observed": [
+        "consent",
+        "form",
+        "init"
+      ],
+      "pass": true
+    },
+    {
+      "name": "launch 1 (#11): no ad requested while the tour has not been seen",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "name": "launch 1 (#11): no banner under the tour",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "launch 1 stop 1: title",
+      "expected": "Add what you own",
+      "observed": "Add what you own",
+      "pass": true
+    },
+    {
+      "name": "launch 1 stop 1: count",
+      "expected": "1 of 6",
+      "observed": "1 of 6",
+      "pass": true
+    },
+    {
+      "name": "launch 1 stop 1 (#6): spotlight on add-item",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "why": "Rect.fromLTRB(256.5, 556.2, 403.4, 628.2) vs Rect.fromLTRB(256.5, 556.2, 403.4, 628.2)"
+    },
+    {
+      "name": "launch 1 (#10): taps on the tour press nothing underneath",
+      "expected": [
+        false,
+        true
+      ],
+      "observed": [
+        false,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "name": "launch 1 stop 2: title",
+      "expected": "Room by room",
+      "observed": "Room by room",
+      "pass": true
+    },
+    {
+      "name": "launch 1 stop 2: count",
+      "expected": "2 of 6",
+      "observed": "2 of 6",
+      "pass": true
+    },
+    {
+      "name": "launch 1 stop 2 (#6): spotlight on tab-rooms",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "why": "Rect.fromLTRB(-8.0, 628.2, 145.1, 724.2) vs Rect.fromLTRB(-8.0, 628.2, 145.1, 724.2)"
+    },
+    {
+      "name": "launch 1 stop 3: title",
+      "expected": "Every item",
+      "observed": "Every item",
+      "pass": true
+    },
+    {
+      "name": "launch 1 stop 3: count",
+      "expected": "3 of 6",
+      "observed": "3 of 6",
+      "pass": true
+    },
+    {
+      "name": "launch 1 stop 3 (#6): spotlight on tab-items",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "why": "Rect.fromLTRB(129.1, 628.2, 282.3, 724.2) vs Rect.fromLTRB(129.1, 628.2, 282.3, 724.2)"
+    },
+    {
+      "name": "launch 2 (#4): the tour came back after closing mid-way",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "launch 2 stop 1: title",
+      "expected": "Add what you own",
+      "observed": "Add what you own",
+      "pass": true
+    },
+    {
+      "name": "launch 2 stop 1: count",
+      "expected": "1 of 6",
+      "observed": "1 of 6",
+      "pass": true
+    },
+    {
+      "name": "launch 2 stop 1 (#6): spotlight on add-item",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "why": "Rect.fromLTRB(256.5, 556.2, 403.4, 628.2) vs Rect.fromLTRB(256.5, 556.2, 403.4, 628.2)"
+    },
+    {
+      "name": "launch 2 (#9): no Back on the first stop",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "launch 2 (#9): Back returns to stop 1",
+      "expected": "Add what you own",
+      "observed": "Add what you own",
+      "pass": true
+    },
+    {
+      "name": "launch 2 stop 2: title",
+      "expected": "Room by room",
+      "observed": "Room by room",
+      "pass": true
+    },
+    {
+      "name": "launch 2 stop 2: count",
+      "expected": "2 of 6",
+      "observed": "2 of 6",
+      "pass": true
+    },
+    {
+      "name": "launch 2 stop 2 (#6): spotlight on tab-rooms",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "why": "Rect.fromLTRB(-8.0, 628.2, 145.1, 724.2) vs Rect.fromLTRB(-8.0, 628.2, 145.1, 724.2)"
+    },
+    {
+      "name": "launch 2 stop 3: title",
+      "expected": "Every item",
+      "observed": "Every item",
+      "pass": true
+    },
+    {
+      "name": "launch 2 stop 3: count",
+      "expected": "3 of 6",
+      "observed": "3 of 6",
+      "pass": true
+    },
+    {
+      "name": "launch 2 stop 3 (#6): spotlight on tab-items",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "why": "Rect.fromLTRB(129.1, 628.2, 282.3, 724.2) vs Rect.fromLTRB(129.1, 628.2, 282.3, 724.2)"
+    },
+    {
+      "name": "launch 2 stop 4: title",
+      "expected": "Warranties",
+      "observed": "Warranties",
+      "pass": true
+    },
+    {
+      "name": "launch 2 stop 4: count",
+      "expected": "4 of 6",
+      "observed": "4 of 6",
+      "pass": true
+    },
+    {
+      "name": "launch 2 stop 4 (#6): spotlight on tab-warranties",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "why": "Rect.fromLTRB(266.3, 628.2, 419.4, 724.2) vs Rect.fromLTRB(266.3, 628.2, 419.4, 724.2)"
+    },
+    {
+      "name": "launch 2 stop 5: title",
+      "expected": "Ready for a claim",
+      "observed": "Ready for a claim",
+      "pass": true
+    },
+    {
+      "name": "launch 2 stop 5: count",
+      "expected": "5 of 6",
+      "observed": "5 of 6",
+      "pass": true
+    },
+    {
+      "name": "launch 2 stop 5 (#6): spotlight on export-menu",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "why": "Rect.fromLTRB(307.4, 20.4, 371.4, 84.4) vs Rect.fromLTRB(307.4, 20.4, 371.4, 84.4)"
+    },
+    {
+      "name": "launch 2 stop 6: title",
+      "expected": "Settings and Pro",
+      "observed": "Settings and Pro",
+      "pass": true
+    },
+    {
+      "name": "launch 2 stop 6: count",
+      "expected": "6 of 6",
+      "observed": "6 of 6",
+      "pass": true
+    },
+    {
+      "name": "launch 2 stop 6 (#6): spotlight on open-settings",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "why": "Rect.fromLTRB(355.4, 20.4, 419.4, 84.4) vs Rect.fromLTRB(355.4, 20.4, 419.4, 84.4)"
+    },
+    {
+      "name": "launch 2 (#9): last stop has Got it and no Skip",
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "observed": [
+        true,
+        false,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "name": "launch 2 (#3): finishing closes the tour and is stored",
+      "expected": [
+        false,
+        true
+      ],
+      "observed": [
+        false,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "name": "launch 2 (#12): the banner arrives after the tour",
+      "expected": [
+        1,
+        true
+      ],
+      "observed": [
+        1,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "name": "launch 3 (#3): no tour after it was finished",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "launch 3 (#5): Settings closed and the tour runs over home",
+      "expected": [
+        false,
+        true
+      ],
+      "observed": [
+        false,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "name": "launch 3 (#11): the banner left for the tour",
+      "expected": [
+        false,
+        0.0
+      ],
+      "observed": [
+        false,
+        0.0
+      ],
+      "pass": true
+    },
+    {
+      "name": "launch 3: the add button moved down when the banner left",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "launch 3 (#7, after the move) stop 1: title",
+      "expected": "Add what you own",
+      "observed": "Add what you own",
+      "pass": true
+    },
+    {
+      "name": "launch 3 (#7, after the move) stop 1: count",
+      "expected": "1 of 6",
+      "observed": "1 of 6",
+      "pass": true
+    },
+    {
+      "name": "launch 3 (#7, after the move) stop 1 (#6): spotlight on add-item",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "why": "Rect.fromLTRB(256.3, 556.2, 403.2, 628.2) vs Rect.fromLTRB(256.5, 556.2, 403.4, 628.2)"
+    },
+    {
+      "name": "launch 3: skipping closes the tour",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "launch 3 (#12): the banner came back after the replay",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "launch 4 (#3): still no tour after a skip",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "launch 4 (another tab) stop 1: title",
+      "expected": "Add what you own",
+      "observed": "Add what you own",
+      "pass": true
+    },
+    {
+      "name": "launch 4 (another tab) stop 1: count",
+      "expected": "1 of 6",
+      "observed": "1 of 6",
+      "pass": true
+    },
+    {
+      "name": "launch 4 (another tab) stop 1 (#6): spotlight on add-item",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "why": "Rect.fromLTRB(256.5, 556.2, 403.4, 628.2) vs Rect.fromLTRB(256.5, 556.2, 403.4, 628.2)"
+    },
+    {
+      "name": "launch 4 stop 2: title",
+      "expected": "Room by room",
+      "observed": "Room by room",
+      "pass": true
+    },
+    {
+      "name": "launch 4 stop 2: count",
+      "expected": "2 of 6",
+      "observed": "2 of 6",
+      "pass": true
+    },
+    {
+      "name": "launch 4 stop 2 (#6): spotlight on tab-rooms",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "why": "Rect.fromLTRB(-8.0, 628.2, 145.1, 724.2) vs Rect.fromLTRB(-8.0, 628.2, 145.1, 724.2)"
+    },
+    {
+      "name": "launch 4: back to normal use",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    }
+  ]
+}
