@@ -67,3 +67,5 @@ Stufflog, StuffID, Stuffinder), Thingbook (Thingsbook).
 - App Store also has a separate 30-character subtitle field, so the App Store name could be just the
   brand plus a short phrase and the subtitle can hold more keywords.
 - Domains were not checked or bought.
+
+**Dec 25, 2026:** Apple refused "Housetally: Home Inventory" because another App Store app already uses that name. On Rajat's word ("Pick something else make the changes on Playstore as well"), both stores now use **Housetally: Belongings Tracker** (30/30). The app's own name on the phone stays Housetally.

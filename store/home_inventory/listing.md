@@ -7,7 +7,7 @@ field, so they are worked into the title, short and full description.
 
 | Field | Value | Count |
 |---|---|---|
-| App name (30) | Housetally: Home Inventory | 26 |
+| App name (30) | Housetally: Belongings Tracker | 30 |
 | Short description (80) | Home inventory with photos, receipts & warranty tracker. Claim-ready PDF report. | 80 |
 | Full description (4000) | below | 3943 |
 | Category | House & Home (Play) / Lifestyle (App Store) | |
