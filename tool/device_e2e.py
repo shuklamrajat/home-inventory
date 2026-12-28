@@ -375,6 +375,31 @@ def share_sheet_opens(name, open_it):
     check(f'{name}: still running after closing the share sheet', True, alive())
 
 
+def paywall_opens(name, open_it):
+    """Runs [open_it] on a Pro feature in the release build, where nothing is
+    bought: expects the app's own Pro screen (not a crash, not a blank page),
+    with either the store's offer or the honest "can't be reached" message
+    when the emulator has no signed-in Play account; closes it again."""
+    open_it()
+    title = f"{APP_NAMES.get(ARGS.package, '')} Pro"
+    check(f'{name}: opens the Pro screen', True, bool(wait(title, timeout=20)))
+    end = time.time() + 20
+    state = None
+    while time.time() < end and not state:
+        if find("can't be reached"):
+            state = 'store unreachable'
+        elif find('free trial'):
+            state = 'store offer'
+        time.sleep(1)
+    print(f'note: {name}: the Pro screen shows the {state}', flush=True)
+    check(f'{name}: the Pro screen shows the offer or says the store is unreachable', True, bool(state))
+    check(f'{name}: no share sheet without Pro', False,
+          any(n['package'] != ARGS.package for n in nodes(any_app=True)))
+    adb('shell', 'input', 'keyevent', 'KEYCODE_BACK')
+    time.sleep(2)
+    check(f'{name}: still running after closing the Pro screen', True, alive())
+
+
 def screen_changes(still_there):
     """Turns the phone sideways and back, and folds and unfolds a Fold, each
     time checking the app is alive and the entries are still on screen."""
@@ -448,7 +473,7 @@ def wagebird():
     check('edit: changing the end to 14:00 makes it 6h', True, bool(find('6h')))
     screen_changes(lambda: bool(find('6h')))
     settings_open()
-    share_sheet_opens('timesheet CSV export', lambda: (tap('Pay'), tap_scrolled('CSV')))
+    paywall_opens('timesheet CSV export', lambda: (tap('Pay'), tap_scrolled('CSV')))
     tap('Week')
 
     def after_reopen():
@@ -497,7 +522,7 @@ def wrenchnote():
     to_top()
     screen_changes(lambda: reveal(seen))
     settings_open()
-    share_sheet_opens('cost report CSV export', lambda: (tap('Costs'), tap_scrolled('CSV')))
+    paywall_opens('cost report CSV export', lambda: (tap('Costs'), tap_scrolled('CSV')))
 
     def after_reopen():
         wait('Civic', timeout=40)
@@ -546,7 +571,7 @@ def housetally():
     check('edit: the new price ($350.00) is counted instead', True, gone(lambda: not has()))
     screen_changes(has)
     settings_open()
-    share_sheet_opens('inventory CSV export', lambda: (tap('Show menu'), tap('Spreadsheet (CSV)')))
+    paywall_opens('inventory CSV export', lambda: (tap('Show menu'), tap('Spreadsheet (CSV)')))
 
     def after_reopen():
         wait('Add item', timeout=40)
