@@ -1,0 +1,1 @@
+18680	0	UIKitApplication:com.studioswiddle.housetally[bf31][rb-legacy]
