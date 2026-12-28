@@ -104,17 +104,19 @@ jobs:
           flutter build ios --release --config-only --no-codesign --build-number=${{ github.run_number }}00 \
             --dart-define=ADMOB_BANNER_ID='${{ matrix.app.admob_banner }}'
 
-      - name: Archive, signed by Xcode with the team key
+      - name: Archive (unsigned; the export step signs it for the App Store)
         if: steps.pick.outputs.go == 'true'
         working-directory: ${{ matrix.app.dir }}/ios
+        # Automatic signing at archive time asks for a development profile,
+        # which needs a registered iPhone. The team has none, so the archive is
+        # built unsigned and the export signs it with an App Store
+        # distribution certificate and profile, which need no device.
         run: |
           xcodebuild -workspace Runner.xcworkspace -scheme Runner -configuration Release \
             -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Runner.xcarchive" archive \
-            DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$KEY_PATH" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID"
+            DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
 
-      - name: Upload to App Store Connect (TestFlight)
+      - name: Sign and upload to App Store Connect (TestFlight)
         if: steps.pick.outputs.go == 'true'
         run: |
           cat > "$RUNNER_TEMP/export.plist" <<PLIST
