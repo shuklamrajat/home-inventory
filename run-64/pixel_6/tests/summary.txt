@@ -1,0 +1,9 @@
+Device: pixel_6 API 35, part: tests
+PASS ads_e2e_test (100s)
+PASS app_e2e_test (180s)
+PASS backup_e2e_test (80s)
+PASS billing_e2e_test (70s)
+PASS screens_ios_test (40s)
+PASS share_sheet_ios_test (40s)
+PASS tour_e2e_test (51s)
+RESULT: tests on pixel_6 API 35 passed
