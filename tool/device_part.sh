@@ -134,7 +134,10 @@ for t in "$app"/integration_test/*_test.dart; do
       grep -qE 'Service has disappeared|Service connection disposed|Failed to start Dart Development Service|VmServiceDisappeared' "$out/$name.log" || break
     fi
     [ $attempt -eq 1 ] || break
+    # The emulator often drops for a moment right after the debug link does:
+    # give it up to two minutes to answer again before giving up.
     timeout 90 adb wait-for-device >/dev/null 2>&1 || true
+    for _ in 1 2 3 4 5 6; do device_ok && break; sleep 5; timeout 20 adb reconnect >/dev/null 2>&1 || true; done
     device_ok || break
     cp "$out/$name.log" "$out/$name-attempt1.log"
     echo "RETRY $name: the test never started (the emulator's debug link dropped or hung while loading)" | tee -a "$out/summary.txt"
