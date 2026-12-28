@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../ads/ads.dart';
+import '../config/app_config.dart';
 import '../backup/core_backup_screen.dart';
 import '../entitlements/entitlements.dart';
 import '../entitlements/paywall.dart';
@@ -9,6 +10,15 @@ import '../tour/tour.dart';
 import '../ui/brand_logo.dart';
 import 'links.dart';
 import 'settings.dart';
+
+/// The store's own page for managing this app's subscription.
+Uri manageSubscriptionUrl(TargetPlatform platform, AppConfig config) =>
+    platform == TargetPlatform.iOS || platform == TargetPlatform.macOS
+    ? Uri.parse('https://apps.apple.com/account/subscriptions')
+    : Uri.https('play.google.com', '/store/account/subscriptions', {
+        'sku': 'pro_annual',
+        if (config.androidPackage != null) 'package': config.androidPackage!,
+      });
 
 /// Shared settings screen. Apps pass their own tiles in [appSection].
 class CoreSettingsScreen extends ConsumerWidget {
@@ -38,9 +48,13 @@ class CoreSettingsScreen extends ConsumerWidget {
               key: const Key('settings-pro'),
               leading: Icon(pro ? Icons.verified : Icons.workspace_premium_outlined),
               title: Text(pro ? '${config.appName} Pro is active' : 'Upgrade to Pro'),
-              subtitle: Text(pro ? 'Thanks for supporting the app.' : 'No ads, plus exports and more'),
+              subtitle: Text(
+                pro
+                    ? 'Thanks for supporting the app. Tap to manage or cancel your subscription.'
+                    : 'No ads, plus exports and more. 7 days free.',
+              ),
               onTap: pro
-                  ? null
+                  ? () => ref.read(linkOpenerProvider).open(manageSubscriptionUrl(Theme.of(context).platform, config))
                   : () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PaywallScreen())),
             ),
           const Divider(),

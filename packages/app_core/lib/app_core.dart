@@ -9,6 +9,7 @@ export 'src/backup/core_backup_screen.dart';
 export 'src/config/app_config.dart';
 export 'src/entitlements/entitlements.dart';
 export 'src/entitlements/paywall.dart';
+export 'src/entitlements/store.dart';
 export 'src/export/csv.dart';
 export 'src/export/export_service.dart';
 export 'src/export/pdf_report.dart';

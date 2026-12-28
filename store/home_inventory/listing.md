@@ -11,8 +11,8 @@ field, so they are worked into the title, short and full description.
 | Short description (80) | Home inventory with photos, receipts & warranty tracker. Claim-ready PDF report. | 80 |
 | Full description (4000) | below | 3943 |
 | Category | House & Home (Play) / Lifestyle (App Store) | |
-| Contains ads | Yes: one AdMob banner on the main screen (paid Pro will remove it) | |
-| In-app purchases | Yes: Pro $19.99/year with 7-day free trial, or $39.99 once | |
+| Contains ads | Yes: one AdMob banner on the main screen (Pro removes it) | |
+| In-app purchases | Yes: Pro $9.99/year with a 7-day free trial (product id pro_annual) | |
 | Target search terms | home inventory, insurance inventory, warranty tracker, receipt organizer, belongings list, household inventory, home insurance claim, possessions, valuables | |
 
 App Store (later): subtitle "Insurance list & warranties" (27/30), keywords "inventory,insurance,warranty,receipt,belongings,claim,home,household,stuff,valuables,catalog" (92/100).
@@ -93,7 +93,7 @@ WHO IT'S FOR
 Homeowners and renters getting their insurance in order, families keeping track of electronics, appliances, furniture and jewellery, people moving house, landlords listing what's in a furnished let, and anyone who wants their warranties in one place.
 
 FREE AND PRO
-Housetally is free for up to 25 items, with rooms, photos, receipts and warranties. Housetally Pro adds unlimited items and the insurance PDF and CSV export: $19.99 a year with a 7-day free trial, or $39.99 once for life. Prices may vary by country and are shown in the app before you buy.
+Housetally is free for up to 25 items, with rooms, photos, receipts and warranties. Housetally Pro adds unlimited items, the insurance PDF and CSV export and no ads: $9.99 a year after a 7-day free trial. The price in your country is shown in the app before you buy. Cancel anytime in Google Play.
 
 Housetally helps you keep records for insurance. It doesn't value items or guarantee a claim, so check what your insurer needs.
 

@@ -37,6 +37,7 @@ class AppConfig {
     this.logo,
     this.tour = const [],
     this.version,
+    this.androidPackage,
     this.maker = 'Devs at Widdle Studios',
     this.privacyNote =
         'Everything you enter stays on this device, and there is no account. '
@@ -68,6 +69,9 @@ class AppConfig {
 
   /// Shown under About, e.g. "0.1.0". Null hides it.
   final String? version;
+
+  /// Play package name, for the store's manage-subscription page.
+  final String? androidPackage;
 
   /// Who makes the app, shown under About.
   final String maker;

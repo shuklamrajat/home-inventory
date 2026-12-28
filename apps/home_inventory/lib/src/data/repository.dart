@@ -28,7 +28,7 @@ final attachmentsDirProvider = Provider<Future<Directory> Function()>(
 );
 
 /// The version name in pubspec.yaml, written into backups and shown under About.
-const inventoryAppVersion = '0.1.0';
+const inventoryAppVersion = '0.2.0';
 
 /// Backup and restore of everything in the app (Settings > Backup and restore).
 final inventoryBackupProvider = Provider<CoreBackup>(

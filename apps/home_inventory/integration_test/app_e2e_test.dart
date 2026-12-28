@@ -279,8 +279,8 @@ void main() {
           log.check('dismissed paywall: still 25 items', 25, (await db.select(db.items).get()).length);
           await d.tap(find.byType(FloatingActionButton).last);
           await d.waitFor(find.byKey(const Key('paywall')));
-          await d.reveal(find.byKey(const Key('offer-pro_lifetime')));
-          await tester.tap(find.byKey(const Key('offer-pro_lifetime')));
+          await d.reveal(find.byKey(const Key('offer-pro_annual')));
+          await tester.tap(find.byKey(const Key('offer-pro_annual')));
           var sawConfetti = false;
           final end = DateTime.now().add(const Duration(seconds: 15));
           while (!d.exists('item-name')) {

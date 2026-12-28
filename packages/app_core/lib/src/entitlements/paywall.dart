@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../settings/links.dart';
 import '../settings/settings.dart';
 import '../ui/brand.dart';
 import '../ui/celebrate.dart';
@@ -18,6 +19,13 @@ Future<bool> requirePro(BuildContext context, WidgetRef ref, String featureId) a
   return upgraded ?? false;
 }
 
+const storeUnreachable = "The store can't be reached right now, so Pro can't be bought. "
+    'Check your connection and try again.';
+
+/// Apple's standard licence agreement, which these apps use as their Terms
+/// of Use.
+final termsOfUseUrl = Uri.parse('https://www.apple.com/legal/internet-services/itunes/dev/stdeula/');
+
 class PaywallScreen extends ConsumerStatefulWidget {
   const PaywallScreen({super.key, this.highlightFeatureId});
   final String? highlightFeatureId;
@@ -34,8 +42,15 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
   @override
   void initState() {
     super.initState();
-    ref.read(entitlementServiceProvider).offers().then((o) {
-      if (mounted) setState(() => _offers = o);
+    _load();
+  }
+
+  Future<void> _load() async {
+    final o = await ref.read(entitlementServiceProvider).offers();
+    if (!mounted) return;
+    setState(() {
+      _offers = o;
+      _message = o.isEmpty ? storeUnreachable : null;
     });
   }
 
@@ -54,9 +69,11 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
       case PurchaseOutcome.cancelled:
         break;
       case PurchaseOutcome.unavailable:
-        setState(() => _message = 'Purchases are not available yet in this build.');
+        setState(() => _message = storeUnreachable);
       case PurchaseOutcome.failed:
         setState(() => _message = 'The purchase did not go through. You were not charged.');
+      case PurchaseOutcome.pending:
+        setState(() => _message = 'Waiting for approval. Pro turns on by itself as soon as the store confirms it.');
     }
   }
 
@@ -80,8 +97,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     final theme = Theme.of(context);
     final brand = BrandColors.of(context);
     final offers = _offers ?? const <ProOffer>[];
-    // The one-time purchase is the hero offer; the rest are quieter.
-    final best = offers.where((o) => o.id.contains('lifetime')).firstOrNull ?? offers.firstOrNull;
+    final best = offers.firstOrNull;
+    final ios = theme.platform == TargetPlatform.iOS || theme.platform == TargetPlatform.macOS;
+    final account = ios ? 'Apple Account' : 'Google Play account';
     return Scaffold(
       key: const Key('paywall'),
       appBar: AppBar(title: Text('${config.appName} Pro')),
@@ -107,7 +125,13 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                 Text('Unlock everything', style: theme.textTheme.headlineSmall),
                 const SizedBox(height: 4),
                 Text(
-                  'One small purchase, every feature, no ads.',
+                  best == null
+                      ? 'Every feature, no ads.'
+                      : best.freeTrialDays != null
+                      ? '${best.freeTrialDays} days free, then ${best.price ?? best.priceLabel} a year.'
+                      : 'Every feature, no ads, ${best.price ?? best.priceLabel} a year.',
+                  key: const Key('paywall-summary'),
+                  textAlign: TextAlign.center,
                   style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                 ),
                 const SizedBox(height: 12),
@@ -178,12 +202,44 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                       child: Text(_label(o)),
                     ),
             ),
-          TextButton(onPressed: _busy ? null : _restore, child: const Text('Restore purchase')),
+          TextButton(
+            key: const Key('paywall-restore'),
+            onPressed: _busy ? null : _restore,
+            child: const Text('Restore purchase'),
+          ),
           if (_message != null)
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(_message!, style: TextStyle(color: theme.colorScheme.error)),
             ),
+          if (best != null) ...[
+            const SizedBox(height: 12),
+            Text(
+              // What Apple (guideline 3.1.2) and Google ask a subscription
+              // screen to say before the person buys.
+              'New subscribers get a 7-day free trial. After it, ${best.price ?? best.priceLabel} a year is '
+              'charged to your $account. The subscription renews every year unless you cancel at least '
+              '24 hours before the end of the trial or the current year. Cancel any time in your $account '
+              'subscription settings; deleting the app does not cancel it.',
+              key: const Key('paywall-terms'),
+              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            ),
+            Wrap(
+              spacing: 4,
+              children: [
+                TextButton(
+                  key: const Key('paywall-terms-link'),
+                  onPressed: () => ref.read(linkOpenerProvider).open(termsOfUseUrl),
+                  child: const Text('Terms of Use'),
+                ),
+                TextButton(
+                  key: const Key('paywall-privacy-link'),
+                  onPressed: () => ref.read(linkOpenerProvider).open(Uri.parse(config.privacyPolicyUrl)),
+                  child: const Text('Privacy Policy'),
+                ),
+              ],
+            ),
+          ],
           const SizedBox(height: 8),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -198,5 +254,6 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     );
   }
 
-  String _label(ProOffer o) => '${o.title}  ·  ${o.priceLabel}${o.note == null ? '' : '  ·  ${o.note}'}';
+  String _label(ProOffer o) =>
+      o.freeTrialDays != null ? 'Start ${o.freeTrialDays}-day free trial' : 'Subscribe  ·  ${o.priceLabel}';
 }

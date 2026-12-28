@@ -4,22 +4,27 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../settings/settings.dart';
+import 'iap_gateway.dart';
+import 'store.dart';
 
 class ProOffer {
-  const ProOffer({required this.id, required this.title, required this.priceLabel, this.note});
+  const ProOffer({required this.id, required this.title, required this.priceLabel, this.note, this.price, this.freeTrialDays});
   final String id;
   final String title;
   final String priceLabel;
   final String? note;
+
+  /// The yearly price alone, as the store formats it.
+  final String? price;
+  final int? freeTrialDays;
 }
 
-enum PurchaseOutcome { purchased, cancelled, failed, unavailable }
+/// pending: the store took the order but is waiting on someone else, such as
+/// a parent approving Ask to Buy or a cash payment clearing on Play.
+enum PurchaseOutcome { purchased, cancelled, failed, unavailable, pending }
 
-/// What the app knows about the paid tier. The real implementation will wrap
-/// RevenueCat (purchases_flutter): `isPro` maps to the "pro" entitlement in
-/// CustomerInfo, `offers` to the current Offering's packages, `purchase` to
-/// Purchases.purchasePackage and `restore` to Purchases.restorePurchases.
-/// It is not wired yet because it needs RevenueCat and store accounts.
+/// What the app knows about the paid tier. Shipped builds use
+/// [StoreEntitlementService] (store.dart) over the App Store and Play.
 abstract class EntitlementService {
   bool get isPro;
   Stream<bool> watchIsPro();
@@ -33,9 +38,8 @@ abstract class EntitlementService {
   bool get proIsFreeForNow => false;
 }
 
-/// Stand-in until RevenueCat is connected. Purchases are unavailable in
-/// release builds; in debug builds a purchase flips a local flag so the paid
-/// paths can be exercised end to end.
+/// A local stand-in for tests that only need Pro on or off: a purchase flips
+/// a stored flag when [allowDebugPurchase] is true.
 class LocalEntitlementService implements EntitlementService {
   LocalEntitlementService(this._prefs, {required this.allowDebugPurchase});
 
@@ -55,8 +59,7 @@ class LocalEntitlementService implements EntitlementService {
 
   @override
   Future<List<ProOffer>> offers() async => const [
-    ProOffer(id: 'pro_annual', title: 'Pro yearly', priceLabel: '\$19.99 / year', note: '7-day free trial'),
-    ProOffer(id: 'pro_lifetime', title: 'Pro lifetime', priceLabel: '\$39.99 once'),
+    ProOffer(id: 'pro_annual', title: 'Pro yearly', priceLabel: '\$9.99 / year', note: '7-day free trial', price: '\$9.99', freeTrialDays: 7),
   ];
 
   @override
@@ -78,14 +81,8 @@ class LocalEntitlementService implements EntitlementService {
   }
 }
 
-/// Every Pro feature is unlocked for everyone until store billing is wired up.
-/// Play's reviewers need full access to paid features, and a paywall that
-/// cannot take a purchase would be a dead end. Set to false in the build that
-/// connects RevenueCat.
-const proFreeUntilBillingIsLive = true;
-
-/// Release stand-in while [proFreeUntilBillingIsLive]: Pro is on, there is
-/// nothing to buy, and nothing is stored.
+/// Pro used to be free for everyone before store billing existed (builds up
+/// to 0.1.0). Kept for tests that want every feature on with nothing to buy.
 class FreeForNowEntitlementService implements EntitlementService {
   const FreeForNowEntitlementService();
   @override
@@ -102,14 +99,16 @@ class FreeForNowEntitlementService implements EntitlementService {
   bool get proIsFreeForNow => true;
 }
 
+/// The store the shipped app sells Pro through. Tests override this with a
+/// [FakeStoreGateway].
+final storeGatewayProvider = Provider<StoreGateway>((ref) => IapStoreGateway());
+
 final entitlementServiceProvider = Provider<EntitlementService>((ref) {
-  if (proFreeUntilBillingIsLive) return const FreeForNowEntitlementService();
-  var debug = false;
-  assert(() {
-    debug = true;
-    return true;
-  }());
-  return LocalEntitlementService(ref.watch(sharedPrefsProvider), allowDebugPurchase: debug);
+  final service = StoreEntitlementService(ref.watch(storeGatewayProvider), ref.watch(sharedPrefsProvider));
+  // Ask the store what is active as soon as the app starts.
+  unawaited(service.refresh());
+  ref.onDispose(service.dispose);
+  return service;
 });
 
 final isProProvider = StreamProvider<bool>((ref) => ref.watch(entitlementServiceProvider).watchIsPro());

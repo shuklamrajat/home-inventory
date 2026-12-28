@@ -20,7 +20,7 @@ review until Rajat has seen it and said yes.
 | Privacy policy URL | https://shuklamrajat.github.io/widdle-privacy/housetally/ | |
 | Support URL | https://shuklamrajat.github.io/widdle-privacy/housetally/support/ | |
 | Copyright | 2026 Widdle Studios | |
-| Price | Free, with one banner ad | |
+| Price | Free, with one banner ad; Pro $9.99/year subscription (7-day free trial) | |
 | Age rating | 4+ (no objectionable content; one banner ad) | |
 
 ## Screenshots Apple needs
@@ -55,7 +55,7 @@ No account, no sign-up, and your photos and details stay on your phone.
 • See at a glance which warranties are active and which have expired
 • A bar on each warranty shows how much of it has been used
 
-📄 CLAIM-READY REPORT
+📄 CLAIM-READY REPORT (PRO)
 • One PDF with every item, room by room, with its value, photos and receipts
 • A summary with item count, total value and number of photos and receipts
 • A CSV file for Excel, Google Sheets or Numbers
@@ -84,10 +84,8 @@ After a fire, flood or burglary, insurers usually ask for a list of what was los
 WHO IT'S FOR
 Homeowners and renters getting their insurance in order, families keeping track of electronics, appliances, furniture and jewellery, people moving house, landlords listing what's in a furnished let, and anyone who wants their warranties in one place.
 
-FREE
-Every feature, unlimited items and the insurance PDF and CSV export included, is free for now. One small banner ad keeps it that way.
+FREE AND PRO
+Housetally is free for up to 25 items, with rooms, photos, receipts and warranties. Housetally Pro adds unlimited items, the insurance PDF and CSV export and no ads: $9.99 a year after a 7-day free trial. Pro renews yearly unless cancelled at least 24 hours before the period ends; manage or cancel it in your Apple Account settings. Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
 Housetally helps you keep records for insurance. It doesn't value items or guarantee a claim, so check what your insurer needs.
-
-Questions or ideas? We read every message, and the best ideas end up in the app.
 ```
