@@ -1,0 +1,5 @@
+total 24
+drwxr--r--  4 runner runner  4096 Dec 28 16:27 .
+drwxrwxrwt 16 root   root   12288 Dec 28 16:39 ..
+drwx------  6 runner runner  4096 Dec 28 16:27 emu-crash-37.3.10.db
+drwxr-xr-x  2 runner runner  4096 Dec 28 16:38 netsimd
