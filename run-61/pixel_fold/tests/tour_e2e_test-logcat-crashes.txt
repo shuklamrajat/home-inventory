@@ -1,0 +1,6 @@
+12-28 10:10:50.977   580   613 W ZygoteProcess: Got error connecting to zygote, retrying. msg= Connection refused
+12-28 10:10:51.172   580   613 W ActivityManager: Slow operation: 219ms so far, now at startProcess: returned from zygote!
+12-28 10:10:51.174   580   613 W ActivityManager: Slow operation: 220ms so far, now at startProcess: done updating battery stats
+12-28 10:10:51.174   580   613 W ActivityManager: Slow operation: 220ms so far, now at startProcess: building log message
+12-28 10:10:51.174   580   613 W ActivityManager: Slow operation: 221ms so far, now at startProcess: starting to update pids map
+12-28 10:10:51.174   580   613 W ActivityManager: Slow operation: 221ms so far, now at startProcess: done updating pids map
