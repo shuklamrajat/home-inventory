@@ -150,6 +150,18 @@ Future<void> saveScreen(WidgetTester tester, String path) async {
     ..writeAsBytesSync(png!.buffer.asUint8List());
 }
 
+/// Screen for store screenshots, set with --dart-define=SHOT_SIZE=WxH@ratio
+/// in physical pixels, for example 1320x2868@3 (iPhone 6.9") or
+/// 2064x2752@2 (iPad 13"). Empty means 1080x1920 at 2.625x (Play).
+const shotSizeSpec = String.fromEnvironment('SHOT_SIZE');
+
+(Size, double) get shotSurface {
+  if (shotSizeSpec.isEmpty) return (const Size(1080, 1920), 2.625);
+  final m = RegExp(r'^(\d+)x(\d+)@([\d.]+)$').firstMatch(shotSizeSpec);
+  if (m == null) throw ArgumentError('SHOT_SIZE must look like 1320x2868@3, got $shotSizeSpec');
+  return (Size(double.parse(m[1]!), double.parse(m[2]!)), double.parse(m[3]!));
+}
+
 /// Phone-size store screenshots taken at chosen moments of an E2E run.
 /// 1080 x 1920 pixels (411 x 731 logical at 2.625x), a size both stores take
 /// for phones. When enabled, the whole E2E run happens at phone size, so its
@@ -163,8 +175,9 @@ class StoreShots {
 
   void usePhoneSize() {
     if (!enabled) return;
-    tester.view.physicalSize = const Size(1080, 1920);
-    tester.view.devicePixelRatio = 2.625;
+    final (size, ratio) = shotSurface;
+    tester.view.physicalSize = size;
+    tester.view.devicePixelRatio = ratio;
     addTearDown(tester.view.reset);
   }
 

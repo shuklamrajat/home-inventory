@@ -1,0 +1,53 @@
+name: App Store listing
+
+# Fills one app's App Store page from store/<app>/app-store.md and
+# store/<app>/app-store-screenshots/ through the App Store Connect API
+# (tool/asc_listing.py): version string, text, categories, screenshots and
+# the TestFlight build. It never submits anything for review.
+# Start it by pushing a branch named listing/<app>, e.g. listing/wagebird.
+
+on:
+  push:
+    branches: ['listing/**']
+
+permissions:
+  contents: read
+
+jobs:
+  listing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID || '23CY62U443' }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID || '6c533719-2e08-486f-a289-b5af02a9047e' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Which app
+        id: app
+        env:
+          REF: ${{ github.ref_name }}
+        run: |
+          case "${REF#listing/}" in
+            wagebird)   echo "bundle=com.studioswiddle.wagebird dir=hours_tracker build=600" ;;
+            tipwell)    echo "bundle=com.studioswiddle.tipwell dir=tip_tracker build=700" ;;
+            wrenchnote) echo "bundle=com.studioswiddle.wrenchnote dir=fuel_log build=500" ;;
+            housetally) echo "bundle=com.studioswiddle.housetally dir=home_inventory build=300" ;;
+            *) echo "::error::No app named ${REF#listing/}"; exit 1 ;;
+          esac | tr ' ' '\n' >> "$GITHUB_OUTPUT"
+      - name: Fill the App Store page
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          BUNDLE: ${{ steps.app.outputs.bundle }}
+          DIR: ${{ steps.app.outputs.dir }}
+          BUILD: ${{ steps.app.outputs.build }}
+        run: |
+          [ -d "apps/$DIR" ] || { echo "::error::apps/$DIR is not in this repo"; exit 1; }
+          pip install -q pyjwt cryptography requests pillow
+          export KEY_PATH="$RUNNER_TEMP/key.p8" KEY_ID="$ASC_KEY_ID" ISSUER_ID="$ASC_ISSUER_ID"
+          umask 077; printf '%s\n' "$ASC_KEY_P8" > "$KEY_PATH"
+          export VERSION=$(sed -n 's/^version: *\([0-9.]*\).*/\1/p' "apps/$DIR/pubspec.yaml")
+          python3 tool/check_listings.py
+          python3 tool/asc_listing.py "$BUNDLE" "store/$DIR" "$BUILD"
+      - name: Remove the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/key.p8"
