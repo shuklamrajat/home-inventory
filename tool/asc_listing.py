@@ -147,6 +147,16 @@ def main(bundle, store_dir, build_number):
             raise SystemExit(f'{kind}: {len(files)} screenshots, Apple takes 3 to 10')
         upload_shots(loc['id'], kind, files)
 
+    notes_path = os.path.join(store_dir, 'review-notes.txt')
+    if os.path.exists(notes_path):
+        notes = open(notes_path).read().strip()
+        if len(notes) > 4000:
+            raise SystemExit(f'review notes are {len(notes)} characters, Apple takes 4000')
+        det = call('GET', f"/appStoreVersions/{v['id']}/appStoreReviewDetail")['data']
+        call('PATCH', f"/appStoreReviewDetails/{det['id']}", {'data': {'type': 'appStoreReviewDetails', 'id': det['id'],
+            'attributes': {'notes': notes}}})
+        print(f'App Review notes set ({len(notes)} characters)')
+
     builds = call('GET', f'/builds?filter[app]={aid}&filter[version]={build_number}')['data']
     if not builds:
         raise SystemExit(f'no build {build_number} found')

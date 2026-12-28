@@ -1,0 +1,13 @@
+Hello App Review team,
+
+Thank you for reviewing Housetally. Here is the information you asked for.
+
+1. Screen recording: attached. It was recorded on the iPhone simulator running the latest iOS, because we do not have a physical iPhone available for recording right now; we test every build on iPhone and iPad simulators before submitting. It starts at launch and shows adding two items with prices and warranty dates, the warranty list, buying Housetally Pro, and then making the insurance PDF report, which is a Pro feature. The simulator has no App Store account, so in the recording the purchase is answered by a test store; on a device the purchase goes through the App Store sheet as usual. Housetally has no accounts, no sign-in and no shared user content.
+2. Purpose and audience: Housetally is a home inventory for renters and homeowners. It records what they own, room by room, with photos, receipts, prices and warranties, so they are ready for an insurance claim or a move.
+3. Setup: no login or sample files are needed. On first launch, tap Skip; sample rooms are ready. Tap Add item, enter a name, pick a room and Save. The camera and photo library are used only when the person adds a photo. Settings holds backup and the Pro row.
+4. External services: Google AdMob shows one banner ad to free users. Apple's StoreKit handles the Pro subscription. There is no server of our own, no analytics service and no AI service; all data, photos included, stays on the device.
+5. Regions: the app works the same in every region. Currency is chosen in Settings.
+6. Regulated industry: not applicable. Housetally keeps the person's own records; it does not sell or arrange insurance.
+7. In-App Purchase: one auto-renewable subscription, Housetally Pro yearly (housetally_pro_annual), $9.99 a year with a 7-day free trial. It unlocks more than 25 items and the insurance PDF and CSV export, and removes the ad. Open Settings, then the Pro row, to see it.
+
+Devs at Widdle Studios
