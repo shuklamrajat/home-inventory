@@ -1,0 +1,17 @@
+Device: gate-ipad (gate-ipad (460472BD-EACD-4585-A48F-E78B1B60A12D) (Booted) )
+PASS launch twice on its own
+PASS ads_e2e_test (275s)
+  ads_e2e_test ads_e2e_test/outside_eea/result.json: 5/5 checks passed
+  ads_e2e_test ads_e2e_test/eea/result.json: 27/27 checks passed
+PASS app_e2e_test (419s)
+  app_e2e_test app_e2e_test/result.json: 74/74 checks passed
+PASS backup_e2e_test (172s)
+  backup_e2e_test backup_e2e_test/backup/result.json: 18/18 checks passed
+PASS billing_e2e_test (163s)
+  billing_e2e_test billing_e2e_test/result.json: 32/32 checks passed
+PASS screens_ios_test (132s)
+  screens_ios_test screens_ios_test/screens/result.json: 7/7 checks passed
+PASS share_sheet_ios_test (123s)
+  share_sheet_ios_test share_sheet_ios_test/share/result.json: 3/3 checks passed
+PASS tour_e2e_test (134s)
+  tour_e2e_test tour_e2e_test/tour/result.json: 56/56 checks passed
