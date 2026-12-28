@@ -1,1 +1,1 @@
-com.studioswiddle.housetally: 29728
+com.studioswiddle.housetally: 29189

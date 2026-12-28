@@ -2,7 +2,7 @@ Resolving dependencies in `/Users/runner/work/home-inventory/home-inventory`...
 Downloading packages...
   _fe_analyzer_shared 111.0.0 (112.0.0 available)
   analyzer 14.7.0 (14.8.0 available)
-  archive 4.6.0 (4.8.0 available)
+  archive 4.6.0 (4.8.3 available)
   bidi 2.0.13 (3.0.1 available)
   build_runner 2.17.1 (2.17.2 available)
   built_collection 5.1.2 (6.0.0 available)
@@ -15,7 +15,7 @@ Downloading packages...
   google_mobile_ads 9.2.0 (9.3.0 available)
   http 1.6.0 (1.7.0 available)
   http_parser 4.1.2 (4.1.3 available)
-  image 4.12.0 (4.14.0 available)
+  image 4.12.0 (4.15.1 available)
   image_picker_android 0.8.13+25 (0.8.13+26 available)
   image_picker_ios 0.8.13+15 (0.8.13+16 available)
   jni 1.1.2 (1.3.0 available)
@@ -30,7 +30,7 @@ Downloading packages...
   path_provider_linux 2.2.2 (2.2.3 available)
   path_provider_windows 2.3.0 (2.3.1 available)
   pdf 3.13.1 (3.14.0 available)
-  petitparser 7.1.0 (7.3.0 available)
+  petitparser 7.1.0 (7.4.0 available)
   qr 3.0.3 (4.0.1 available)
   sqlite3 3.9.1 (3.9.4 available)
   sqlparser 0.45.1 (0.46.0 available)
@@ -39,13 +39,13 @@ Downloading packages...
   url_launcher_android 6.3.33 (6.3.35 available)
   url_launcher_windows 3.1.6 (3.1.7 available)
   uuid 4.6.0 (4.7.0 available)
-  xml 7.1.0 (7.2.0 available)
+  xml 7.1.0 (7.4.0 available)
 Got dependencies in `/Users/runner/work/home-inventory/home-inventory`!
 40 packages have newer versions incompatible with dependency constraints.
 Try `flutter pub outdated` for more information.
 00:00 +0: loading /Users/runner/work/home-inventory/home-inventory/apps/home_inventory/integration_test/screens_ios_test.dart
 Running Xcode build...                                          
-Xcode build done.                                           117.1s
+Xcode build done.                                           93.0s
 00:00 +0: main screens at the real device size
-00:44 +1: (tearDownAll)
-00:47 +1: All tests passed!
+00:48 +1: (tearDownAll)
+00:51 +1: All tests passed!

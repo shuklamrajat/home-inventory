@@ -48,14 +48,14 @@
     {
       "name": "backup carries every photo and receipt file",
       "expected": [
-        "2064fa95-66bc-455d-8558-1296d4aef983.png",
-        "d55ec0f5-cded-479b-87e2-aa4ecdac2f03.png",
-        "f7d8dd00-e5da-43bc-a0a9-4d5ce8a85ec3.png"
+        "77234b0a-6b1a-40ba-ad65-a6c61c925091.png",
+        "c5b3788b-6179-49f3-9310-c338c633013b.png",
+        "f5f26237-856e-4f01-bd1b-bc4bcca4ea57.png"
       ],
       "observed": [
-        "2064fa95-66bc-455d-8558-1296d4aef983.png",
-        "d55ec0f5-cded-479b-87e2-aa4ecdac2f03.png",
-        "f7d8dd00-e5da-43bc-a0a9-4d5ce8a85ec3.png"
+        "77234b0a-6b1a-40ba-ad65-a6c61c925091.png",
+        "c5b3788b-6179-49f3-9310-c338c633013b.png",
+        "f5f26237-856e-4f01-bd1b-bc4bcca4ea57.png"
       ],
       "pass": true
     },
@@ -100,18 +100,18 @@
       "expected": [
         "item 1 MacBook Pro 14",
         "item 3 Floor lamp",
-        "att 1 1 photo f7d8dd00-e5da-43bc-a0a9-4d5ce8a85ec3.png",
-        "att 2 1 receipt 2064fa95-66bc-455d-8558-1296d4aef983.png",
-        "att 4 3 photo 570e5edd-15fc-4fef-85e0-42a81146960c.png",
-        "files 2064fa95-66bc-455d-8558-1296d4aef983.png,570e5edd-15fc-4fef-85e0-42a81146960c.png,f7d8dd00-e5da-43bc-a0a9-4d5ce8a85ec3.png"
+        "att 1 1 photo 77234b0a-6b1a-40ba-ad65-a6c61c925091.png",
+        "att 2 1 receipt f5f26237-856e-4f01-bd1b-bc4bcca4ea57.png",
+        "att 4 3 photo 61fd20cb-0b33-4b10-97ce-ad132cb8b075.png",
+        "files 61fd20cb-0b33-4b10-97ce-ad132cb8b075.png,77234b0a-6b1a-40ba-ad65-a6c61c925091.png,f5f26237-856e-4f01-bd1b-bc4bcca4ea57.png"
       ],
       "observed": [
         "item 1 MacBook Pro 14",
         "item 3 Floor lamp",
-        "att 1 1 photo f7d8dd00-e5da-43bc-a0a9-4d5ce8a85ec3.png",
-        "att 2 1 receipt 2064fa95-66bc-455d-8558-1296d4aef983.png",
-        "att 4 3 photo 570e5edd-15fc-4fef-85e0-42a81146960c.png",
-        "files 2064fa95-66bc-455d-8558-1296d4aef983.png,570e5edd-15fc-4fef-85e0-42a81146960c.png,f7d8dd00-e5da-43bc-a0a9-4d5ce8a85ec3.png"
+        "att 1 1 photo 77234b0a-6b1a-40ba-ad65-a6c61c925091.png",
+        "att 2 1 receipt f5f26237-856e-4f01-bd1b-bc4bcca4ea57.png",
+        "att 4 3 photo 61fd20cb-0b33-4b10-97ce-ad132cb8b075.png",
+        "files 61fd20cb-0b33-4b10-97ce-ad132cb8b075.png,77234b0a-6b1a-40ba-ad65-a6c61c925091.png,f5f26237-856e-4f01-bd1b-bc4bcca4ea57.png"
       ],
       "pass": true
     },
@@ -126,18 +126,18 @@
       "expected": [
         "item 1 MacBook Pro 14",
         "item 3 Floor lamp",
-        "att 1 1 photo f7d8dd00-e5da-43bc-a0a9-4d5ce8a85ec3.png",
-        "att 2 1 receipt 2064fa95-66bc-455d-8558-1296d4aef983.png",
-        "att 4 3 photo 570e5edd-15fc-4fef-85e0-42a81146960c.png",
-        "files 2064fa95-66bc-455d-8558-1296d4aef983.png,570e5edd-15fc-4fef-85e0-42a81146960c.png,f7d8dd00-e5da-43bc-a0a9-4d5ce8a85ec3.png"
+        "att 1 1 photo 77234b0a-6b1a-40ba-ad65-a6c61c925091.png",
+        "att 2 1 receipt f5f26237-856e-4f01-bd1b-bc4bcca4ea57.png",
+        "att 4 3 photo 61fd20cb-0b33-4b10-97ce-ad132cb8b075.png",
+        "files 61fd20cb-0b33-4b10-97ce-ad132cb8b075.png,77234b0a-6b1a-40ba-ad65-a6c61c925091.png,f5f26237-856e-4f01-bd1b-bc4bcca4ea57.png"
       ],
       "observed": [
         "item 1 MacBook Pro 14",
         "item 3 Floor lamp",
-        "att 1 1 photo f7d8dd00-e5da-43bc-a0a9-4d5ce8a85ec3.png",
-        "att 2 1 receipt 2064fa95-66bc-455d-8558-1296d4aef983.png",
-        "att 4 3 photo 570e5edd-15fc-4fef-85e0-42a81146960c.png",
-        "files 2064fa95-66bc-455d-8558-1296d4aef983.png,570e5edd-15fc-4fef-85e0-42a81146960c.png,f7d8dd00-e5da-43bc-a0a9-4d5ce8a85ec3.png"
+        "att 1 1 photo 77234b0a-6b1a-40ba-ad65-a6c61c925091.png",
+        "att 2 1 receipt f5f26237-856e-4f01-bd1b-bc4bcca4ea57.png",
+        "att 4 3 photo 61fd20cb-0b33-4b10-97ce-ad132cb8b075.png",
+        "files 61fd20cb-0b33-4b10-97ce-ad132cb8b075.png,77234b0a-6b1a-40ba-ad65-a6c61c925091.png,f5f26237-856e-4f01-bd1b-bc4bcca4ea57.png"
       ],
       "pass": true
     },
@@ -146,18 +146,18 @@
       "expected": [
         "item 1 MacBook Pro 14",
         "item 2 Road bike",
-        "att 1 1 photo f7d8dd00-e5da-43bc-a0a9-4d5ce8a85ec3.png",
-        "att 2 1 receipt 2064fa95-66bc-455d-8558-1296d4aef983.png",
-        "att 3 2 photo d55ec0f5-cded-479b-87e2-aa4ecdac2f03.png",
-        "files 2064fa95-66bc-455d-8558-1296d4aef983.png,d55ec0f5-cded-479b-87e2-aa4ecdac2f03.png,f7d8dd00-e5da-43bc-a0a9-4d5ce8a85ec3.png"
+        "att 1 1 photo 77234b0a-6b1a-40ba-ad65-a6c61c925091.png",
+        "att 2 1 receipt f5f26237-856e-4f01-bd1b-bc4bcca4ea57.png",
+        "att 3 2 photo c5b3788b-6179-49f3-9310-c338c633013b.png",
+        "files 77234b0a-6b1a-40ba-ad65-a6c61c925091.png,c5b3788b-6179-49f3-9310-c338c633013b.png,f5f26237-856e-4f01-bd1b-bc4bcca4ea57.png"
       ],
       "observed": [
         "item 1 MacBook Pro 14",
         "item 2 Road bike",
-        "att 1 1 photo f7d8dd00-e5da-43bc-a0a9-4d5ce8a85ec3.png",
-        "att 2 1 receipt 2064fa95-66bc-455d-8558-1296d4aef983.png",
-        "att 3 2 photo d55ec0f5-cded-479b-87e2-aa4ecdac2f03.png",
-        "files 2064fa95-66bc-455d-8558-1296d4aef983.png,d55ec0f5-cded-479b-87e2-aa4ecdac2f03.png,f7d8dd00-e5da-43bc-a0a9-4d5ce8a85ec3.png"
+        "att 1 1 photo 77234b0a-6b1a-40ba-ad65-a6c61c925091.png",
+        "att 2 1 receipt f5f26237-856e-4f01-bd1b-bc4bcca4ea57.png",
+        "att 3 2 photo c5b3788b-6179-49f3-9310-c338c633013b.png",
+        "files 77234b0a-6b1a-40ba-ad65-a6c61c925091.png,c5b3788b-6179-49f3-9310-c338c633013b.png,f5f26237-856e-4f01-bd1b-bc4bcca4ea57.png"
       ],
       "pass": true
     },
@@ -178,18 +178,18 @@
       "expected": [
         "item 1 MacBook Pro 14",
         "item 3 Floor lamp",
-        "att 1 1 photo f7d8dd00-e5da-43bc-a0a9-4d5ce8a85ec3.png",
-        "att 2 1 receipt 2064fa95-66bc-455d-8558-1296d4aef983.png",
-        "att 4 3 photo 570e5edd-15fc-4fef-85e0-42a81146960c.png",
-        "files 2064fa95-66bc-455d-8558-1296d4aef983.png,570e5edd-15fc-4fef-85e0-42a81146960c.png,f7d8dd00-e5da-43bc-a0a9-4d5ce8a85ec3.png"
+        "att 1 1 photo 77234b0a-6b1a-40ba-ad65-a6c61c925091.png",
+        "att 2 1 receipt f5f26237-856e-4f01-bd1b-bc4bcca4ea57.png",
+        "att 4 3 photo 61fd20cb-0b33-4b10-97ce-ad132cb8b075.png",
+        "files 61fd20cb-0b33-4b10-97ce-ad132cb8b075.png,77234b0a-6b1a-40ba-ad65-a6c61c925091.png,f5f26237-856e-4f01-bd1b-bc4bcca4ea57.png"
       ],
       "observed": [
         "item 1 MacBook Pro 14",
         "item 3 Floor lamp",
-        "att 1 1 photo f7d8dd00-e5da-43bc-a0a9-4d5ce8a85ec3.png",
-        "att 2 1 receipt 2064fa95-66bc-455d-8558-1296d4aef983.png",
-        "att 4 3 photo 570e5edd-15fc-4fef-85e0-42a81146960c.png",
-        "files 2064fa95-66bc-455d-8558-1296d4aef983.png,570e5edd-15fc-4fef-85e0-42a81146960c.png,f7d8dd00-e5da-43bc-a0a9-4d5ce8a85ec3.png"
+        "att 1 1 photo 77234b0a-6b1a-40ba-ad65-a6c61c925091.png",
+        "att 2 1 receipt f5f26237-856e-4f01-bd1b-bc4bcca4ea57.png",
+        "att 4 3 photo 61fd20cb-0b33-4b10-97ce-ad132cb8b075.png",
+        "files 61fd20cb-0b33-4b10-97ce-ad132cb8b075.png,77234b0a-6b1a-40ba-ad65-a6c61c925091.png,f5f26237-856e-4f01-bd1b-bc4bcca4ea57.png"
       ],
       "pass": true
     }

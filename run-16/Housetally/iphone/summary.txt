@@ -1,17 +1,18 @@
-Device: gate-iphone (gate-iphone (D62874DA-9429-49B8-91F6-CEB697ABE186) (Booted) )
+Device: gate-iphone (gate-iphone (83F7834E-A3A5-4C47-85CE-C0C32A7F80DD) (Booted) )
 PASS launch twice on its own
-PASS ads_e2e_test (350s)
+RETRY ads_e2e_test: the test never started on the simulator (stuck on the launch screen)
+PASS ads_e2e_test (870s)
   ads_e2e_test ads_e2e_test/outside_eea/result.json: 5/5 checks passed
   ads_e2e_test ads_e2e_test/eea/result.json: 27/27 checks passed
-PASS app_e2e_test (560s)
+PASS app_e2e_test (533s)
   app_e2e_test app_e2e_test/result.json: 74/74 checks passed
-PASS backup_e2e_test (244s)
+PASS backup_e2e_test (194s)
   backup_e2e_test backup_e2e_test/backup/result.json: 18/18 checks passed
-PASS free_build_e2e_test (244s)
+PASS free_build_e2e_test (184s)
   free_build_e2e_test free_build_e2e_test/result.json: 15/15 checks passed
-PASS screens_ios_test (216s)
+PASS screens_ios_test (194s)
   screens_ios_test screens_ios_test/screens/result.json: 7/7 checks passed
-PASS share_sheet_ios_test (203s)
+PASS share_sheet_ios_test (151s)
   share_sheet_ios_test share_sheet_ios_test/share/result.json: 3/3 checks passed
-PASS tour_e2e_test (214s)
+PASS tour_e2e_test (184s)
   tour_e2e_test tour_e2e_test/tour/result.json: 56/56 checks passed

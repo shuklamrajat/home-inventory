@@ -347,7 +347,7 @@
       "expected": true,
       "observed": true,
       "pass": true,
-      "why": "Rect.fromLTRB(256.5, 532.6, 403.4, 604.6) vs Rect.fromLTRB(256.5, 532.6, 403.4, 604.6)"
+      "why": "Rect.fromLTRB(256.3, 532.6, 403.2, 604.6) vs Rect.fromLTRB(256.5, 532.6, 403.4, 604.6)"
     },
     {
       "name": "launch 3: skipping closes the tour",
@@ -384,7 +384,7 @@
       "expected": true,
       "observed": true,
       "pass": true,
-      "why": "Rect.fromLTRB(256.1, 532.6, 403.0, 604.6) vs Rect.fromLTRB(256.5, 532.6, 403.4, 604.6)"
+      "why": "Rect.fromLTRB(256.5, 532.6, 403.4, 604.6) vs Rect.fromLTRB(256.5, 532.6, 403.4, 604.6)"
     },
     {
       "name": "launch 4 stop 2: title",
