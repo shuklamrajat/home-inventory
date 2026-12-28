@@ -53,7 +53,7 @@ jobs:
     strategy:
       matrix:
         app:
-          - { dir: apps/home_inventory, name: Housetally, admob_banner: 'ca-app-pub-4772684050013957/6777969092' }
+          - { dir: apps/home_inventory, name: Housetally, bundle: com.studioswiddle.housetally, admob_banner: 'ca-app-pub-4772684050013957/6777969092' }
     env:
       TEAM_ID: BTHTLB8L65
     steps:
@@ -104,20 +104,85 @@ jobs:
           flutter build ios --release --config-only --no-codesign --build-number=${{ github.run_number }}00 \
             --dart-define=ADMOB_BANNER_ID='${{ matrix.app.admob_banner }}'
 
-      - name: Archive (unsigned; the export step signs it for the App Store)
+      - name: Make this run's App Store certificate and profile
+        if: steps.pick.outputs.go == 'true'
+        # The team has no registered iPhone, so Xcode's automatic signing can't
+        # make the development profile it wants, and an unsigned archive leaves
+        # Google's ad frameworks unsigned for the upload. So each run makes an
+        # App Store distribution certificate (its private key is made on this
+        # Mac and never leaves it) and an App Store profile through the API,
+        # and the last step deletes both again (tool/asc_signing.py).
+        env:
+          BUNDLE: ${{ matrix.app.bundle }}
+        run: |
+          python3 -m pip install --quiet --break-system-packages pyjwt cryptography requests 2>/dev/null \
+            || python3 -m pip install --quiet pyjwt cryptography requests
+          sign="$RUNNER_TEMP/sign"
+          python3 tool/asc_signing.py setup "$BUNDLE" "$sign"
+          name=$(python3 -c "import json;print(json.load(open('$sign/state.json'))['profile_name'])")
+          uuid=$(python3 -c "import json;print(json.load(open('$sign/state.json'))['profile_uuid'])")
+          # A keychain for this run only, holding the new certificate and key.
+          kc="$RUNNER_TEMP/ci-signing.keychain-db"
+          security create-keychain -p ci "$kc"
+          security set-keychain-settings -lut 3600 "$kc"
+          security unlock-keychain -p ci "$kc"
+          /usr/bin/openssl x509 -inform DER -in "$sign/cert.cer" -out "$sign/cert.pem"
+          /usr/bin/openssl pkcs12 -export -inkey "$sign/dist.key" -in "$sign/cert.pem" -out "$sign/dist.p12" -passout pass:ci
+          security import "$sign/dist.p12" -k "$kc" -P ci -T /usr/bin/codesign -T /usr/bin/security
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k ci "$kc" >/dev/null
+          security list-keychains -d user -s "$kc" $(security list-keychains -d user | tr -d '"')
+          rm -f "$sign/dist.key" "$sign/dist.p12"
+          for d in "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"; do
+            mkdir -p "$d"; cp "$sign/profile.mobileprovision" "$d/$uuid.mobileprovision"
+          done
+          security find-identity -v -p codesigning "$kc"
+          echo "PROFILE_NAME=$name" >> "$GITHUB_ENV"
+          echo "SIGN_KEYCHAIN=$kc" >> "$GITHUB_ENV"
+
+      - name: Sign only the app target with that certificate and profile
+        if: steps.pick.outputs.go == 'true'
+        env:
+          BUNDLE: ${{ matrix.app.bundle }}
+          PBX: ${{ matrix.app.dir }}/ios/Runner.xcodeproj/project.pbxproj
+        # Setting these on the xcodebuild line would apply them to the
+        # package targets too, which can't take a profile.
+        run: |
+          python3 - <<'PY'
+          import os, re
+          p, b, name, team = os.environ["PBX"], os.environ["BUNDLE"], os.environ["PROFILE_NAME"], os.environ["TEAM_ID"]
+          s = open(p).read()
+          n = 0
+          def fix(m):
+              global n
+              body = m.group(0)
+              if f"PRODUCT_BUNDLE_IDENTIFIER = {b};" not in body:
+                  return body
+              n += 1
+              body = re.sub(r"\s*CODE_SIGN_STYLE = \w+;", "", body)
+              body = re.sub(r'\s*"?CODE_SIGN_IDENTITY(\[[^]]*\])?"? = [^;]*;', "", body)
+              body = re.sub(r"\s*PROVISIONING_PROFILE_SPECIFIER = [^;]*;", "", body)
+              body = re.sub(r"\s*DEVELOPMENT_TEAM = [^;]*;", "", body)
+              add = (f'\n\t\t\t\tCODE_SIGN_STYLE = Manual;\n\t\t\t\tCODE_SIGN_IDENTITY = "Apple Distribution";'
+                     f'\n\t\t\t\tDEVELOPMENT_TEAM = {team};\n\t\t\t\tPROVISIONING_PROFILE_SPECIFIER = "{name}";')
+              return body.replace("buildSettings = {", "buildSettings = {" + add, 1)
+          s = re.sub(r"buildSettings = \{.*?\n\t\t\t\};", fix, s, flags=re.S)
+          assert n >= 1, "no build configuration with the app's bundle id"
+          open(p, "w").write(s)
+          print(f"Set manual App Store signing on {n} configurations of {b}")
+          PY
+
+      - name: Archive, signed for the App Store
         if: steps.pick.outputs.go == 'true'
         working-directory: ${{ matrix.app.dir }}/ios
-        # Automatic signing at archive time asks for a development profile,
-        # which needs a registered iPhone. The team has none, so the archive is
-        # built unsigned and the export signs it with an App Store
-        # distribution certificate and profile, which need no device.
         run: |
           xcodebuild -workspace Runner.xcworkspace -scheme Runner -configuration Release \
             -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Runner.xcarchive" archive \
-            DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+            OTHER_CODE_SIGN_FLAGS="--keychain $SIGN_KEYCHAIN"
 
-      - name: Sign and upload to App Store Connect (TestFlight)
+      - name: Upload to App Store Connect (TestFlight)
         if: steps.pick.outputs.go == 'true'
+        env:
+          BUNDLE: ${{ matrix.app.bundle }}
         run: |
           cat > "$RUNNER_TEMP/export.plist" <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
@@ -126,15 +191,22 @@ jobs:
             <key>method</key><string>app-store-connect</string>
             <key>destination</key><string>upload</string>
             <key>teamID</key><string>$TEAM_ID</string>
-            <key>signingStyle</key><string>automatic</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>signingCertificate</key><string>Apple Distribution</string>
+            <key>provisioningProfiles</key><dict><key>$BUNDLE</key><string>$PROFILE_NAME</string></dict>
             <key>manageAppVersionAndBuildNumber</key><false/>
           </dict></plist>
           PLIST
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Runner.xcarchive" \
             -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/export" \
-            -allowProvisioningUpdates \
             -authenticationKeyPath "$KEY_PATH" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID"
           echo "Uploaded ${{ matrix.app.name }} build ${{ github.run_number }}00 to App Store Connect. It shows in TestFlight after Apple finishes processing it."
+
+      - name: Delete this run's certificate and profile
+        if: always() && steps.pick.outputs.go == 'true'
+        run: |
+          python3 tool/asc_signing.py cleanup "$RUNNER_TEMP/sign" || echo "::warning::Couldn't clean up the run's certificate or profile"
+          [ -n "${SIGN_KEYCHAIN:-}" ] && security delete-keychain "$SIGN_KEYCHAIN" || true
 
       - name: Remove the key
         if: always()
