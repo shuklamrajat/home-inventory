@@ -1,0 +1,33 @@
+{
+  "scenario": "home_inventory: App Review walkthrough",
+  "timeZone": "EST",
+  "inputs": {},
+  "files": [],
+  "passed": true,
+  "checks": [
+    {
+      "name": "opens on the welcome pages",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "two items saved",
+      "expected": 2,
+      "observed": 2,
+      "pass": true
+    },
+    {
+      "name": "Pro is on after buying",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "the insurance report opened with no paywall",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    }
+  ]
+}

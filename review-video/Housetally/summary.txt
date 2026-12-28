@@ -1,0 +1,4 @@
+walkthrough test exit code: 0
+video: walkthrough.mp4, 24516648 bytes, (null)s
+01:46 +1: All tests passed!
+Device: review-iphone, iOS 26.5 (26.5 - 23F77) - com.apple.CoreSimulator.SimRuntime.iOS-26-5
