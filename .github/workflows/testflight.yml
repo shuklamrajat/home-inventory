@@ -101,7 +101,7 @@ jobs:
         working-directory: ${{ matrix.app.dir }}
         run: |
           flutter pub get
-          flutter build ios --release --config-only --build-number=${{ github.run_number }}00 \
+          flutter build ios --release --config-only --no-codesign --build-number=${{ github.run_number }}00 \
             --dart-define=ADMOB_BANNER_ID='${{ matrix.app.admob_banner }}'
 
       - name: Archive, signed by Xcode with the team key
