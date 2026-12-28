@@ -15,7 +15,7 @@ permissions:
 jobs:
   video:
     runs-on: macos-latest
-    timeout-minutes: 90
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -74,7 +74,7 @@ jobs:
             git init -q "$dest"; git -C "$dest" checkout -q --orphan ios-proof; git -C "$dest" remote add origin "$REMOTE"
           fi
           rm -rf "$dest/$DEST_DIR"; mkdir -p "$dest/$DEST_DIR"
-          cp out/video/summary.txt out/video/*.log "$dest/$DEST_DIR"/ 2>/dev/null || true
+          cp out/video/summary.txt out/video/*.log "$dest/$DEST_DIR"/ 2>/dev/null || true; cp -r out/video/result "$dest/$DEST_DIR"/ 2>/dev/null || true
           find out/video -name '*.mp4' -size -90M -exec cp {} "$dest/$DEST_DIR"/ \;
           git -C "$dest" add -A
           git -C "$dest" -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Review video $APP_NAME run ${{ github.run_number }}"
