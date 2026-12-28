@@ -8,9 +8,18 @@ import 'store.dart';
 /// App Store and Play billing through the in_app_purchase plugin.
 /// On a platform with no store (desktop test runs) every call reports the
 /// store as unavailable instead of throwing.
+///
+/// Apple's product ids are unique across the whole developer account, so
+/// each app sells Pro under its own store id ([storeProductId], e.g.
+/// wagebird_pro_annual). The rest of the app only ever sees [proProductId]:
+/// this class maps one to the other in both directions.
 class IapStoreGateway implements StoreGateway {
-  IapStoreGateway([InAppPurchase? iap]) : _given = iap;
+  IapStoreGateway({InAppPurchase? iap, this.storeProductId = proProductId}) : _given = iap;
   final InAppPurchase? _given;
+  final String storeProductId;
+
+  String _toStore(String id) => id == proProductId ? storeProductId : id;
+  String _fromStore(String id) => id == storeProductId ? proProductId : id;
 
   InAppPurchase? get _iapOrNull {
     if (_given != null) return _given;
@@ -35,7 +44,7 @@ class IapStoreGateway implements StoreGateway {
   }
 
   StoreEvent _event(PurchaseDetails p) => StoreEvent(
-    productId: p.productID,
+    productId: _fromStore(p.productID),
     status: switch (p.status) {
       PurchaseStatus.purchased => StoreEventStatus.purchased,
       PurchaseStatus.restored => StoreEventStatus.restored,
@@ -60,10 +69,10 @@ class IapStoreGateway implements StoreGateway {
 
   @override
   Future<List<StoreProduct>> products(Set<String> ids) async {
-    final response = await _iap.queryProductDetails(ids);
+    final response = await _iap.queryProductDetails({for (final id in ids) _toStore(id)});
     final byId = <String, List<ProductDetails>>{};
     for (final d in response.productDetails) {
-      byId.putIfAbsent(d.id, () => []).add(d);
+      byId.putIfAbsent(_fromStore(d.id), () => []).add(d);
     }
     return [for (final e in byId.entries) _pick(e.key, e.value)];
   }

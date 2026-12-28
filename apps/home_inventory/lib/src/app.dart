@@ -15,6 +15,7 @@ const inventoryConfig = AppConfig(
   tagline: 'Everything you own, ready for an insurance claim',
   privacyPolicyUrl: 'https://shuklamrajat.github.io/widdle-privacy/housetally/',
   androidPackage: 'com.studioswiddle.housetally',
+  storeProductId: 'housetally_pro_annual',
   seedColor: Color(0xFFA1452C),
   accentColor: Color(0xFFF2B33D),
   gradientEndColor: Color(0xFF5D2E46),

@@ -38,6 +38,7 @@ class AppConfig {
     this.tour = const [],
     this.version,
     this.androidPackage,
+    this.storeProductId = 'pro_annual',
     this.maker = 'Devs at Widdle Studios',
     this.privacyNote =
         'Everything you enter stays on this device, and there is no account. '
@@ -72,6 +73,10 @@ class AppConfig {
 
   /// Play package name, for the store's manage-subscription page.
   final String? androidPackage;
+
+  /// The Pro subscription's id in App Store Connect and Play. Apple needs
+  /// it unique across the developer account, so each app has its own.
+  final String storeProductId;
 
   /// Who makes the app, shown under About.
   final String maker;

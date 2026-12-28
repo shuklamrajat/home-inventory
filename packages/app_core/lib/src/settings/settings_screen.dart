@@ -16,7 +16,7 @@ Uri manageSubscriptionUrl(TargetPlatform platform, AppConfig config) =>
     platform == TargetPlatform.iOS || platform == TargetPlatform.macOS
     ? Uri.parse('https://apps.apple.com/account/subscriptions')
     : Uri.https('play.google.com', '/store/account/subscriptions', {
-        'sku': 'pro_annual',
+        'sku': config.storeProductId,
         if (config.androidPackage != null) 'package': config.androidPackage!,
       });
 

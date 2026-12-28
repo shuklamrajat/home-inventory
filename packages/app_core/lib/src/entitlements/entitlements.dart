@@ -101,7 +101,9 @@ class FreeForNowEntitlementService implements EntitlementService {
 
 /// The store the shipped app sells Pro through. Tests override this with a
 /// [FakeStoreGateway].
-final storeGatewayProvider = Provider<StoreGateway>((ref) => IapStoreGateway());
+final storeGatewayProvider = Provider<StoreGateway>(
+  (ref) => IapStoreGateway(storeProductId: ref.watch(appConfigProvider).storeProductId),
+);
 
 final entitlementServiceProvider = Provider<EntitlementService>((ref) {
   final service = StoreEntitlementService(ref.watch(storeGatewayProvider), ref.watch(sharedPrefsProvider));
