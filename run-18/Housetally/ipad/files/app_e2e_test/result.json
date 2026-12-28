@@ -1,0 +1,535 @@
+{
+  "scenario": "home_inventory: 30 items, photos, warranties, free limit, delete, exports",
+  "timeZone": "EST",
+  "inputs": {
+    "photo_picks": 5,
+    "clock": "2026-11-11T20:00:00.000"
+  },
+  "files": [
+    "inventory.csv",
+    "inventory.pdf"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "rooms after adding Basement",
+      "expected": [
+        "Living room",
+        "Kitchen",
+        "Bedroom",
+        "Office",
+        "Garage",
+        "Basement"
+      ],
+      "observed": [
+        "Living room",
+        "Kitchen",
+        "Bedroom",
+        "Office",
+        "Garage",
+        "Basement"
+      ],
+      "pass": true
+    },
+    {
+      "name": "renamed room shows its new name at once",
+      "expected": "Attic",
+      "observed": "Attic",
+      "pass": true
+    },
+    {
+      "name": "rename is stored",
+      "expected": [
+        "Living room",
+        "Kitchen",
+        "Bedroom",
+        "Office",
+        "Garage",
+        "Basement",
+        "Attic"
+      ],
+      "observed": [
+        "Living room",
+        "Kitchen",
+        "Bedroom",
+        "Office",
+        "Garage",
+        "Basement",
+        "Attic"
+      ],
+      "pass": true
+    },
+    {
+      "name": "back on Rooms after deleting the room",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "empty room deleted",
+      "expected": [
+        "Living room",
+        "Kitchen",
+        "Bedroom",
+        "Office",
+        "Garage",
+        "Basement"
+      ],
+      "observed": [
+        "Living room",
+        "Kitchen",
+        "Bedroom",
+        "Office",
+        "Garage",
+        "Basement"
+      ],
+      "pass": true
+    },
+    {
+      "name": "MacBook warranty end filled from months",
+      "expected": "2025-12-01 + 12 months = 2026-12-01",
+      "observed": "2025-12-01 + 12 months = 2026-12-01",
+      "pass": true
+    },
+    {
+      "name": "first item: the running home value is announced",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "Dishwasher warranty end clamps to month end",
+      "expected": "2024-02-29",
+      "observed": "2024-02-29",
+      "pass": true
+    },
+    {
+      "name": "warranty ending before purchase refused",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "refused item not stored",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "total after 4 items",
+      "expected": "$6,148.00",
+      "observed": "$6,148.00",
+      "pass": true
+    },
+    {
+      "name": "export without Pro opens the paywall",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "nothing shared without Pro",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "name": "item 5 opens in Basement",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "item 6 opens in Basement",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "item 7 opens in Basement",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "item 8 opens in Basement",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "item 9 opens in Basement",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "item 10 opens in Basement",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "item 11 opens in Basement",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "item 12 opens in Basement",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "item 13 opens in Basement",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "item 14 opens in Basement",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "item 15 opens in Basement",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "item 16 opens in Basement",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "item 17 opens in Basement",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "item 18 opens in Basement",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "item 19 opens in Basement",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "item 20 opens in Basement",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "item 21 opens in Basement",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "item 22 opens in Basement",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "item 23 opens in Basement",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "item 24 opens in Basement",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "item 25 opens in Basement",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "26th item opens the paywall",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "dismissed paywall: no new-item form",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "dismissed paywall: still 25 items",
+      "expected": 25,
+      "observed": 25,
+      "pass": true
+    },
+    {
+      "name": "confetti plays after buying Pro",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "confetti cleared once landed",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "name": "item 26 opens in Basement",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "item 27 opens in Basement",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "item 28 opens in Basement",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "item 29 opens in Basement",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "item 30 opens in Basement",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "paywall was reached at the 26th item",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "deleting Basement with 26 items is refused with the count",
+      "expected": "Basement still has 26 items",
+      "observed": "Basement still has 26 items",
+      "pass": true
+    },
+    {
+      "name": "Basement and its items are still there",
+      "expected": 26,
+      "observed": 26,
+      "pass": true
+    },
+    {
+      "name": "Basement after 26 items",
+      "expected": "26 items",
+      "observed": "26 items",
+      "pass": true
+    },
+    {
+      "name": "total after 30 items",
+      "expected": "$10,698.00",
+      "observed": "$10,698.00",
+      "pass": true
+    },
+    {
+      "name": "item count after 30 items",
+      "expected": "30",
+      "observed": "30",
+      "pass": true
+    },
+    {
+      "name": "attachments stored as bare file names",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "attachment files on disk before delete",
+      "expected": 5,
+      "observed": 5,
+      "pass": true
+    },
+    {
+      "name": "deleted item photo removed from disk",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "attachment files on disk after delete",
+      "expected": 4,
+      "observed": 4,
+      "pass": true
+    },
+    {
+      "name": "total after delete",
+      "expected": "$10,648.00",
+      "observed": "$10,648.00",
+      "pass": true
+    },
+    {
+      "name": "item count after delete",
+      "expected": "29",
+      "observed": "29",
+      "pass": true
+    },
+    {
+      "name": "value-by-room ring after delete",
+      "expected": "Value by room. Basement $4,500.00, 42%. Garage $2,400.00, 23%. Office $1,999.00, 19%. Living room $900.00, 8%. Kitchen $849.00, 8%.",
+      "observed": "Value by room. Basement $4,500.00, 42%. Garage $2,400.00, 23%. Office $1,999.00, 19%. Living room $900.00, 8%. Kitchen $849.00, 8%.",
+      "pass": true
+    },
+    {
+      "name": "serial search finds only the MacBook",
+      "expected": [
+        true,
+        1
+      ],
+      "observed": [
+        true,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "name": "warranty list order",
+      "expected": [
+        "[<'warranty-2'>]",
+        "[<'warranty-1'>]",
+        "[<'warranty-4'>]",
+        "[<'warranty-3'>]"
+      ],
+      "observed": [
+        "[<'warranty-2'>]",
+        "[<'warranty-1'>]",
+        "[<'warranty-4'>]",
+        "[<'warranty-3'>]"
+      ],
+      "pass": true
+    },
+    {
+      "name": "warranty labels",
+      "expected": [
+        "Ends in 9 days",
+        "Ends in 20 days",
+        "Active",
+        "Expired"
+      ],
+      "observed": [
+        "Ends in 9 days",
+        "Ends in 20 days",
+        "Active",
+        "Expired"
+      ],
+      "pass": true
+    },
+    {
+      "name": "export file names",
+      "expected": [
+        "home_inventory_2026-11-11.csv",
+        "home_inventory_2026-11-11.pdf"
+      ],
+      "observed": [
+        "home_inventory_2026-11-11.csv",
+        "home_inventory_2026-11-11.pdf"
+      ],
+      "pass": true
+    },
+    {
+      "name": "CSV item rows",
+      "expected": 29,
+      "observed": 29,
+      "pass": true
+    },
+    {
+      "name": "CSV total line",
+      "expected": "Total,29 items,,,,,,,10648.00",
+      "observed": "Total,29 items,,,,,,,10648.00",
+      "pass": true
+    },
+    {
+      "name": "CSV dishwasher row",
+      "expected": "Kitchen,Dishwasher,,,,2023-01-31,849.00,,849.00,2024-02-29,expired,0,0,",
+      "observed": "Kitchen,Dishwasher,,,,2023-01-31,849.00,,849.00,2024-02-29,expired,0,0,",
+      "pass": true
+    },
+    {
+      "name": "CSV TV row uses current value",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "CSV MacBook counts photos and receipt",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "CSV note guarded against formulas",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "CSV has no Item 05",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "PDF looks like a PDF",
+      "expected": "%PDF",
+      "observed": "%PDF",
+      "pass": true
+    },
+    {
+      "name": "Settings switches the app to dark",
+      "expected": "Brightness.dark",
+      "observed": "Brightness.dark",
+      "pass": true
+    },
+    {
+      "name": "reopened: still dark",
+      "expected": "Brightness.dark",
+      "observed": "Brightness.dark",
+      "pass": true
+    },
+    {
+      "name": "reopened: total kept",
+      "expected": "$10,648.00",
+      "observed": "$10,648.00",
+      "pass": true
+    },
+    {
+      "name": "reopened: no onboarding again",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "reopened: Pro kept, export needs no paywall",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    }
+  ]
+}
