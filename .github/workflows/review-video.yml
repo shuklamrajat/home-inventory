@@ -1,0 +1,86 @@
+name: App Review walkthrough video
+
+# Films each app's review walkthrough (integration_test/review_walkthrough_test.dart)
+# on the newest iPhone simulator, for Apple's Guideline 2.1 request, and saves
+# the video to the ios-proof branch under review-video/<App>/. Nothing goes to
+# Apple from here. Start it by pushing a branch named record/review.
+
+on:
+  push:
+    branches: ['record/**']
+
+permissions:
+  contents: write   # only to push the video to the ios-proof branch
+
+jobs:
+  video:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        app:
+          - { dir: apps/home_inventory, bundle: com.studioswiddle.housetally, name: Housetally }
+    env:
+      APP_DIR: ${{ matrix.app.dir }}
+      BUNDLE: ${{ matrix.app.bundle }}
+      APP_NAME: ${{ matrix.app.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.9
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Start the newest iPhone simulator
+        id: sim
+        run: |
+          sudo systemsetup -settimezone America/New_York >/dev/null 2>&1 || true
+          udid=$(python3 - <<'PY'
+          import json, re, subprocess, sys
+          data = json.loads(subprocess.check_output(['xcrun', 'simctl', 'list', '-j']))
+          runtimes = [r for r in data['runtimes'] if r.get('isAvailable') and r['name'].startswith('iOS')]
+          runtime = max(runtimes, key=lambda r: [int(x) for x in r['version'].split('.')])
+          types = [t['name'] for t in runtime.get('supportedDeviceTypes', [])] or [t['name'] for t in data['devicetypes']]
+          want = [t for t in types if re.fullmatch(r'iPhone \d+ Pro', t)] or [t for t in types if t.startswith('iPhone')]
+          name = want[-1]
+          print(subprocess.check_output(['xcrun', 'simctl', 'create', 'review-iphone', name, runtime['identifier']], text=True).strip())
+          print(f'{name}, {runtime["name"]}', file=sys.stderr)
+          PY
+          )
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+          echo "label=$(xcrun simctl list devices | grep "$udid" | sed -E 's/ *\(.*//; s/^ *//')" >> "$GITHUB_OUTPUT"
+          xcrun simctl list runtimes | grep -i '^iOS' | tail -1
+      - name: Build the app for the simulator first, so the film starts at launch
+        working-directory: ${{ env.APP_DIR }}
+        run: flutter build ios --simulator --debug
+      - name: Film the walkthrough
+        run: |
+          echo "Device: ${{ steps.sim.outputs.label }}, $(xcrun simctl list runtimes | grep -i '^iOS' | tail -1)" > /tmp/device.txt
+          tool/record_review.sh "$APP_DIR" "$BUNDLE" "${{ steps.sim.outputs.udid }}" out/video
+          cat /tmp/device.txt >> out/video/summary.txt
+      - name: Save the video to the ios-proof branch
+        if: always()
+        env:
+          DEST_DIR: review-video/${{ env.APP_NAME }}
+          REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+        run: |
+          [ -d out/video ] || { echo "nothing to save"; exit 0; }
+          dest=$(mktemp -d)
+          if ! git clone -q --depth 1 --branch ios-proof "$REMOTE" "$dest" 2>/dev/null; then
+            git init -q "$dest"; git -C "$dest" checkout -q --orphan ios-proof; git -C "$dest" remote add origin "$REMOTE"
+          fi
+          rm -rf "$dest/$DEST_DIR"; mkdir -p "$dest/$DEST_DIR"
+          cp out/video/summary.txt out/video/*.log "$dest/$DEST_DIR"/ 2>/dev/null || true
+          find out/video -name '*.mp4' -size -90M -exec cp {} "$dest/$DEST_DIR"/ \;
+          git -C "$dest" add -A
+          git -C "$dest" -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Review video $APP_NAME run ${{ github.run_number }}"
+          for i in 1 2 3 4 5 6; do
+            git -C "$dest" pull -q --rebase origin ios-proof 2>/dev/null || true
+            git -C "$dest" push -q origin HEAD:ios-proof && exit 0
+            sleep $((i * 5))
+          done
+          echo "::warning::could not push the video"
