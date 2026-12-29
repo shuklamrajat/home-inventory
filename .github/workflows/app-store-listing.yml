@@ -28,10 +28,10 @@ jobs:
           REF: ${{ github.ref_name }}
         run: |
           case "${REF#listing/}" in
-            wagebird)   echo "bundle=com.studioswiddle.wagebird dir=hours_tracker build=800" ;;
-            tipwell)    echo "bundle=com.studioswiddle.tipwell dir=tip_tracker build=900" ;;
-            wrenchnote) echo "bundle=com.studioswiddle.wrenchnote dir=fuel_log build=600" ;;
-            housetally) echo "bundle=com.studioswiddle.housetally dir=home_inventory build=400" ;;
+            wagebird)   echo "bundle=com.studioswiddle.wagebird dir=hours_tracker build=801" ;;
+            tipwell)    echo "bundle=com.studioswiddle.tipwell dir=tip_tracker build=901" ;;
+            wrenchnote) echo "bundle=com.studioswiddle.wrenchnote dir=fuel_log build=601" ;;
+            housetally) echo "bundle=com.studioswiddle.housetally dir=home_inventory build=401" ;;
             *) echo "::error::No app named ${REF#listing/}"; exit 1 ;;
           esac | tr ' ' '\n' >> "$GITHUB_OUTPUT"
       - name: Fill the App Store page
