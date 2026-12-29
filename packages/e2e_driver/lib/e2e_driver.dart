@@ -44,7 +44,13 @@ class E2eDriver {
   }
 
   Future<void> tap(Finder f) async {
-    await reveal(f);
+    // As in [type]: while the keyboard opens or closes, the list can drop the
+    // button or move it out of reach. Scroll to it again until a tap would land.
+    for (var i = 0; i < 4; i++) {
+      await reveal(f);
+      if (f.hitTestable().evaluate().isNotEmpty) break;
+      await tester.pump(const Duration(milliseconds: 400));
+    }
     // A message bar still on screen can cover the button, as it would for a
     // person: they wait a moment or swipe it away, so do the same.
     final bars = find.byType(SnackBar);

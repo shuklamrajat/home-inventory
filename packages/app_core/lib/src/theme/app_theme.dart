@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 
 import '../ui/brand.dart';
 
@@ -30,6 +31,13 @@ ThemeData buildAppTheme(Color seed, Brightness brightness, {Color? accent, Color
       centerTitle: false,
       scrolledUnderElevation: 0,
       backgroundColor: Colors.transparent,
+      // Flutter picks the status bar's icon colour from the bar's background
+      // and reads "transparent" as black, so it drew white icons on light screens.
+      systemOverlayStyle: SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarBrightness: brightness, // iOS: how light the bar behind the icons is
+        statusBarIconBrightness: dark ? Brightness.light : Brightness.dark, // Android: the icons
+      ),
       titleTextStyle: text.titleLarge?.copyWith(fontWeight: FontWeight.w800, color: scheme.onSurface),
     ),
     cardTheme: CardThemeData(
