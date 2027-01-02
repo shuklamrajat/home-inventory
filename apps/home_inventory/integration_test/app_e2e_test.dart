@@ -369,7 +369,7 @@ void main() {
         [true, 1],
         [
           d.exists('item-${mac.id}'),
-          find.byWidgetPredicate((w) => w is ListTile && '${w.key}'.contains("'item-")).evaluate().length,
+          find.byWidgetPredicate((w) => RegExp(r"'item-\d+'").hasMatch('${w.key}')).evaluate().length,
         ],
       );
       await d.type('item-search', '');
