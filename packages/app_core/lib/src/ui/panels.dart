@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../widgets/icon_text.dart';
 import 'brand.dart';
 import 'motion.dart';
 
@@ -115,16 +116,13 @@ class Pill extends StatelessWidget {
         color: fg.withValues(alpha: onBrand ? 0.16 : 0.12),
         borderRadius: BorderRadius.circular(99),
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (icon != null) ...[Icon(icon, size: 14, color: fg), const SizedBox(width: 5)],
-          Text(
-            text,
-            key: textKey,
-            style: TextStyle(color: fg, fontWeight: FontWeight.w700, fontSize: 12),
-          ),
-        ],
+      child: IconText(
+        text,
+        icon: icon,
+        gap: 5,
+        color: fg,
+        textKey: textKey,
+        style: TextStyle(color: fg, fontWeight: FontWeight.w700, fontSize: 12),
       ),
     );
   }

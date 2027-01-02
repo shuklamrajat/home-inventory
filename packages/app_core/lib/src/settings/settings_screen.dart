@@ -6,6 +6,7 @@ import '../config/app_config.dart';
 import '../backup/core_backup_screen.dart';
 import '../entitlements/entitlements.dart';
 import '../entitlements/paywall.dart';
+import '../reminders/reminder_ui.dart';
 import '../tour/tour.dart';
 import '../ui/brand_logo.dart';
 import 'links.dart';
@@ -22,7 +23,10 @@ Uri manageSubscriptionUrl(TargetPlatform platform, AppConfig config) =>
 
 /// Shared settings screen. Apps pass their own tiles in [appSection].
 class CoreSettingsScreen extends ConsumerWidget {
-  const CoreSettingsScreen({super.key, this.appSection = const []});
+  const CoreSettingsScreen({super.key, this.appSection = const [], this.reminders = const ReminderTiles()});
+
+  /// The Reminders rows. Null when the app puts them in [appSection] itself.
+  final Widget? reminders;
   final List<Widget> appSection;
 
   @override
@@ -51,13 +55,16 @@ class CoreSettingsScreen extends ConsumerWidget {
               subtitle: Text(
                 pro
                     ? 'Thanks for supporting the app. Tap to manage or cancel your subscription.'
-                    : 'No ads, plus exports and more. 7 days free.',
+                    : ref.watch(adsPlatformProvider).supported
+                    ? 'No ads, plus exports and more. 7 days free.'
+                    : 'Every feature, plus exports and more. 7 days free.',
               ),
               onTap: pro
                   ? () => ref.read(linkOpenerProvider).open(manageSubscriptionUrl(Theme.of(context).platform, config))
                   : () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PaywallScreen())),
             ),
           const Divider(),
+          if (reminders != null && config.reminders != null) ...[reminders!, const Divider()],
           ...appSection,
           if (appSection.isNotEmpty) const Divider(),
           const CoreBackupTile(),

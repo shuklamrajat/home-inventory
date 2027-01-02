@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../ads/ads.dart';
+import '../config/app_config.dart';
 import '../settings/links.dart';
 import '../settings/settings.dart';
 import '../ui/brand.dart';
@@ -25,6 +27,9 @@ const storeUnreachable = "The store can't be reached right now, so Pro can't be 
 /// Apple's standard licence agreement, which these apps use as their Terms
 /// of Use.
 final termsOfUseUrl = Uri.parse('https://www.apple.com/legal/internet-services/itunes/dev/stdeula/');
+
+/// The first line of every Pro screen.
+const noAdsFeature = ProFeature(id: 'no_ads', title: 'No ads', description: 'Every banner goes, on every screen.');
 
 class PaywallScreen extends ConsumerStatefulWidget {
   const PaywallScreen({super.key, this.highlightFeatureId});
@@ -99,6 +104,11 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     final offers = _offers ?? const <ProOffer>[];
     final best = offers.firstOrNull;
     final ios = theme.platform == TargetPlatform.iOS || theme.platform == TargetPlatform.macOS;
+    // What people ask for most comes first. An app without ads can't offer it.
+    final features = [
+      if (ref.watch(adsPlatformProvider).supported) noAdsFeature,
+      ...config.proFeatures,
+    ];
     final account = ios ? 'Apple Account' : 'Google Play account';
     return Scaffold(
       key: const Key('paywall'),
@@ -126,10 +136,12 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                 const SizedBox(height: 4),
                 Text(
                   best == null
-                      ? 'Every feature, no ads.'
+                      ? (ref.watch(adsPlatformProvider).supported ? 'Every feature, no ads.' : 'Every feature, unlocked.')
                       : best.freeTrialDays != null
                       ? '${best.freeTrialDays} days free, then ${best.price ?? best.priceLabel} a year.'
-                      : 'Every feature, no ads, ${best.price ?? best.priceLabel} a year.',
+                      : ref.watch(adsPlatformProvider).supported
+                      ? 'Every feature, no ads, ${best.price ?? best.priceLabel} a year.'
+                      : 'Every feature, ${best.price ?? best.priceLabel} a year.',
                   key: const Key('paywall-summary'),
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
@@ -139,10 +151,11 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          for (final (i, f) in config.proFeatures.indexed)
+          for (final (i, f) in features.indexed)
             Appear(
               index: i,
               child: ListTile(
+                key: Key('pro-feature-${f.id}'),
                 leading: Container(
                   width: 40,
                   height: 40,

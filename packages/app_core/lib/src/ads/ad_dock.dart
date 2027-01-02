@@ -13,8 +13,15 @@ import 'ads.dart';
 /// when the phone asks for reduced motion; it is loaded once per width and
 /// disposed with the screen.
 class AdDock extends ConsumerStatefulWidget {
-  const AdDock({super.key, required this.child});
+  const AdDock({super.key, required this.child, this.add, this.adFree = false});
   final Widget child;
+
+  /// The page's Add button, docked above the ad and the bar.
+  final Widget? add;
+
+  /// True on a page that must stay calm. The banner already loaded is kept
+  /// and comes back on the next page; none is requested here.
+  final bool adFree;
 
   @override
   ConsumerState<AdDock> createState() => _AdDockState();
@@ -60,10 +67,11 @@ class _AdDockState extends ConsumerState<AdDock> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
+        ?widget.add,
         LayoutBuilder(
           builder: (context, constraints) {
             final width = constraints.maxWidth.truncate();
-            if (show && !_loading && width > 0 && width != _requestedWidth) {
+            if (show && !widget.adFree && !_loading && width > 0 && width != _requestedWidth) {
               WidgetsBinding.instance.addPostFrameCallback((_) {
                 if (mounted) _load(width);
               });
@@ -72,7 +80,7 @@ class _AdDockState extends ConsumerState<AdDock> {
                 if (mounted) _drop();
               });
             }
-            final banner = show ? _banner : null;
+            final banner = show && !widget.adFree ? _banner : null;
             final child = banner == null ? const SizedBox(width: double.infinity) : _BannerFrame(banner: banner);
             // AnimatedSize runs its animation inside layout; with a zero
             // duration (system animations off) it re-dirties itself mid-layout.

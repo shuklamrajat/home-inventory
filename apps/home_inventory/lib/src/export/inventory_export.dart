@@ -100,11 +100,11 @@ Future<Uint8List> buildInventoryPdf(
               it.name,
               it.brand,
               it.serial,
-              it.purchaseDate == null ? '' : isoDate(it.purchaseDate!),
+              it.purchaseDate == null ? '' : niceDate(it.purchaseDate!),
               m(valueOf(it)),
               it.warrantyExpires == null
                   ? ''
-                  : '${isoDate(it.warrantyExpires!)} (${_warrantyLabel(it.warrantyExpires, now)})',
+                  : '${niceDate(it.warrantyExpires!)} (${_warrantyLabel(it.warrantyExpires, now)})',
             ],
         ],
         columnAlignRight: const {4},
@@ -129,7 +129,7 @@ Future<Uint8List> buildInventoryPdf(
         lines: [
           if (it.brand.isNotEmpty) ('Brand', it.brand),
           if (it.serial.isNotEmpty) ('Serial', it.serial),
-          if (it.purchaseDate != null) ('Purchased', isoDate(it.purchaseDate!)),
+          if (it.purchaseDate != null) ('Purchased', niceDate(it.purchaseDate!)),
           if (it.priceCents != null) ('Price paid', m(it.priceCents!)),
           ('Value', m(valueOf(it))),
           ('Photos', '${mine.where((a) => a.kind == 'photo').length}'),
@@ -145,7 +145,7 @@ Future<Uint8List> buildInventoryPdf(
 
   return buildPdfReport(
     title: 'Home inventory',
-    meta: ['Prepared ${isoDate(now)}', if (missing.isNotEmpty) 'Files not found on this device: ${missing.join('; ')}'],
+    meta: ['Prepared ${niceDate(now)}', if (missing.isNotEmpty) 'Files not found on this device: ${missing.join('; ')}'],
     summary: [
       ('Items', '${items.length}'),
       ('Total value', m(total)),

@@ -59,7 +59,29 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    // The tap that launched the app came before this screen did.
+    if (ref.read(reminderTapProvider) != null) _openWarranties();
+  }
+
+  void _openWarranties() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ref.read(reminderTapProvider.notifier).done();
+      if (backToHome(context)) setState(() => _tab = 2);
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    // The tour points at the first tab, wherever it was replayed from.
+    ref.listen(tourControllerProvider.select((t) => t.active), (_, on) {
+      if (on) setState(() => _tab = 0);
+    });
+    ref.listen(reminderTapProvider, (_, tap) {
+      if (tap != null) _openWarranties();
+    });
     return Scaffold(
       appBar: AppBar(
         title: Row(
@@ -99,13 +121,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        key: const Key('add-item'),
-        icon: const Icon(Icons.add_a_photo_outlined),
-        label: const Text('Add item'),
-        onPressed: _addItem,
-      ),
       bottomNavigationBar: AdDock(
+        add: DockedAdd(buttonKey: const Key('add-item'), icon: Icons.add_a_photo_outlined, label: 'Add item', onPressed: _addItem),
         child: NavigationBar(
           selectedIndex: _tab,
           onDestinationSelected: (i) => setState(() => _tab = i),
@@ -371,8 +388,9 @@ class RoomsTab extends ConsumerWidget {
       (m, r) => math.max(m, items.where((i) => i.roomId == r.id).fold(0, (a, i) => a + valueOf(i))),
     );
     return ListView(
-      padding: const EdgeInsets.only(bottom: 96),
+      padding: const EdgeInsets.only(bottom: 24),
       children: [
+        const ReminderCard(),
         SectionHeader(
           'Rooms',
           trailing: TextButton.icon(
@@ -582,10 +600,9 @@ class RoomScreen extends ConsumerWidget {
               body: 'Add the things in this room. A photo and a price is all it takes.',
             )
           : ItemList(items: items),
-      floatingActionButton: FloatingActionButton(
-        tooltip: 'Add item',
-        onPressed: onAddItem,
-        child: const Icon(Icons.add),
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: DockedAdd(buttonKey: const Key('room-add-item'), icon: Icons.add_a_photo_outlined, label: 'Add item', onPressed: onAddItem),
       ),
     );
   }
@@ -647,7 +664,7 @@ class ItemList extends ConsumerWidget {
     final rooms = {for (final r in ref.watch(roomsProvider).value ?? const <Room>[]) r.id: r.name};
     final theme = Theme.of(context);
     return ListView.builder(
-      padding: const EdgeInsets.only(bottom: 96),
+      padding: const EdgeInsets.only(bottom: 24),
       itemCount: items.length,
       itemBuilder: (context, i) {
         final it = items[i];
@@ -720,8 +737,9 @@ class WarrantiesTab extends ConsumerWidget {
     }
     final soon = order.where((id) => warrantyStatus(byId[id]!.warrantyExpires, now).state == WarrantyState.soon).length;
     return ListView(
-      padding: const EdgeInsets.only(bottom: 96),
+      padding: const EdgeInsets.only(bottom: 24),
       children: [
+        const ReminderCard(),
         SectionHeader(
           'Warranties',
           trailing: soon == 0

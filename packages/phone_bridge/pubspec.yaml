@@ -1,0 +1,17 @@
+name: phone_bridge
+description: The few things the apps need from the iPhone itself - local reminders and the phone's region formats.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.13.0
+dependencies:
+  flutter:
+    sdk: flutter
+dev_dependencies:
+  flutter_lints: ^6.0.0
+flutter:
+  plugin:
+    platforms:
+      ios:
+        pluginClass: PhoneBridgePlugin

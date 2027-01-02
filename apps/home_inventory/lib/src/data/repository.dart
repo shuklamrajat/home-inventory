@@ -9,6 +9,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:uuid/uuid.dart';
 
 import '../domain/inventory_logic.dart';
+import '../domain/warranty_reminder.dart';
 import 'database.dart';
 
 export 'database.dart';
@@ -28,7 +29,7 @@ final attachmentsDirProvider = Provider<Future<Directory> Function()>(
 );
 
 /// The version name in pubspec.yaml, written into backups and shown under About.
-const inventoryAppVersion = '0.2.0';
+const inventoryAppVersion = '0.3.0';
 
 /// Backup and restore of everything in the app (Settings > Backup and restore).
 final inventoryBackupProvider = Provider<CoreBackup>(
@@ -157,3 +158,14 @@ final itemsProvider = StreamProvider<List<Item>>((ref) => ref.watch(repositoryPr
 final attachmentsProvider = StreamProvider<List<Attachment>>((ref) => ref.watch(repositoryProvider).watchAttachments());
 
 int valueOf(Item i) => itemValue(valueCents: i.valueCents, priceCents: i.priceCents);
+
+final inventoryRemindersOverride = reminderPlanProvider.overrideWith((ref) {
+  ref.watch(reminderPulseProvider);
+  final items = ref.watch(itemsProvider).value;
+  if (items == null) return ReminderPlan.loading;
+  return warrantyPlan(
+    items: [for (final i in items) (name: i.name, ends: i.warrantyExpires)],
+    day: PhoneFormat.current.monthDay,
+    now: ref.read(clockProvider)(),
+  );
+});

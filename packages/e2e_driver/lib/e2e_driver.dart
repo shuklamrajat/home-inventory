@@ -107,6 +107,16 @@ class E2eDriver {
   bool exists(String k) => find.byKey(Key(k)).evaluate().isNotEmpty;
 }
 
+/// A phone set the US way: English, month first, 2:30 PM. The Linux test
+/// machine reports a 24-hour clock, which a US iPhone doesn't.
+void useUsPhone(WidgetTester tester) {
+  tester.platformDispatcher
+    ..localeTestValue = const Locale('en', 'US')
+    ..alwaysUse24HourFormatTestValue = false;
+  addTearDown(tester.platformDispatcher.clearLocaleTestValue);
+  addTearDown(tester.platformDispatcher.clearAlwaysUse24HourTestValue);
+}
+
 /// Where the docked banner ad sits relative to the bottom navigation and the
 /// floating button. Works with any ad: it measures, it doesn't know the ad.
 class BannerLayout {
@@ -115,14 +125,16 @@ class BannerLayout {
 
   Finder get _banner => find.byKey(const Key('ad-banner'));
   Finder get _nav => find.byType(NavigationBar);
-  Finder get _fab => find.byType(FloatingActionButton);
+  Finder get _fab => find.descendant(of: find.byWidgetPredicate((w) => w.runtimeType.toString() == 'DockedAdd'), matching: find.byWidgetPredicate((w) => w is ButtonStyleButton));
 
   bool get bannerShown => _banner.evaluate().isNotEmpty;
 
-  /// Space the dock takes above the navigation bar (0 when no ad shows).
+  /// Space the dock takes above the navigation bar for an ad (0 when none
+  /// shows). The Add button's own strip isn't counted.
   double get spaceAboveNav {
     final dock = find.byWidgetPredicate((w) => w.runtimeType.toString() == 'AdDock');
-    return tester.getSize(dock).height - tester.getSize(_nav).height;
+    final add = find.byWidgetPredicate((w) => w.runtimeType.toString() == 'DockedAdd');
+    return tester.getSize(dock).height - tester.getSize(_nav).height - (add.evaluate().isEmpty ? 0 : tester.getSize(add).height);
   }
 
   /// Top of the navigation bar, in logical pixels from the top of the screen.

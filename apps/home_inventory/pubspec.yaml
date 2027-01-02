@@ -1,6 +1,6 @@
 name: home_inventory
 publish_to: none
-version: 0.2.0+1
+version: 0.3.0+1
 resolution: workspace
 environment:
   sdk: ^3.13.0

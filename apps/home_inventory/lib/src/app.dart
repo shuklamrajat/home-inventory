@@ -20,6 +20,12 @@ const inventoryConfig = AppConfig(
   accentColor: Color(0xFFF2B33D),
   gradientEndColor: Color(0xFF5D2E46),
   paywallScene: stackProScene,
+  reminders: ReminderCopy(
+    cardTitle: 'Want to hear before a warranty ends?',
+    cardBody: 'We tell you 30 days before the last day, and again 7 days before.',
+    what: 'A nudge 30 and 7 days before a warranty ends',
+    nothingYet: 'On. Add a warranty end date to an item and we’ll tell you in time.',
+  ),
   logo: housetallyLogo,
   onboarding: [
     OnboardingPage(

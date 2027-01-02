@@ -3,6 +3,10 @@ import 'package:flutter/material.dart';
 import '../tour/tour.dart';
 import '../ui/scene.dart';
 
+/// Lets an app restyle the shared theme (fonts, surfaces, shapes) without
+/// changing the other apps. Gets the built theme and returns the one to use.
+typedef ThemeStyler = ThemeData Function(ThemeData base, Brightness brightness);
+
 /// One onboarding page.
 class OnboardingPage {
   const OnboardingPage({required this.icon, required this.title, required this.body, this.scene});
@@ -22,6 +26,21 @@ class ProFeature {
   final String description;
 }
 
+/// How an app talks about its phone reminders.
+class ReminderCopy {
+  const ReminderCopy({required this.cardTitle, required this.cardBody, required this.what, required this.nothingYet});
+
+  /// The card shown where a reminder has just become useful.
+  final String cardTitle;
+  final String cardBody;
+
+  /// Under the switch while it is off: what the reminders are about.
+  final String what;
+
+  /// Under the switch while it is on and nothing is coming up.
+  final String nothingYet;
+}
+
 /// Everything that makes one app different from another at the shell level.
 class AppConfig {
   const AppConfig({
@@ -36,7 +55,9 @@ class AppConfig {
     this.paywallScene,
     this.logo,
     this.tour = const [],
+    this.themeStyler,
     this.version,
+    this.reminders,
     this.androidPackage,
     this.storeProductId = 'pro_annual',
     this.maker = 'Devs at Widdle Studios',
@@ -68,6 +89,9 @@ class AppConfig {
   final ScenePaint? logo;
   final String privacyNote;
 
+  /// Null: the app has no phone reminders.
+  final ReminderCopy? reminders;
+
   /// Shown under About, e.g. "0.1.0". Null hides it.
   final String? version;
 
@@ -84,6 +108,9 @@ class AppConfig {
   /// Stops of the guided tour over the home screen, in order. Empty means no
   /// tour.
   final List<TourStep> tour;
+
+  /// Optional per-app restyle of the theme. Null keeps the shared look.
+  final ThemeStyler? themeStyler;
 
   /// The public privacy policy. Play requires a link to it inside the app.
   final String privacyPolicyUrl;

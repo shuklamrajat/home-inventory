@@ -192,13 +192,13 @@ void main() {
       await d.type('item-category', 'Electronics');
       await d.type('item-brand', 'Apple');
       await d.type('item-serial', 'C02XK1PQMD6T');
-      await d.type('item-purchased', '2025-12-01');
+      await d.type('item-purchased', '12/01/2025');
       await d.type('item-price', '1,999.00');
       await d.type('item-warranty-months', '12');
       log.check(
         'MacBook warranty end filled from months',
-        '2025-12-01 + 12 months = 2026-12-01',
-        '2025-12-01 + 12 months = ${tester.widget<TextFormField>(find.byKey(const Key('item-warranty-ends'))).controller!.text}',
+        '12/01/2025 + 12 months = 12/01/2026',
+        '12/01/2025 + 12 months = ${tester.widget<TextFormField>(find.byKey(const Key('item-warranty-ends'))).controller!.text}',
       );
       await shots.take('3_item');
       await saveAndReturn();
@@ -214,7 +214,7 @@ void main() {
       await d.type('item-name', 'Samsung TV 65');
       await pickRoom('Living room');
       await d.type('item-brand', 'Samsung');
-      await d.type('item-purchased', '2024-11-20');
+      await d.type('item-purchased', '11/20/2024');
       await d.type('item-price', '1299.99');
       await d.type('item-value', '900');
       await d.type('item-warranty-months', '24');
@@ -224,12 +224,12 @@ void main() {
       await d.tapKey('add-item');
       await d.type('item-name', 'Dishwasher');
       await pickRoom('Kitchen');
-      await d.type('item-purchased', '2023-01-31');
+      await d.type('item-purchased', '01/31/2023');
       await d.type('item-price', '849');
       await d.type('item-warranty-months', '13');
       log.check(
         'Dishwasher warranty end clamps to month end',
-        '2024-02-29',
+        '02/29/2024',
         tester.widget<TextFormField>(find.byKey(const Key('item-warranty-ends'))).controller!.text,
       );
       await saveAndReturn();
@@ -238,9 +238,9 @@ void main() {
       await d.tapKey('add-item');
       await d.type('item-name', 'Road bike');
       await pickRoom('Garage');
-      await d.type('item-purchased', '2026-03-15');
+      await d.type('item-purchased', '03/15/2026');
       await d.type('item-price', '2400');
-      await d.type('item-warranty-ends', '2026-01-01');
+      await d.type('item-warranty-ends', '01/01/2026');
       await d.tapKey('save-item');
       log.check(
         'warranty ending before purchase refused',
@@ -268,7 +268,7 @@ void main() {
       await d.tap(find.byKey(Key('room-$basement')));
       var paywallSeen = false;
       for (var n = 5; n <= 30; n++) {
-        await d.tap(find.byType(FloatingActionButton).last);
+        await d.tap(find.byKey(const Key('room-add-item')));
         if (n == 26) {
           await d.waitFor(find.byKey(const Key('paywall')));
           paywallSeen = true;
@@ -277,7 +277,7 @@ void main() {
           await tester.pumpAndSettle();
           log.check('dismissed paywall: no new-item form', false, d.exists('item-name'));
           log.check('dismissed paywall: still 25 items', 25, (await db.select(db.items).get()).length);
-          await d.tap(find.byType(FloatingActionButton).last);
+          await d.tap(find.byKey(const Key('room-add-item')));
           await d.waitFor(find.byKey(const Key('paywall')));
           await d.reveal(find.byKey(const Key('offer-pro_annual')));
           await tester.tap(find.byKey(const Key('offer-pro_annual')));

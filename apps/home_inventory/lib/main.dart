@@ -15,6 +15,7 @@ Future<void> main() async {
         sharedPrefsProvider.overrideWithValue(prefs),
         appConfigProvider.overrideWithValue(inventoryConfig),
         inventoryBackupOverride,
+        inventoryRemindersOverride,
       ],
       child: const InventoryApp(),
     ),

@@ -3,8 +3,8 @@ import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
+import '../format/phone_format.dart';
 import '../settings/settings.dart';
 import '../export/export_service.dart';
 import '../ui/brand.dart';
@@ -26,16 +26,7 @@ final _backupListProvider = FutureProvider.autoDispose<List<CoreBackupFile>>((re
   return b == null ? const [] : b.list();
 });
 
-String _when(DateTime t, DateTime now) {
-  final today = DateTime(now.year, now.month, now.day);
-  final day = DateTime(t.year, t.month, t.day);
-  final d = today.difference(day).inDays;
-  final time = DateFormat.jm().format(t);
-  if (d == 0) return 'Today, $time';
-  if (d == 1) return 'Yesterday, $time';
-  if (d < 7) return '${DateFormat.EEEE().format(t)}, $time';
-  return DateFormat('d MMM yyyy, ').format(t) + time;
-}
+String _when(DateTime t, DateTime now) => PhoneFormat.current.past(t, now);
 
 String _kindLabel(CoreBackupKind k) => switch (k) {
   CoreBackupKind.auto => 'Daily automatic backup',

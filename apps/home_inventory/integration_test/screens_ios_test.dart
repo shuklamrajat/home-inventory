@@ -86,9 +86,9 @@ void main() {
       await d.waitFor(find.byKey(const Key('add-room')));
       await d.skipTour();
       for (final it in [
-        ('MacBook Pro 14', 'Office', '1999.00', '2027-03-01'),
+        ('MacBook Pro 14', 'Office', '1999.00', '03/01/2027'),
         ('Road bike', 'Garage', '850.00', ''),
-        ('Samsung TV 65', 'Living room', '1299.99', '2027-01-10'),
+        ('Samsung TV 65', 'Living room', '1299.99', '01/10/2027'),
       ]) {
         await d.tapKey('tab-items');
         await d.tapKey('add-item');

@@ -8,7 +8,6 @@ import 'package:path/path.dart' as p;
 
 import '../data/repository.dart';
 import '../domain/inventory_logic.dart';
-import 'format.dart';
 
 class ItemEditScreen extends ConsumerStatefulWidget {
   const ItemEditScreen({super.key, this.item, this.initialRoomId});
@@ -32,7 +31,7 @@ class _ItemEditScreenState extends ConsumerState<ItemEditScreen> {
   late final _brand = TextEditingController(text: widget.item?.brand ?? '');
   late final _serial = TextEditingController(text: widget.item?.serial ?? '');
   late final _purchased = TextEditingController(
-    text: widget.item?.purchaseDate == null ? '' : isoDate(widget.item!.purchaseDate!),
+    text: widget.item?.purchaseDate == null ? '' : PhoneFormat.current.input(widget.item!.purchaseDate!),
   );
   late final _price = TextEditingController(
     text: widget.item?.priceCents == null ? '' : Money.plain(widget.item!.priceCents!),
@@ -41,7 +40,7 @@ class _ItemEditScreenState extends ConsumerState<ItemEditScreen> {
     text: widget.item?.valueCents == null ? '' : Money.plain(widget.item!.valueCents!),
   );
   late final _warrantyEnds = TextEditingController(
-    text: widget.item?.warrantyExpires == null ? '' : isoDate(widget.item!.warrantyExpires!),
+    text: widget.item?.warrantyExpires == null ? '' : PhoneFormat.current.input(widget.item!.warrantyExpires!),
   );
   final _warrantyMonths = TextEditingController();
   late final _notes = TextEditingController(text: widget.item?.notes ?? '');
@@ -123,9 +122,9 @@ class _ItemEditScreenState extends ConsumerState<ItemEditScreen> {
 
   void _applyMonths() {
     final months = int.tryParse(_warrantyMonths.text.trim());
-    final bought = parseIsoDate(_purchased.text);
+    final bought = PhoneFormat.current.parseInput(_purchased.text);
     if (months == null || bought == null) return;
-    _warrantyEnds.text = isoDate(addMonths(bought, months));
+    _warrantyEnds.text = PhoneFormat.current.input(addMonths(bought, months));
   }
 
   Future<void> _pick(String kind) async {
@@ -166,14 +165,14 @@ class _ItemEditScreenState extends ConsumerState<ItemEditScreen> {
   String? _moneyError(String? v) =>
       (v ?? '').trim().isEmpty || Money.parse(v!) != null ? null : 'Enter an amount like 49.99';
   String? _optionalDate(String? v) =>
-      (v ?? '').trim().isEmpty || parseIsoDate(v!) != null ? null : 'Use a date like 2026-09-01';
+      (v ?? '').trim().isEmpty || PhoneFormat.current.parseInput(v!) != null ? null : 'Use a date like ${PhoneFormat.current.input(DateTime(2026, 11, 2))}';
 
   Future<void> _save() async {
     if (_busy) return;
     if (_months.isNotEmpty) _applyMonths();
     if (!_form.currentState!.validate()) return;
-    final bought = parseIsoDate(_purchased.text);
-    final ends = parseIsoDate(_warrantyEnds.text);
+    final bought = PhoneFormat.current.parseInput(_purchased.text);
+    final ends = PhoneFormat.current.parseInput(_warrantyEnds.text);
     if (bought != null && ends != null && ends.isBefore(bought)) {
       showSnack(context, "The warranty can't end before the purchase date.");
       return;
@@ -370,7 +369,18 @@ class _ItemEditScreenState extends ConsumerState<ItemEditScreen> {
               TextFormField(
                 key: const Key('item-purchased'),
                 controller: _purchased,
-                decoration: const InputDecoration(labelText: 'Purchase date', hintText: 'YYYY-MM-DD'),
+                keyboardType: TextInputType.datetime,
+                decoration: InputDecoration(
+                  labelText: 'Purchase date',
+                  hintText: PhoneFormat.current.inputHint,
+                  suffixIcon: DateSuffix(
+                    controller: _purchased,
+                    first: DateTime(1950),
+                    last: DateTime(2100),
+                    today: ref.read(clockProvider)(),
+                    onChanged: _applyMonths,
+                  ),
+                ),
                 validator: _optionalDate,
               ),
               const SizedBox(height: 12),
@@ -393,29 +403,35 @@ class _ItemEditScreenState extends ConsumerState<ItemEditScreen> {
                 validator: _moneyError,
               ),
               const SizedBox(height: 12),
-              Row(
-                children: [
-                  Expanded(
-                    child: TextFormField(
-                      key: const Key('item-warranty-months'),
-                      controller: _warrantyMonths,
-                      keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(labelText: 'Warranty (months)'),
-                      onChanged: (_) => _applyMonths(),
-                      validator: (v) =>
-                          (v ?? '').trim().isEmpty || int.tryParse(v!.trim()) != null ? null : 'Whole months',
-                    ),
+              TextFormField(
+                key: const Key('item-warranty-months'),
+                controller: _warrantyMonths,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(
+                  labelText: 'Warranty (months)',
+                  helperText: 'Counts from the purchase date. Or pick its last day below.',
+                  helperMaxLines: 3,
+                ),
+                onChanged: (_) => _applyMonths(),
+                validator: (v) => (v ?? '').trim().isEmpty || int.tryParse(v!.trim()) != null ? null : 'Whole months',
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                key: const Key('item-warranty-ends'),
+                controller: _warrantyEnds,
+                keyboardType: TextInputType.datetime,
+                decoration: InputDecoration(
+                  labelText: 'Warranty ends',
+                  hintText: PhoneFormat.current.inputHint,
+                  suffixIcon: DateSuffix(
+                    controller: _warrantyEnds,
+                    first: DateTime(1950),
+                    last: DateTime(2100),
+                    today: ref.read(clockProvider)(),
+                    onChanged: _warrantyMonths.clear,
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: TextFormField(
-                      key: const Key('item-warranty-ends'),
-                      controller: _warrantyEnds,
-                      decoration: const InputDecoration(labelText: 'Warranty ends', hintText: 'YYYY-MM-DD'),
-                      validator: _optionalDate,
-                    ),
-                  ),
-                ],
+                ),
+                validator: _optionalDate,
               ),
               const SizedBox(height: 12),
               TextFormField(

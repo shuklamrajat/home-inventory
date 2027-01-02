@@ -3,6 +3,7 @@ publish_to: none
 environment:
   sdk: ^3.13.0
 workspace:
+  - packages/phone_bridge
   - packages/app_core
   - packages/e2e_driver
   - apps/home_inventory

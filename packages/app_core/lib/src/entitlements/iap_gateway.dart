@@ -19,7 +19,10 @@ class IapStoreGateway implements StoreGateway {
   final String storeProductId;
 
   String _toStore(String id) => id == proProductId ? storeProductId : id;
-  String _fromStore(String id) => id == storeProductId ? proProductId : id;
+  // Anything but this app's own store id is kept apart from proProductId,
+  // even a product that happens to be called pro_annual itself, so only the
+  // subscription this app sells can turn Pro on.
+  String _fromStore(String id) => id == storeProductId ? proProductId : 'store:$id';
 
   InAppPurchase? get _iapOrNull {
     if (_given != null) return _given;

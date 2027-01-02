@@ -12,6 +12,8 @@ import '../ui/motion.dart';
 /// One stop on the guided tour. [target] is the key of a real control on the
 /// home screen (a Key('...') the app already uses). When that control is not
 /// on screen the stop shows as a card in the middle, with no spotlight.
+/// 'a|b' means whichever of the two is on screen, say an empty page's own
+/// button or the docked one.
 class TourStep {
   const TourStep({required this.target, required this.icon, required this.title, required this.body});
   final String target;
@@ -103,11 +105,11 @@ class _TourLayerState extends ConsumerState<TourLayer> {
     final root = _appKey.currentContext;
     final layer = _layerKey.currentContext?.findRenderObject() as RenderBox?;
     if (root == null || layer == null || !layer.hasSize) return null;
-    final wanted = ValueKey<String>(key);
+    final wanted = {for (final k in key.split('|')) ValueKey<String>(k)};
     Rect? found;
     void visit(Element e) {
       if (found != null) return;
-      if (e.widget.key == wanted) {
+      if (wanted.contains(e.widget.key)) {
         final box = e.renderObject;
         if (box is RenderBox && box.attached && box.hasSize) {
           final topLeft = layer.globalToLocal(box.localToGlobal(Offset.zero));

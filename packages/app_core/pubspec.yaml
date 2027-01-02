@@ -9,6 +9,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  phone_bridge:
+    path: ../phone_bridge
   flutter_riverpod: ^3.5.0
   drift: ^2.35.4
   drift_flutter: ^0.3.1
