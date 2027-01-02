@@ -97,3 +97,12 @@ pictures: `1_card_first`, `2_ios_asks`, `killed_1_shown`, `killed_2_opened`,
 `pending-*.txt`, which is what iOS itself was holding. The words on the lock
 screen are in `killed.txt`. For a step that failed, `<step>.log` and
 `<step>-failed.png` show what was on screen.
+
+What to report back, for each app: all of `summary.txt`; for each FAIL, the
+error in `<step>.log` and what `<step>-failed.png` shows; and for Stashbird
+the words in `reminders/killed.txt`, and whether anything on the lock-screen
+picture gives away what the app is for. The script works at any hour, changes
+no setting on the Mac, and keeps it awake while it runs (the lid stays open).
+If it says packages are missing, ask the Mac's owner before downloading them.
+The step `fix-in-settings` was rewritten on 1 Jan and had not passed anywhere
+by then, so a failure there may be the test and not the app.
