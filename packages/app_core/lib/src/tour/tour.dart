@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../ads/ads.dart';
 import '../settings/settings.dart';
+import '../ui/big_text.dart';
 import '../ui/brand.dart';
 import '../ui/motion.dart';
 
@@ -291,9 +292,6 @@ class _TourOverlayState extends State<_TourOverlay> with TickerProviderStateMixi
           curve: Curves.easeInOutCubic,
           builder: (context, r, _) {
             final spot = r ?? hole;
-            final centred = widget.target == null;
-            final cardTop = centred ? 0.0 : (below ? hole.bottom + 44 : null);
-            final cardBottom = centred ? 0.0 : (below ? null : size.height - hole.top + 44);
             return Stack(
               children: [
                 // The scrim takes every tap outside the card, so nothing
@@ -339,25 +337,17 @@ class _TourOverlayState extends State<_TourOverlay> with TickerProviderStateMixi
                       ),
                     ),
                   ),
-                Positioned(
-                  left: 16,
-                  right: 16,
-                  top: cardTop,
-                  bottom: cardBottom,
-                  child: Align(
-                    alignment: centred ? Alignment.center : Alignment.topCenter,
-                    heightFactor: centred ? null : 1,
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 400),
-                      child: _TourCard(
-                        step: step,
-                        index: widget.index,
-                        count: widget.steps.length,
-                        last: last,
-                        onNext: widget.onNext,
-                        onBack: widget.onBack,
-                        onSkip: widget.onSkip,
-                      ),
+                Positioned.fill(
+                  child: CustomSingleChildLayout(
+                    delegate: _CardSpot(hole: widget.target == null ? null : hole, below: below, safe: MediaQuery.paddingOf(context)),
+                    child: _TourCard(
+                      step: step,
+                      index: widget.index,
+                      count: widget.steps.length,
+                      last: last,
+                      onNext: widget.onNext,
+                      onBack: widget.onBack,
+                      onSkip: widget.onSkip,
                     ),
                   ),
                 ),
@@ -368,6 +358,33 @@ class _TourOverlayState extends State<_TourOverlay> with TickerProviderStateMixi
       ),
     );
   }
+}
+
+/// Beside what it talks about, and always whole on the screen: with large
+/// text it slides over the spotlight before its buttons leave the screen,
+/// since they are the only way out of the tour.
+class _CardSpot extends SingleChildLayoutDelegate {
+  const _CardSpot({required this.hole, required this.below, required this.safe});
+  final Rect? hole;
+  final bool below;
+  final EdgeInsets safe;
+
+  @override
+  BoxConstraints getConstraintsForChild(BoxConstraints c) => BoxConstraints(
+    maxWidth: math.min(400, c.maxWidth - 32),
+    maxHeight: math.max(0, c.maxHeight - safe.vertical - 24),
+  );
+
+  @override
+  Offset getPositionForChild(Size size, Size card) {
+    final h = hole;
+    final y = h == null ? (size.height - card.height) / 2 : (below ? h.bottom + 44 : h.top - 44 - card.height);
+    final top = safe.top + 12;
+    return Offset((size.width - card.width) / 2, y.clamp(top, math.max(top, size.height - safe.bottom - 12 - card.height)));
+  }
+
+  @override
+  bool shouldRelayout(_CardSpot old) => old.hole != hole || old.below != below || old.safe != safe;
 }
 
 class _TourCard extends StatelessWidget {
@@ -443,13 +460,14 @@ class _TourCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 10),
-            Text(step.body, key: const Key('tour-body'), style: text.bodyMedium),
+            Flexible(child: SingleChildScrollView(child: Text(step.body, key: const Key('tour-body'), style: text.bodyMedium))),
             const SizedBox(height: 6),
             Row(
               children: [
                 if (!last) TextButton(key: const Key('tour-skip'), onPressed: onSkip, child: const Text('Skip')),
                 const Spacer(),
-                _Dots(index: index, count: count, color: scheme.primary),
+                // "1 of 4" above says the same where the room is needed.
+                if (!bigText(context)) _Dots(index: index, count: count, color: scheme.primary),
                 const SizedBox(width: 6),
                 if (index > 0)
                   IconButton(

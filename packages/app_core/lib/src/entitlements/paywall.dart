@@ -132,7 +132,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                   height: 190,
                   child: AnimatedScene(paint: config.paywallScene ?? proGemScene, aspectRatio: 1.6),
                 ),
-                Text('Unlock everything', style: theme.textTheme.headlineSmall),
+                Text('Unlock everything', textAlign: TextAlign.center, style: theme.textTheme.headlineSmall),
                 const SizedBox(height: 4),
                 Text(
                   best == null

@@ -57,10 +57,17 @@ fresh() {
   xcrun simctl terminate "$udid" "$bundle" >/dev/null 2>&1
   xcrun simctl uninstall "$udid" "$bundle" >/dev/null 2>&1
   xcrun simctl install "$udid" "$runner"
-  xcrun simctl launch "$udid" "$bundle" >/dev/null; sleep 12 # makes its database
-  xcrun simctl terminate "$udid" "$bundle" >/dev/null 2>&1; sleep 1
   pref core.onboardingDone -bool true
   pref core.tourDone -bool true
+  # Opened once so it makes its database; a busy Mac can take a while.
+  xcrun simctl launch "$udid" "$bundle" >/dev/null
+  local db i
+  for i in $(seq 1 90); do
+    sleep 2; db=$(database)
+    [ -n "$db" ] && [ "$(sqlite3 -readonly "$db" "select count(*) from sqlite_master where type='table'" 2>/dev/null || echo 0)" -gt 1 ] && break
+  done
+  say "its database was ready after $((i * 2)) seconds"; sleep 4
+  xcrun simctl terminate "$udid" "$bundle" >/dev/null 2>&1; sleep 1
 }
 # Into the app's own settings file, through the simulator's settings server.
 pref() {
@@ -68,9 +75,10 @@ pref() {
   xcrun simctl spawn "$udid" defaults write "$f" "flutter.$k" "$@"
   xcrun simctl spawn "$udid" defaults read "$f" "flutter.$k" >> "$out/prefs.txt" 2>&1
 }
+database() { find "$(xcrun simctl get_app_container "$udid" "$bundle" data)" -name '*.sqlite' | head -1; }
 sql() { # into the app's own database, app closed
-  local db; db=$(find "$(xcrun simctl get_app_container "$udid" "$bundle" data)" -name '*.sqlite' | head -1)
-  sqlite3 "$db" "$1" || say "seed failed: $1"
+  local db; db=$(database)
+  sqlite3 "$db" "$1" || { say "seed failed: $1"; fails=$((fails + 1)); }
 }
 
 # What iOS itself holds for this app, one reminder a line.
@@ -124,7 +132,7 @@ esac
 wait_for() { echo $(( at - $(date +%s) + 90 )); }
 
 # ---- Yes, then the app closed, then the reminder, then a tap.
-fresh; soon 6; seed; due
+fresh; soon 9; seed; due
 sit allow test1Allow
 # Nothing after this means much without it, and the waits are long.
 if [ "$fails" != 0 ]; then rm -rf "$out/.dd"; held 1-not-allowed; echo "$fails" > "$out/status"; say "stopped here: it was never switched on"; exit 1; fi
@@ -140,7 +148,7 @@ sit app-killed testWaitAndTap "TITLE=$title" SHOT=killed "WAIT=$(wait_for)" "OPE
 
 # ---- The phone restarted before the time, the app not opened after.
 if [ -z "$clock_hour" ]; then
-  xcrun simctl terminate "$udid" "$bundle" >/dev/null 2>&1; soon 6; due
+  xcrun simctl terminate "$udid" "$bundle" >/dev/null 2>&1; soon 9; due
   sit before-restart testOpenAndClose
   xcrun simctl shutdown "$udid"; sleep 5; boot
   held 3-after-restart
@@ -157,7 +165,7 @@ check "nothing left about it" 0 "$(grep -c "^$(date -u -r "$at" +%Y-%m-%dT%H:%MZ
 fresh; soon 60; seed; due
 sit deny test1Deny
 held 6-denied
-sit fix-in-settings test2FixInSettings "SETTINGS_TAB=$settings"
+sit fix-in-settings test2FixInSettings "SETTINGS_TAB=$settings" "APP_TITLE=$(tr '[:lower:]' '[:upper:]' <<< "${app:0:1}")${app:1}"
 held 7-fixed
 check "held again once it is allowed" "$(date -u -r "$at" +%Y-%m-%dT%H:%MZ)" "$(head -1 "$out/pending-7-fixed.txt" | cut -d' ' -f1)"
 

@@ -37,5 +37,6 @@ export 'src/ui/panels.dart';
 export 'src/ui/scene.dart';
 export 'src/widgets/common.dart';
 export 'src/widgets/docked_add.dart';
+export 'src/widgets/error_bar.dart';
 export 'src/widgets/icon_text.dart';
 export 'src/widgets/leave_guard.dart';

@@ -266,7 +266,7 @@ class ReminderTiles extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('To get reminders, open iPhone Settings, tap Notifications, then Allow Notifications.', style: theme.textTheme.bodyMedium),
+                  Text('To get reminders, switch on Allow Notifications for ${config.appName} in iPhone Settings.', style: theme.textTheme.bodyMedium),
                   TextButton.icon(
                     key: const Key('reminders-open-settings'),
                     onPressed: n.openSettings,

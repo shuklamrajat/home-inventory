@@ -8,6 +8,7 @@ import '../entitlements/entitlements.dart';
 import '../entitlements/paywall.dart';
 import '../reminders/reminder_ui.dart';
 import '../tour/tour.dart';
+import '../ui/big_text.dart';
 import '../ui/brand_logo.dart';
 import 'links.dart';
 import 'settings.dart';
@@ -68,20 +69,20 @@ class CoreSettingsScreen extends ConsumerWidget {
           ...appSection,
           if (appSection.isNotEmpty) const Divider(),
           const CoreBackupTile(),
-          ListTile(
+          ChoiceTile(
             leading: const Icon(Icons.payments_outlined),
             title: const Text('Currency'),
-            trailing: DropdownButton<String>(
+            choice: DropdownButton<String>(
               key: const Key('settings-currency'),
               value: s.currency,
               items: [for (final c in supportedCurrencies) DropdownMenuItem(value: c, child: Text(c))],
               onChanged: (v) => v == null ? null : ref.read(coreSettingsProvider.notifier).setCurrency(v),
             ),
           ),
-          ListTile(
+          ChoiceTile(
             leading: const Icon(Icons.dark_mode_outlined),
             title: const Text('Theme'),
-            trailing: DropdownButton<ThemeMode>(
+            choice: DropdownButton<ThemeMode>(
               key: const Key('settings-theme'),
               value: s.themeMode,
               items: const [

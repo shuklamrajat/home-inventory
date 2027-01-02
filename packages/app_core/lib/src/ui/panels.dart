@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../widgets/icon_text.dart';
+import 'big_text.dart';
 import 'brand.dart';
 import 'motion.dart';
 
@@ -164,11 +165,8 @@ class SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: padding,
-    child: Row(
-      children: [
-        Expanded(child: Text(title, style: Theme.of(context).textTheme.titleSmall)),
-        ?trailing,
-      ],
-    ),
+    child: trailing == null
+        ? SizedBox(width: double.infinity, child: Text(title, style: Theme.of(context).textTheme.titleSmall))
+        : HeadAndControl(head: Text(title, style: Theme.of(context).textTheme.titleSmall), control: trailing!),
   );
 }

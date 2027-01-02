@@ -59,7 +59,10 @@ public class PhoneBridgePlugin: NSObject, FlutterPlugin, UNUserNotificationCente
     case "delivered":
       center.getDeliveredNotifications { all in done(all.map { $0.request.identifier }) }
     case "openSettings":
-      if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+      // Straight to this app's notifications page where iOS has a way there.
+      var page = UIApplication.openSettingsURLString
+      if #available(iOS 16.0, *) { page = UIApplication.openNotificationSettingsURLString }
+      if let url = URL(string: page) { UIApplication.shared.open(url) }
       result(nil)
     case "launchTap":
       dartIsListening = true

@@ -429,15 +429,13 @@ class RoomsTab extends ConsumerWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Row(
-                                  children: [
-                                    Expanded(child: Text(r.name, style: theme.textTheme.titleMedium)),
-                                    Text(
-                                      Money.format(value, currency: currency),
-                                      key: Key('room-value-${r.id}'),
-                                      style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800),
-                                    ),
-                                  ],
+                                HeadAndControl(
+                                  head: Text(r.name, style: theme.textTheme.titleMedium),
+                                  control: Text(
+                                    Money.format(value, currency: currency),
+                                    key: Key('room-value-${r.id}'),
+                                    style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800),
+                                  ),
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
@@ -674,7 +672,7 @@ class ItemList extends ConsumerWidget {
         return Appear(
           index: i,
           child: Card(
-            child: ListTile(
+            child: ChoiceTile(
               key: Key('item-${it.id}'),
               contentPadding: const EdgeInsets.fromLTRB(12, 4, 16, 4),
               leading: photo != null && dir != null
@@ -703,7 +701,7 @@ class ItemList extends ConsumerWidget {
                   ],
                 ],
               ),
-              trailing: Text(
+              choice: Text(
                 Money.format(valueOf(it), currency: currency),
                 style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800),
               ),
@@ -753,7 +751,7 @@ class WarrantiesTab extends ConsumerWidget {
               final s = warrantyStatus(it.warrantyExpires, now);
               final (label, color, icon) = switch (s.state) {
                 WarrantyState.soon => (
-                  s.daysLeft == 0 ? 'Ends today' : 'Ends in ${s.daysLeft} days',
+                  s.daysLeft == 0 ? 'Ends today' : 'Ends in ${s.daysLeft} day${s.daysLeft == 1 ? '' : 's'}',
                   brand.warning,
                   Icons.timer_rounded,
                 ),
@@ -781,22 +779,20 @@ class WarrantiesTab extends ConsumerWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Row(
-                                  children: [
-                                    Expanded(child: Text(it.name, style: theme.textTheme.titleMedium)),
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                                      decoration: BoxDecoration(
-                                        color: color.withValues(alpha: 0.14),
-                                        borderRadius: BorderRadius.circular(99),
-                                      ),
-                                      child: Text(
-                                        label,
-                                        key: Key('warranty-state-${it.id}'),
-                                        style: TextStyle(color: color, fontWeight: FontWeight.w700, fontSize: 12),
-                                      ),
+                                HeadAndControl(
+                                  head: Text(it.name, style: theme.textTheme.titleMedium),
+                                  control: Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                    decoration: BoxDecoration(
+                                      color: color.withValues(alpha: 0.14),
+                                      borderRadius: BorderRadius.circular(99),
                                     ),
-                                  ],
+                                    child: Text(
+                                      label,
+                                      key: Key('warranty-state-${it.id}'),
+                                      style: TextStyle(color: color, fontWeight: FontWeight.w700, fontSize: 12),
+                                    ),
+                                  ),
                                 ),
                                 const SizedBox(height: 2),
                                 Text('Ends ${niceDate(it.warrantyExpires!)}', style: theme.textTheme.bodySmall),

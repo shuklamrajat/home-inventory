@@ -11,7 +11,7 @@ String _warrantyLabel(DateTime? expires, DateTime now) {
   return switch (s.state) {
     WarrantyState.none => '',
     WarrantyState.active => 'active',
-    WarrantyState.soon => 'ends in ${s.daysLeft} days',
+    WarrantyState.soon => s.daysLeft == 0 ? 'ends today' : 'ends in ${s.daysLeft} day${s.daysLeft == 1 ? '' : 's'}',
     WarrantyState.expired => 'expired',
   };
 }

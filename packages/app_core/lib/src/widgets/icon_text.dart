@@ -18,12 +18,14 @@ class IconText extends StatelessWidget {
     if (icon == null) return words;
     final scale = MediaQuery.textScalerOf(context);
     final size = scale.scale(iconSize).clamp(iconSize, iconSize * 1.6);
-    return Stack(
+    final row = Stack(
       alignment: AlignmentDirectional.centerStart,
       children: [
         Padding(padding: EdgeInsetsDirectional.only(start: size + gap), child: words),
         Icon(icon, size: size, color: color),
       ],
     );
+    // One word can't wrap, only break in the middle: it gets smaller instead.
+    return text.contains(' ') ? row : FittedBox(fit: BoxFit.scaleDown, child: row);
   }
 }

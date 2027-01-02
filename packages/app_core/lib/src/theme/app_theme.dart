@@ -53,6 +53,10 @@ ThemeData buildAppTheme(Color seed, Brightness brightness, {Color? accent, Color
       iconColor: scheme.primary,
     ),
     inputDecorationTheme: InputDecorationTheme(
+      // Room to wrap: larger text and long words of help are read, not cut.
+      helperMaxLines: 3,
+      errorMaxLines: 4,
+      hintMaxLines: 2,
       filled: true,
       fillColor: scheme.surfaceContainerHighest.withValues(alpha: dark ? 0.5 : 0.6),
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),

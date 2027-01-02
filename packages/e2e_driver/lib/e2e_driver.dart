@@ -35,12 +35,55 @@ class E2eDriver {
     await tester.pumpAndSettle();
   }
 
+  /// The list a thumb would move: the biggest one that scrolls up and down.
+  Finder get _mainList {
+    final all = find.byWidgetPredicate((w) => w is Scrollable && axisDirectionToAxis(w.axisDirection) == Axis.vertical).hitTestable();
+    final some = all.evaluate().isEmpty ? find.byType(Scrollable) : all;
+    var best = 0, area = -1.0;
+    for (var i = 0; i < some.evaluate().length; i++) {
+      final s = tester.getSize(some.at(i));
+      if (s.width * s.height > area) (best, area) = (i, s.width * s.height);
+    }
+    return find.byWidget(some.evaluate().elementAt(best).widget);
+  }
+
+  /// Waits for something that may come up below the edge of the screen, as
+  /// much does at larger text, scrolling to look for it.
+  Future<void> waitSeen(String k) async {
+    final f = find.byKey(Key(k));
+    for (var i = 0; i < 8 && f.evaluate().isEmpty; i++) {
+      await tester.pump(const Duration(milliseconds: 400));
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+      if (f.evaluate().isEmpty) {
+        try {
+          await reveal(f);
+        } on StateError {
+          // Not there yet.
+        }
+      }
+    }
+    await waitFor(f);
+  }
+
   Future<void> reveal(Finder f) async {
     if (f.evaluate().isEmpty) {
-      final list = find.byType(Scrollable).first;
-      await tester.drag(list, const Offset(0, 5000));
-      await tester.pumpAndSettle();
-      if (f.evaluate().isEmpty) await tester.scrollUntilVisible(f, 300, scrollable: list);
+      // From the top, most of a screen at a time.
+      final state = tester.state<ScrollableState>(_mainList);
+      // A long list only guesses the height of rows it hasn't drawn, so one
+      // jump can land a little short of the top.
+      for (var i = 0; i < 6 && state.position.pixels > 0; i++) {
+        state.position.jumpTo(0);
+        await tester.pumpAndSettle();
+      }
+      for (var at = 0.0; f.evaluate().isEmpty; at += state.position.viewportDimension * 0.6) {
+        state.position.jumpTo(at.clamp(0, state.position.maxScrollExtent).toDouble());
+        await tester.pumpAndSettle();
+        if (at >= state.position.maxScrollExtent) break;
+      }
+      if (f.evaluate().isEmpty) {
+        final seen = find.byType(Text).hitTestable().evaluate().map((e) => (e.widget as Text).data).whereType<String>().take(25).join(' | ');
+        throw StateError('Not on this screen, top to bottom: ${f.describeMatch(Plurality.one)}. It shows: $seen. The list: ${state.position}');
+      }
     }
     await tester.ensureVisible(f.first);
     await tester.pumpAndSettle();
@@ -87,6 +130,13 @@ class E2eDriver {
     await tester.enterText(f, text);
     await tester.pump();
     LargeText.current?.glance('typing in $k');
+  }
+
+  /// What is typed in the field with key [k].
+  Future<String> fieldText(String k) async {
+    final f = find.byKey(Key(k));
+    if (f.evaluate().isEmpty) await reveal(f);
+    return tester.widget<TextField>(f).controller!.text;
   }
 
   Future<String> textOf(String k) async {

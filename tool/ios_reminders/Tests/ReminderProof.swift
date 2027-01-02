@@ -80,6 +80,10 @@ final class ReminderProof: XCTestCase {
   /// Settings in the app says so and takes her to iPhone Settings; once it is
   /// switched on there, coming back is enough.
   func test2FixInSettings() {
+    // A simulator's very first look at iPhone Settings always lands on its
+    // front page; a phone has had that long ago.
+    settings.launch()
+    sleep(6)
     openApp()
     tapText(env["SETTINGS_TAB"]!)
     sleep(2)
@@ -89,11 +93,14 @@ final class ReminderProof: XCTestCase {
     XCTAssertTrue(settings.wait(for: .runningForeground, timeout: 15), "iPhone Settings didn't open")
     sleep(3)
     shot("denied_3_ios_settings")
-    let row = any(settings, "Notifications")
-    XCTAssertTrue(row.waitForExistence(timeout: 10))
-    row.tap()
-    let allow = settings.switches.firstMatch
-    XCTAssertTrue(allow.waitForExistence(timeout: 10))
+    let allow = settings.switches.matching(NSPredicate(format: "label CONTAINS[c] 'Allow Notifications'")).firstMatch
+    // Where it stops short of the switch, the rest of the way by hand.
+    for step in ["Notifications", env["APP_TITLE"]!, "Notifications"] where !allow.waitForExistence(timeout: 8) {
+      let row = settings.descendants(matching: .any).matching(NSPredicate(format: "label ==[c] %@ OR label BEGINSWITH[c] %@", step, step + ",")).firstMatch
+      for _ in 0..<6 where !(row.exists && row.isHittable) { settings.swipeUp(velocity: .slow) }
+      if row.exists { row.tap(); sleep(3); shot("denied_3_on_the_way") }
+    }
+    XCTAssertTrue(allow.waitForExistence(timeout: 10), "no Allow Notifications switch for the app")
     allow.tap()
     if allow.value as? String == "0" { allow.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap() }
     sleep(1)

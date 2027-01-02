@@ -131,7 +131,7 @@ class _ItemEditScreenState extends ConsumerState<ItemEditScreen> {
     final camera = await showModalBottomSheet<bool>(
       context: context,
       builder: (ctx) => SafeArea(
-        child: Column(
+        child: SingleChildScrollView(child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
@@ -147,7 +147,7 @@ class _ItemEditScreenState extends ConsumerState<ItemEditScreen> {
               onTap: () => Navigator.pop(ctx, false),
             ),
           ],
-        ),
+        )),
       ),
     );
     if (camera == null) return;
@@ -397,7 +397,7 @@ class _ItemEditScreenState extends ConsumerState<ItemEditScreen> {
                 controller: _value,
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 decoration: const InputDecoration(
-                  labelText: 'Current value (optional)',
+                  labelText: 'Current value',
                   helperText: 'Leave empty to use the price paid',
                 ),
                 validator: _moneyError,

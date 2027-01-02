@@ -82,3 +82,27 @@ class HeadAndControl extends StatelessWidget {
       ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [head, const SizedBox(height: 8), control])
       : Row(children: [Expanded(child: head), control]);
 }
+
+/// A settings row with its choice on the right, or under the words once the
+/// text is large: a menu beside them would leave room for a few letters.
+class ChoiceTile extends StatelessWidget {
+  const ChoiceTile({super.key, this.leading, required this.title, this.subtitle, required this.choice, this.contentPadding, this.onTap});
+  final VoidCallback? onTap;
+  final EdgeInsetsGeometry? contentPadding;
+  final Widget? leading;
+  final Widget title;
+  final Widget? subtitle;
+  final Widget choice;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!bigText(context)) return ListTile(onTap: onTap, contentPadding: contentPadding, leading: leading, title: title, subtitle: subtitle, trailing: choice);
+    return ListTile(
+      onTap: onTap,
+      contentPadding: contentPadding,
+      leading: leading,
+      title: title,
+      subtitle: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [?subtitle, choice]),
+    );
+  }
+}
