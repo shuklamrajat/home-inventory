@@ -139,6 +139,7 @@ esac
 [ -n "$clock_hour" ] && soon() { on_the_hour; }
 wait_for() { echo $(( at - $(date +%s) + 90 )); }
 
+if [ "${ONLY:-}" != settings ]; then # ONLY=settings: just the last part
 # ---- Yes, then the app closed, then the reminder, then a tap.
 fresh; soon 9; seed; due
 sit allow test1Allow
@@ -168,6 +169,8 @@ xcrun simctl terminate "$udid" "$bundle" >/dev/null 2>&1; soon 40; due; sit edit
 check "an edit moves it" "$(date -u -r "$at" +%Y-%m-%dT%H:%MZ)" "$(head -1 "$out/pending-4-edited.txt" | cut -d' ' -f1)"
 gone; sit gone testOpenAndClose; held 5-gone
 check "nothing left about it" 0 "$(grep -c "^$(date -u -r "$at" +%Y-%m-%dT%H:%MZ)" "$out/pending-5-gone.txt")"
+
+fi
 
 # ---- Don't Allow, then fixed in iPhone Settings.
 fresh; soon 60; seed; due

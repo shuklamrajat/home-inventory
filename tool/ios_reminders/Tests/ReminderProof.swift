@@ -94,11 +94,12 @@ final class ReminderProof: XCTestCase {
     sleep(3)
     shot("denied_3_ios_settings")
     let allow = settings.switches.matching(NSPredicate(format: "label CONTAINS[c] 'Allow Notifications'")).firstMatch
-    // Where it stops short of the switch, the rest of the way by hand.
-    for step in ["Notifications", env["APP_TITLE"]!, "Notifications"] where !allow.waitForExistence(timeout: 8) {
+    // A phone goes straight to the app's page. The simulator's Settings stops
+    // at its front page, so there the rest of the way is by hand.
+    for step in ["Apps", env["APP_TITLE"]!, "Notifications"] where !allow.waitForExistence(timeout: 8) {
       let row = settings.descendants(matching: .any).matching(NSPredicate(format: "label ==[c] %@ OR label BEGINSWITH[c] %@", step, step + ",")).firstMatch
       for _ in 0..<6 where !(row.exists && row.isHittable) { settings.swipeUp(velocity: .slow) }
-      if row.exists { row.tap(); sleep(3); shot("denied_3_on_the_way") }
+      if row.exists { row.tap(); sleep(3); shot("denied_3_then_\(step.lowercased())") }
     }
     XCTAssertTrue(allow.waitForExistence(timeout: 10), "no Allow Notifications switch for the app")
     allow.tap()
@@ -128,6 +129,7 @@ final class ReminderProof: XCTestCase {
     springboard.activate()
     let note = any(springboard, env["TITLE"]!)
     XCTAssertTrue(note.waitForExistence(timeout: Double(env["WAIT"] ?? "240")!), "iOS never showed \"\(env["TITLE"]!)\"")
+    usleep(600_000) // the banner slides in
     shot("\(name)_1_shown")
     let words = springboard.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", env["TITLE"]!)).allElementsBoundByIndex.map { $0.label }
     try? words.joined(separator: "\n").write(toFile: env["OUT"]! + "/\(name).txt", atomically: true, encoding: .utf8)

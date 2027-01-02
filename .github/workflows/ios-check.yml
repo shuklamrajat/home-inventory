@@ -60,6 +60,8 @@ jobs:
           sudo ln -sf "/var/db/timezone/zoneinfo/$zone" /etc/localtime
           date
       - name: Reminders on a real iOS
+        env:
+          ONLY: ${{ endsWith(github.ref_name, '-settings-reminders') && 'settings' || '' }}
         run: tool/ios_reminders/run.sh ${{ matrix.app.name }} "${{ matrix.app.dir }}/build/ios/iphonesimulator/Runner.app" "iPhone 17" out
       - name: Summary
         if: always()
