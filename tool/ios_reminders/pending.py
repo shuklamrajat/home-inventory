@@ -16,6 +16,8 @@ def plain(node, objects, depth=0):
         return '...'
     if isinstance(node, plistlib.UID):
         return plain(objects[node.data], objects, depth + 1)
+    if isinstance(node, dict) and set(node) == {'CF$UID'}:  # plutil's way of writing a reference in XML
+        return plain(objects[node['CF$UID']], objects, depth + 1)
     if isinstance(node, dict):
         if 'NS.keys' in node and 'NS.objects' in node:
             keys = [plain(k, objects, depth + 1) for k in node['NS.keys']]
@@ -74,12 +76,12 @@ def part(node, *names):
 
 def when(n):
     trigger = {k: v for k, v in n.items() if 'Trigger' in k}
-    year = part(trigger, 'year')
-    if year is not None and 0 < year < 9999:
-        zone = part(trigger, 'NS.name', 'timezone.name')
-        here = ZoneInfo(zone) if zone else None
-        t = dt.datetime(year, part(trigger, 'month'), part(trigger, 'day'), part(trigger, 'hour') or 0, part(trigger, 'minute') or 0)
-        return (t.replace(tzinfo=here) if here else t.astimezone()).astimezone(dt.timezone.utc)
+    parts = trigger.get('TriggerDateComponents')
+    if isinstance(parts, dict) and isinstance(parts.get('NS.year'), int):
+        zone = parts.get('NS.timezone') or {}
+        t = dt.datetime(*(parts.get(f'NS.{k}', 0) for k in ('year', 'month', 'day', 'hour', 'minute')))
+        # No zone of its own: a clock time, wherever the phone is.
+        return (t.replace(tzinfo=ZoneInfo(zone['NS.name'])) if zone else t.astimezone()).astimezone(dt.timezone.utc)
     for k, v in trigger.items():
         if isinstance(v, dt.datetime):
             return v if v.tzinfo else v.replace(tzinfo=dt.timezone.utc)
@@ -102,6 +104,6 @@ pathlib.Path(sys.argv[1]).with_suffix('.raw.json').write_text(json.dumps(raw, de
 lines = []
 for n in found:
     t = when(n)
-    lines.append(f"{t:%Y-%m-%dT%H:%MZ} {part(n, 'Identifier')} | {part(n, 'Title')} | {part(n, 'Message', 'Body')}" if t else f'unknown-time {json.dumps(n, default=str)[:300]}')
+    lines.append(f"{t:%Y-%m-%dT%H:%MZ} {n.get('AppNotificationIdentifier')} | {n.get('AppNotificationTitle')} | {n.get('AppNotificationMessage')}" if t else f'unknown-time {json.dumps(n, default=str)[:300]}')
 if lines:
     print("\n".join(sorted(lines)))

@@ -64,24 +64,20 @@ jobs:
       - name: Summary
         if: always()
         run: cat out/summary.txt >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
-      - name: Save the proof to the ios-proof branch
+      - name: Save the proof to a branch of its own
         if: always()
         env:
           DEST_DIR: check-${{ github.run_number }}/reminders-${{ matrix.app.name }}
           REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
         run: |
           [ -d out ] || { echo "nothing to save"; exit 0; }
-          dest=$(mktemp -d)
-          git clone -q --depth 1 --branch ios-proof "$REMOTE" "$dest" 2>/dev/null || { git init -q "$dest"; git -C "$dest" checkout -q --orphan ios-proof; git -C "$dest" remote add origin "$REMOTE"; }
+          # A branch of its own, so nothing has to be fetched first.
+          dest=$(mktemp -d); git init -q "$dest"; git -C "$dest" checkout -q --orphan proof; git -C "$dest" remote add origin "$REMOTE"
           d="$dest/$DEST_DIR"; mkdir -p "$d"
           (cd out && find . -type f -size -40M -not -path './.dd/*') | while read -r f; do mkdir -p "$d/$(dirname "$f")"; cp "out/$f" "$d/$f"; done
           git -C "$dest" add -A
           git -C "$dest" -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "iOS check $DEST_DIR"
-          for i in 1 2 3 4 5 6; do
-            git -C "$dest" pull -q --rebase origin ios-proof 2>/dev/null || true
-            git -C "$dest" push -q origin HEAD:ios-proof && exit 0
-            sleep $((i * 5))
-          done
+          for i in 1 2 3; do git -C "$dest" push -q origin "HEAD:refs/heads/ios-proof-$DEST_DIR" && exit 0; sleep $((i * 5)); done
           echo "::warning::could not push the proof"
       - name: Keep the proof
         if: always()
@@ -127,24 +123,20 @@ jobs:
       - name: Summary
         if: always()
         run: cat out/ios/summary.txt >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
-      - name: Save the proof to the ios-proof branch
+      - name: Save the proof to a branch of its own
         if: always()
         env:
           DEST_DIR: check-${{ github.run_number }}/stories-${{ matrix.app.name }}-${{ strategy.job-index }}
           REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
         run: |
           [ -d out/ios ] || { echo "nothing to save"; exit 0; }
-          dest=$(mktemp -d)
-          git clone -q --depth 1 --branch ios-proof "$REMOTE" "$dest" 2>/dev/null || { git init -q "$dest"; git -C "$dest" checkout -q --orphan ios-proof; git -C "$dest" remote add origin "$REMOTE"; }
+          # A branch of its own, so nothing has to be fetched first.
+          dest=$(mktemp -d); git init -q "$dest"; git -C "$dest" checkout -q --orphan proof; git -C "$dest" remote add origin "$REMOTE"
           d="$dest/$DEST_DIR"; mkdir -p "$d"
           (cd out/ios && find . -type f -size -40M -not -path './.dd/*') | while read -r f; do mkdir -p "$d/$(dirname "$f")"; cp "out/ios/$f" "$d/$f"; done
           git -C "$dest" add -A
           git -C "$dest" -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "iOS check $DEST_DIR"
-          for i in 1 2 3 4 5 6; do
-            git -C "$dest" pull -q --rebase origin ios-proof 2>/dev/null || true
-            git -C "$dest" push -q origin HEAD:ios-proof && exit 0
-            sleep $((i * 5))
-          done
+          for i in 1 2 3; do git -C "$dest" push -q origin "HEAD:refs/heads/ios-proof-$DEST_DIR" && exit 0; sleep $((i * 5)); done
           echo "::warning::could not push the proof"
       - name: Keep the proof
         if: always()

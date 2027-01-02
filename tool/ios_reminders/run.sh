@@ -47,6 +47,7 @@ sit() { # sit <label> <test> [VAR=value...]: one sitting with the phone
       -only-testing:"ReminderProof/ReminderProof/$test" > "$out/$label.log" 2>&1; then say "PASS $label"
   else
     fails=$((fails + 1)); say "FAIL $label: $(grep -E 'error:' "$out/$label.log" | sed 's/.*error: //' | head -2 | tr '\n' ' ')"
+    [ -f "$out/screen.txt" ] && { echo "  on screen then:"; grep -oE "(label|value|identifier): '[^']*'" "$out/screen.txt" | awk '!seen[$0]++' | head -60 | sed 's/^/    /'; }
     [ -f "$out/screen.txt" ] && mv "$out/screen.txt" "$out/$label-failed.txt"
     [ -f "$out/screen.png" ] && mv "$out/screen.png" "$out/$label-failed.png"
   fi

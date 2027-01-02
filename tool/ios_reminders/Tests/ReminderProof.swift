@@ -35,7 +35,9 @@ final class ReminderProof: XCTestCase {
   /// Flutter draws lists lazily: scroll until the words exist, then tap.
   private func tapText(_ text: String, in root: XCUIApplication? = nil) {
     let root = root ?? app
-    let e = any(root, text)
+    // The button itself, not a sentence that mentions it.
+    let exact = root.descendants(matching: .any).matching(NSPredicate(format: "label ==[c] %@", text)).firstMatch
+    let e = exact.waitForExistence(timeout: 3) ? exact : any(root, text)
     for _ in 0..<8 where !(e.exists && e.isHittable) {
       if e.waitForExistence(timeout: 2), e.isHittable { break }
       root.swipeUp(velocity: .slow)
