@@ -1,0 +1,24 @@
+Device: iPhone 17 (check (87C99E29-B5FD-474B-BEEA-FA89E377F3A0) (Booted) )
+PASS launch twice on its own
+PASS ads_e2e_test (331s)
+  ads_e2e_test ads_e2e_test/outside_eea/result.json: 5/5 checks passed
+  ads_e2e_test ads_e2e_test/eea/result.json: 27/27 checks passed
+RETRY app_e2e_test: the test never started on the simulator (stuck on the launch screen)
+PASS app_e2e_test (904s)
+  app_e2e_test app_e2e_test/result.json: 74/74 checks passed
+PASS backup_e2e_test (194s)
+  backup_e2e_test backup_e2e_test/backup/result.json: 18/18 checks passed
+PASS billing_e2e_test (175s)
+  billing_e2e_test billing_e2e_test/result.json: 32/32 checks passed
+PASS reminders_e2e_test (152s)
+  reminders_e2e_test reminders_e2e_test/result.json: 10/10 checks passed
+PASS review_shot_test (142s)
+  review_shot_test review_shot_test/result.json: 4/4 checks passed
+PASS review_walkthrough_test (202s)
+  review_walkthrough_test review_walkthrough_test/result.json: 4/4 checks passed
+PASS screens_ios_test (163s)
+  screens_ios_test screens_ios_test/screens/result.json: 7/7 checks passed
+PASS share_sheet_ios_test (132s)
+  share_sheet_ios_test share_sheet_ios_test/share/result.json: 3/3 checks passed
+PASS tour_e2e_test (142s)
+  tour_e2e_test tour_e2e_test/tour/result.json: 56/56 checks passed

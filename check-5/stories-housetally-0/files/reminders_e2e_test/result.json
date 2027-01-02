@@ -1,0 +1,99 @@
+{
+  "scenario": "housetally: warranty ending soon",
+  "timeZone": "EST",
+  "inputs": {
+    "shown": [
+      "2027-01-13 10:00:00.000 warranty-2027-1-20-7@2027-01-13T10:00:00.000 \"Warranty ending soon\" \"Kettle: last day is Jan 20.\"",
+      "2027-02-01 10:00:00.000 warranty-2027-3-3-30@2027-02-01T10:00:00.000 \"Warranty ending soon\" \"Dishwasher: last day is Mar 3.\"",
+      "2027-02-24 10:00:00.000 warranty-2027-3-3-7@2027-02-24T10:00:00.000 \"Warranty ending soon\" \"Dishwasher: last day is Mar 3.\""
+    ]
+  },
+  "files": [],
+  "passed": true,
+  "checks": [
+    {
+      "name": "a warranty that is over asks nothing [4]",
+      "expected": "0 | false",
+      "observed": "0 | false",
+      "pass": true
+    },
+    {
+      "name": "one that is still running brings the card",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "held: 30 and 7 days before",
+      "expected": [
+        "2027-02-01 10:00 Warranty ending soon / Dishwasher: last day is Mar 3.",
+        "2027-02-24 10:00 Warranty ending soon / Dishwasher: last day is Mar 3."
+      ],
+      "observed": [
+        "2027-02-01 10:00 Warranty ending soon / Dishwasher: last day is Mar 3.",
+        "2027-02-24 10:00 Warranty ending soon / Dishwasher: last day is Mar 3."
+      ],
+      "pass": true
+    },
+    {
+      "name": "bought together, said together; the kettle only once [1, 4]",
+      "expected": [
+        "2027-01-13 10:00 Warranty ending soon / Kettle: last day is Jan 20.",
+        "2027-02-01 10:00 2 warranties end on Mar 3 / Dishwasher and Oven.",
+        "2027-02-24 10:00 2 warranties end on Mar 3 / Dishwasher and Oven."
+      ],
+      "observed": [
+        "2027-01-13 10:00 Warranty ending soon / Kettle: last day is Jan 20.",
+        "2027-02-01 10:00 2 warranties end on Mar 3 / Dishwasher and Oven.",
+        "2027-02-24 10:00 2 warranties end on Mar 3 / Dishwasher and Oven."
+      ],
+      "pass": true
+    },
+    {
+      "name": "a tap opens Warranties",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "a new name and a new last day: nothing of the old is left [2, 5]",
+      "expected": [
+        "2027-02-01 10:00 Warranty ending soon / Dishwasher: last day is Mar 3.",
+        "2027-02-24 10:00 Warranty ending soon / Dishwasher: last day is Mar 3.",
+        "2027-03-11 10:00 Warranty ending soon / Range: last day is Apr 10.",
+        "2027-04-03 10:00 Warranty ending soon / Range: last day is Apr 10."
+      ],
+      "observed": [
+        "2027-02-01 10:00 Warranty ending soon / Dishwasher: last day is Mar 3.",
+        "2027-02-24 10:00 Warranty ending soon / Dishwasher: last day is Mar 3.",
+        "2027-03-11 10:00 Warranty ending soon / Range: last day is Apr 10.",
+        "2027-04-03 10:00 Warranty ending soon / Range: last day is Apr 10."
+      ],
+      "pass": true
+    },
+    {
+      "name": "deleted: gone from the phone too [2]",
+      "expected": 2,
+      "observed": 2,
+      "pass": true
+    },
+    {
+      "name": "82 to say, 50 held, the soonest [3]",
+      "expected": "50, 2027-02-01 10:00 to 2029-05-14 10:00",
+      "observed": "50, 2027-02-01 10:00 to 2029-05-14 10:00",
+      "pass": true
+    },
+    {
+      "name": "two have passed, two more move up [3]",
+      "expected": "50, 2027-06-01 10:00 to 2029-06-13 10:00",
+      "observed": "50, 2027-06-01 10:00 to 2029-06-13 10:00",
+      "pass": true
+    },
+    {
+      "name": "only what was due was shown",
+      "expected": "2027-01-13 10:00 Warranty ending soon; 2027-02-01 10:00 Warranty ending soon; 2027-02-24 10:00 Warranty ending soon",
+      "observed": "2027-01-13 10:00 Warranty ending soon; 2027-02-01 10:00 Warranty ending soon; 2027-02-24 10:00 Warranty ending soon",
+      "pass": true
+    }
+  ]
+}

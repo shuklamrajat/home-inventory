@@ -1,0 +1,33 @@
+{
+  "scenario": "home_inventory: Pro review screenshot",
+  "timeZone": "EST",
+  "inputs": {},
+  "files": [],
+  "passed": true,
+  "checks": [
+    {
+      "name": "1. Apple wording, no Google Play",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "2. the summary shows the 7-day trial and $9.99 a year",
+      "expected": "7 days free, then $9.99 a year.",
+      "observed": "7 days free, then $9.99 a year.",
+      "pass": true
+    },
+    {
+      "name": "2. the terms say it renews yearly",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "3. Terms of Use and Privacy Policy links are there",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    }
+  ]
+}

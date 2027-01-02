@@ -1,0 +1,207 @@
+{
+  "scenario": "home_inventory: Pro through the store",
+  "timeZone": "EST",
+  "inputs": {},
+  "files": [],
+  "passed": true,
+  "checks": [
+    {
+      "name": "a new install is not Pro",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "a new install shows ads",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "store down: no buy button",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "store down: no 26th item was added",
+      "expected": 25,
+      "observed": 25,
+      "pass": true
+    },
+    {
+      "name": "summary uses the store price",
+      "expected": "7 days free, then ₹849.00 a year.",
+      "observed": "7 days free, then ₹849.00 a year.",
+      "pass": true
+    },
+    {
+      "name": "button starts the trial",
+      "expected": "Start 7-day free trial",
+      "observed": "Start 7-day free trial",
+      "pass": true
+    },
+    {
+      "name": "terms name the price, the yearly renewal and how to cancel",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "nothing says lifetime any more",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "Terms of Use and Privacy Policy open their pages",
+      "expected": [
+        "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+        "https://shuklamrajat.github.io/widdle-privacy/housetally/"
+      ],
+      "observed": [
+        "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+        "https://shuklamrajat.github.io/widdle-privacy/housetally/"
+      ],
+      "pass": true
+    },
+    {
+      "name": "cancelled: still on the paywall",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "cancelled: not Pro",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "error: not Pro",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "pending: not Pro yet",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "approved later: Pro on with the paywall closed",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "approved purchase was completed with the store",
+      "expected": 2,
+      "observed": 2,
+      "pass": true
+    },
+    {
+      "name": "10. ads are gone for a subscriber",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "subscriber: the 26th item opens with no paywall",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "26 items saved",
+      "expected": 26,
+      "observed": 26,
+      "pass": true
+    },
+    {
+      "name": "subscriber: export with no paywall",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "Settings shows Pro active",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "Settings opens the store page to manage it",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "after a restart: still Pro",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "store unreachable: no check was recorded",
+      "expected": 1798866153643,
+      "observed": 1798866153643,
+      "pass": true
+    },
+    {
+      "name": "offline restart: still Pro",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "expired: Pro is off after the next check",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "expired: ads are back",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "expired: all 26 items still in the database",
+      "expected": 26,
+      "observed": 26,
+      "pass": true
+    },
+    {
+      "name": "expired: the lawn mower still shows in the total",
+      "expected": "$550.00",
+      "observed": "$550.00",
+      "pass": true
+    },
+    {
+      "name": "expired: a 27th item asks for Pro again",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "restore with nothing: says so",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "restore from another phone: Pro on and the item form opens",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "the store was asked to buy exactly 3 times (cancel, error, pending), no double taps",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    }
+  ]
+}
