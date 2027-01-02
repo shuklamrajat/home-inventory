@@ -64,6 +64,9 @@ class _AdDockState extends ConsumerState<AdDock> {
   @override
   Widget build(BuildContext context) {
     final show = ref.watch(showAdsProvider);
+    // On a phone turned on its side the bar, Add and an ad would leave a
+    // quarter of the screen, so the ad waits until there is room again.
+    final adFree = widget.adFree || MediaQuery.sizeOf(context).height < 480;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -71,7 +74,7 @@ class _AdDockState extends ConsumerState<AdDock> {
         LayoutBuilder(
           builder: (context, constraints) {
             final width = constraints.maxWidth.truncate();
-            if (show && !widget.adFree && !_loading && width > 0 && width != _requestedWidth) {
+            if (show && !adFree && !_loading && width > 0 && width != _requestedWidth) {
               WidgetsBinding.instance.addPostFrameCallback((_) {
                 if (mounted) _load(width);
               });
@@ -80,7 +83,7 @@ class _AdDockState extends ConsumerState<AdDock> {
                 if (mounted) _drop();
               });
             }
-            final banner = show && !widget.adFree ? _banner : null;
+            final banner = show && !adFree ? _banner : null;
             final child = banner == null ? const SizedBox(width: double.infinity) : _BannerFrame(banner: banner);
             // AnimatedSize runs its animation inside layout; with a zero
             // duration (system animations off) it re-dirties itself mid-layout.

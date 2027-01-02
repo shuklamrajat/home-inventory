@@ -48,6 +48,10 @@ desktop build, so it cannot run in the Linux test runs).
 14. A banner is loaded again on every rebuild (wasted requests, flicker).
 15. The banner is not disposed when the screen goes away (memory leak).
 
+18. The phone is turned on its side, where the bar, Add and an ad together
+    leave a quarter of the screen for the app. In a window under 480 points
+    tall the ad steps aside and comes back when there is room again.
+
 ## IDs
 
 16. A release build ships with Google's test ad IDs and earns nothing. The
