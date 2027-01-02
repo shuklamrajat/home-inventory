@@ -15,6 +15,14 @@ final class ReminderProof: XCTestCase {
 
   override func setUp() { continueAfterFailure = false }
 
+  /// What was on screen when something was missing, in words and as a picture.
+  override func record(_ issue: XCTIssue) {
+    shot("screen")
+    let seen = app.state == .runningForeground ? app.debugDescription : springboard.debugDescription
+    try? seen.write(toFile: env["OUT"]! + "/screen.txt", atomically: true, encoding: .utf8)
+    super.record(issue)
+  }
+
   private func shot(_ name: String) {
     let png = XCUIScreen.main.screenshot().pngRepresentation
     try? png.write(to: URL(fileURLWithPath: env["OUT"]!).appendingPathComponent("\(name).png"))

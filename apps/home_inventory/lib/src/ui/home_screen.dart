@@ -360,7 +360,7 @@ class RoomsTab extends ConsumerWidget {
           key: const Key('room-name-field'),
           controller: c,
           autofocus: true,
-          decoration: const InputDecoration(hintText: 'Kitchen, garage, office'),
+          decoration: const InputDecoration(hintText: 'Kitchen'),
         ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
@@ -516,7 +516,7 @@ class RoomScreen extends ConsumerWidget {
           controller: c,
           autofocus: true,
           textCapitalization: TextCapitalization.words,
-          decoration: const InputDecoration(hintText: 'Kitchen, garage, office'),
+          decoration: const InputDecoration(hintText: 'Kitchen'),
           onSubmitted: (v) => Navigator.pop(ctx, v),
         ),
         actions: [

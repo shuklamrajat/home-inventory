@@ -47,7 +47,8 @@ sit() { # sit <label> <test> [VAR=value...]: one sitting with the phone
       -only-testing:"ReminderProof/ReminderProof/$test" > "$out/$label.log" 2>&1; then say "PASS $label"
   else
     fails=$((fails + 1)); say "FAIL $label: $(grep -E 'error:' "$out/$label.log" | sed 's/.*error: //' | head -2 | tr '\n' ' ')"
-    xcrun simctl io "$udid" screenshot "$out/$label-failed.png" >/dev/null 2>&1
+    [ -f "$out/screen.txt" ] && mv "$out/screen.txt" "$out/$label-failed.txt"
+    [ -f "$out/screen.png" ] && mv "$out/screen.png" "$out/$label-failed.png"
   fi
 }
 
@@ -60,7 +61,12 @@ fresh() {
   pref core.onboardingDone -bool true
   pref core.tourDone -bool true
 }
-pref() { local k=$1; shift; xcrun simctl spawn "$udid" defaults write "$bundle" "flutter.$k" "$@"; }
+# Into the app's own settings file, through the simulator's settings server.
+pref() {
+  local k=$1 f; shift; f="$(xcrun simctl get_app_container "$udid" "$bundle" data)/Library/Preferences/$bundle"
+  xcrun simctl spawn "$udid" defaults write "$f" "flutter.$k" "$@"
+  xcrun simctl spawn "$udid" defaults read "$f" "flutter.$k" >> "$out/prefs.txt" 2>&1
+}
 sql() { # into the app's own database, app closed
   local db; db=$(find "$(xcrun simctl get_app_container "$udid" "$bundle" data)" -name '*.sqlite' | head -1)
   sqlite3 "$db" "$1" || say "seed failed: $1"

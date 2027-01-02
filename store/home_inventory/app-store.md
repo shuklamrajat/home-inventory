@@ -28,6 +28,22 @@ review until Rajat has seen it and said yes.
 - iPhone 6.9" (1320x2868 or 1290x2796), 3 to 10 pictures
 - iPad 13" (2064x2752 or 2048x2732), 3 to 10 pictures, because the app runs on iPad
 
+## What's New (0.3.0, the first update)
+
+Not sent to Apple yet. Limit 4000; this is 210.
+
+```text
+Never miss the end of a warranty.
+
+• Your phone tells you a month and a week before a warranty ends
+• The Add button no longer covers your things
+• Dates the way your iPhone shows them
+• Better with larger text
+```
+
+Add to the App Review notes for this version: Reminders are local notifications made on the device. iOS asks for permission only after the person taps "Turn on reminders"; there is no push service.
+App Privacy answers don't change: reminders never leave the phone.
+
 ## Description
 
 ```text

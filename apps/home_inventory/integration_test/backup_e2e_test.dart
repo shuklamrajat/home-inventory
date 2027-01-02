@@ -59,6 +59,22 @@ class FakePhotoSource implements PhotoSource {
   }
 }
 
+/// Picture files get random names, so the first version's backup holds other
+/// ones than this run: call them 1, 2, 3 in the order the items hold them.
+List<String> sameNames(List<String> state) {
+  final name = RegExp(r'[0-9a-f-]{36}'), order = <String>[];
+  for (final m in state.where((l) => l.startsWith('att')).expand(name.allMatches)) {
+    if (!order.contains(m[0])) order.add(m[0]!);
+  }
+  return [
+    for (final l in state)
+      if (l.startsWith('files'))
+        'files ${([for (final m in name.allMatches(l)) order.indexOf(m[0]!) + 1]..sort()).join(',')}'
+      else
+        l.replaceAllMapped(name, (m) => '${order.indexOf(m[0]!) + 1}'),
+  ];
+}
+
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
@@ -248,7 +264,7 @@ void main() {
       await d.waitFor(find.byKey(const Key('restore-preview')));
       await d.tapKey('restore-confirm');
       await d.waitFor(find.byKey(const Key('backup-snack')));
-      log.check('restore brings back the bike with its photo, and drops the lamp and its photo', before, await state());
+      log.check('restore brings back the bike with its photo, and drops the lamp and its photo', sameNames(before), sameNames(await state()));
       log.check(
         'a safety copy of the replaced data was kept',
         true,
