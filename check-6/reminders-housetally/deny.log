@@ -1,0 +1,75 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/ReminderProof_iphonesimulator26.5-arm64.xctestrun -destination id=30E6041C-4C3A-413A-B391-E87D9F785A0C "-only-testing:ReminderProof/ReminderProof/test1Deny"
+
+2027-01-02 09:34:20.287 xcodebuild[26471:84088] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-02 09:34:20.340 xcodebuild[26471:84088] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:30E6041C-4C3A-413A-B391-E87D9F785A0C, OS:26.5, name:reminders-housetally }
+{ platform:iOS Simulator, arch:x86_64, id:30E6041C-4C3A-413A-B391-E87D9F785A0C, OS:26.5, name:reminders-housetally }
+2027-01-02 09:34:26.862 xcodebuild[26471:84088] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-02 09:34:38.060075+0330 ReminderProof-Runner[27311:86223] [Default] Running tests...
+objc[27311]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10aaf0310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10ab84398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-02 09:34:45.417.
+Test Suite 'ReminderProof.xctest' started at 2027-01-02 09:34:45.418.
+Test Suite 'ReminderProof' started at 2027-01-02 09:34:45.419.
+Test Case '-[ReminderProof.ReminderProof test1Deny]' started.
+    t =     0.00s Start Test at 2027-01-02 09:34:45.420
+    t =     1.04s Set Up
+    t =     1.05s Open com.studioswiddle.housetally
+    t =     1.05s     Launch com.studioswiddle.housetally
+    t =     2.26s         Setting up automation session
+    t =     3.01s         Wait for com.studioswiddle.housetally to idle
+    t =    16.78s Waiting 3.0s for Any (First Match) to exist
+    t =    17.88s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    17.88s         Checking existence of `Any (First Match)`
+    t =    17.97s Checking existence of `Any (First Match)`
+    t =    18.03s Find the Any (First Match)
+    t =    18.28s Checking existence of `"Turn on reminders" Button`
+    t =    18.35s Find the "Turn on reminders" Button
+    t =    18.72s Checking existence of `"Turn on reminders" Button`
+    t =    18.77s Find the "Turn on reminders" Button
+    t =    19.21s Checking existence of `"Turn on reminders" Button`
+    t =    19.28s Find the "Turn on reminders" Button
+    t =    19.37s Checking existence of `"Turn on reminders" Button`
+    t =    19.41s Find the "Turn on reminders" Button
+    t =    20.36s Checking existence of `"Turn on reminders" Button`
+    t =    20.39s Find the "Turn on reminders" Button
+    t =    21.25s Checking existence of `"Turn on reminders" Button`
+    t =    21.47s Find the "Turn on reminders" Button
+    t =    21.97s Checking existence of `"Turn on reminders" Button`
+    t =    22.02s Find the "Turn on reminders" Button
+    t =    24.24s Checking existence of `"Turn on reminders" Button`
+    t =    24.42s Tap "Turn on reminders" Button
+    t =    24.42s     Wait for com.studioswiddle.housetally to idle
+    t =    24.47s     Find the "Turn on reminders" Button
+    t =    24.61s     Check for interrupting elements affecting "Turn on reminders" Button
+    t =    25.26s     Synthesize event
+    t =    25.81s     Wait for com.studioswiddle.housetally to idle
+    t =    25.85s Waiting 10.0s for Alert (First Match) to exist
+    t =    27.00s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    27.01s         Checking existence of `Alert (First Match)`
+    t =    28.47s Tap Button (First Match)
+    t =    28.48s     Wait for com.apple.springboard to idle
+    t =    28.54s     Find the Button (First Match)
+    t =    29.16s     Check for interrupting elements affecting "Don’t Allow" Button
+    t =    29.87s     Synthesize event
+    t =    30.66s     Wait for com.apple.springboard to idle
+    t =    34.47s Tear Down
+Test Case '-[ReminderProof.ReminderProof test1Deny]' passed (45.307 seconds).
+Test Suite 'ReminderProof' passed at 2027-01-02 09:35:30.732.
+	 Executed 1 test, with 0 failures (0 unexpected) in 45.307 (45.313) seconds
+Test Suite 'ReminderProof.xctest' passed at 2027-01-02 09:35:30.733.
+	 Executed 1 test, with 0 failures (0 unexpected) in 45.307 (45.314) seconds
+Test Suite 'Selected tests' passed at 2027-01-02 09:35:30.734.
+	 Executed 1 test, with 0 failures (0 unexpected) in 45.307 (45.316) seconds
+2027-01-02 09:35:35.050 xcodebuild[26471:84088] [MT] IDETestOperationsObserverDebug: 68.118 elapsed -- Testing started completed.
+2027-01-02 09:35:35.069 xcodebuild[26471:84088] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 09:35:35.069 xcodebuild[26471:84088] [MT] IDETestOperationsObserverDebug: 68.118 sec, +68.118 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/ReminderProof-hleeghefgxbtbzavgqgdhkuwnlxx/Logs/Test/Test-ReminderProof-2027.01.02_09-34-20-+0330.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

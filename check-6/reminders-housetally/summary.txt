@@ -1,0 +1,6 @@
+housetally on iPhone 17, com.apple.CoreSimulator.SimRuntime.iOS-26-5, 2027-01-02 09:29 +0330
+its database was ready after 2 seconds
+PASS deny
+PASS fix-in-settings
+PASS held again once it is allowed (2027-01-02T06:30Z)
+0 failed
