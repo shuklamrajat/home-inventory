@@ -41,6 +41,7 @@ final class ReminderProof: XCTestCase {
     for _ in 0..<8 where !(e.exists && e.isHittable) {
       if e.waitForExistence(timeout: 2), e.isHittable { break }
       root.swipeUp(velocity: .slow)
+      sleep(1) // a tap on a page still moving lands somewhere else
     }
     XCTAssertTrue(e.exists, "no \"\(text)\" on screen")
     e.tap()
@@ -133,8 +134,10 @@ final class ReminderProof: XCTestCase {
     shot("\(name)_1_shown")
     let words = springboard.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", env["TITLE"]!)).allElementsBoundByIndex.map { $0.label }
     try? words.joined(separator: "\n").write(toFile: env["OUT"]! + "/\(name).txt", atomically: true, encoding: .utf8)
+    // iOS puts the app's own name on every notification.
+    let said = words.joined().lowercased().replacingOccurrences(of: env["APP_TITLE"]!.lowercased(), with: "")
     for secret in (env["NEVER_SAYS"] ?? "").split(separator: "|") {
-      XCTAssertFalse(words.joined().lowercased().contains(secret.lowercased()), "the lock screen says \"\(secret)\"")
+      XCTAssertFalse(said.contains(secret.lowercased()), "the lock screen says \"\(secret)\"")
     }
     note.tap()
     XCTAssertTrue(app.wait(for: .runningForeground, timeout: 20), "a tap didn't open the app")

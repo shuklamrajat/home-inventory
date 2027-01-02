@@ -46,7 +46,8 @@ xctestrun=$(find "$out/.dd/Build/Products" -name '*.xctestrun' | head -1)
 
 sit() { # sit <label> <test> [VAR=value...]: one sitting with the phone
   local label=$1 test=$2; shift 2
-  local vars=("TEST_RUNNER_BUNDLE=$bundle" "TEST_RUNNER_OUT=$out")
+  local title; title="$(tr '[:lower:]' '[:upper:]' <<< "${app:0:1}")${app:1}"
+  local vars=("TEST_RUNNER_BUNDLE=$bundle" "TEST_RUNNER_OUT=$out" "TEST_RUNNER_APP_TITLE=$title")
   for v in "$@"; do vars+=("TEST_RUNNER_$v"); done
   if env "${vars[@]}" xcodebuild test-without-building -xctestrun "$xctestrun" -destination "id=$udid" \
       -only-testing:"ReminderProof/ReminderProof/$test" > "$out/$label.log" 2>&1; then say "PASS $label"
@@ -180,7 +181,7 @@ fi
 fresh; soon 60; seed; due
 sit deny test1Deny
 held 6-denied
-sit fix-in-settings test2FixInSettings "SETTINGS_TAB=$settings" "APP_TITLE=$(tr '[:lower:]' '[:upper:]' <<< "${app:0:1}")${app:1}"
+sit fix-in-settings test2FixInSettings "SETTINGS_TAB=$settings"
 held 7-fixed
 check "held again once it is allowed" "$(date -u -r "$at" +%Y-%m-%dT%H:%MZ)" "$(head -1 "$out/pending-7-fixed.txt" | cut -d' ' -f1)"
 
