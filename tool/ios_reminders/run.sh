@@ -137,6 +137,10 @@ case $app in
 esac
 # `soon N`: a whole minute N minutes from now, or the app's own hour.
 [ -n "$clock_hour" ] && soon() { on_the_hour; }
+# Wagebird holds its question from 10 PM until 8 AM, and this needs two hours.
+if [ "$app" = wagebird ]; then h=$(date +%-H); if [ "$h" -ge 20 ] || [ "$h" -lt 8 ]; then
+  say "not run: at night Wagebird holds its question until 8 AM. Run it between 8 AM and 8 PM."; echo 1 > "$out/status"; exit 1
+fi; fi
 wait_for() { echo $(( at - $(date +%s) + 90 )); }
 
 if [ "${ONLY:-}" != settings ]; then # ONLY=settings: just the last part
