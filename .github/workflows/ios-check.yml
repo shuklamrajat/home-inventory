@@ -1,0 +1,117 @@
+name: iOS check
+
+# Two checks on iOS simulators, for work that isn't a release yet. Signs
+# nothing, sends nothing to Apple.
+#   reminders: phone reminders on a real iOS (tool/ios_reminders/run.sh): the
+#     permission question, the app killed, the phone restarted, denied and
+#     then fixed in Settings.
+#   stories: every end-to-end test, on an iPhone 17 and a 13-inch iPad Pro
+#     (tool/ios_gate.sh), with video and stills.
+# A branch ending in -reminders or -stories runs only that one.
+
+on:
+  push:
+    branches: ['ios-check/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reminders:
+    if: ${{ !endsWith(github.ref_name, '-stories') }}
+    runs-on: macos-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        app:
+          - { name: housetally, dir: apps/home_inventory, title: Housetally, hour: 10 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.9
+          channel: stable
+          cache: true
+      - name: Build for the simulator
+        working-directory: ${{ matrix.app.dir }}
+        run: flutter build ios --simulator --debug
+      # Early afternoon where the phone is, so no reminder is held back for
+      # the night; or, for an app that speaks at one hour of the day, a little
+      # before that hour.
+      - name: Set the phone's time zone
+        run: |
+          zone=$(python3 - "${{ matrix.app.hour }}" <<'PY'
+          import datetime as dt, sys, zoneinfo
+          hour, now = int(sys.argv[1]), dt.datetime.now(dt.timezone.utc)
+          names = [f'Etc/GMT{h:+d}' for h in range(-14, 13)] + ['Asia/Kolkata', 'Asia/Kathmandu', 'Australia/Adelaide', 'Australia/Eucla', 'Asia/Kabul', 'Asia/Tehran', 'America/St_Johns', 'Pacific/Marquesas', 'Pacific/Chatham', 'Asia/Yangon', 'Australia/Lord_Howe']
+          def wait(n):
+              t = now.astimezone(zoneinfo.ZoneInfo(n))
+              return ((hour or 14) * 60 - t.hour * 60 - t.minute) % 1440
+          early = 14 if hour else 0
+          print(min((n for n in names if wait(n) >= early), key=wait))
+          PY
+          )
+          sudo ln -sf "/var/db/timezone/zoneinfo/$zone" /etc/localtime
+          date
+      - name: Reminders on a real iOS
+        run: tool/ios_reminders/run.sh ${{ matrix.app.name }} "${{ matrix.app.dir }}/build/ios/iphonesimulator/Runner.app" "iPhone 17" out
+      - name: Summary
+        if: always()
+        run: cat out/summary.txt >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+      - name: Keep the proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reminders-${{ matrix.app.name }}-${{ github.run_number }}
+          path: |
+            out
+            !out/.dd
+          if-no-files-found: warn
+
+  stories:
+    if: ${{ !endsWith(github.ref_name, '-reminders') }}
+    runs-on: macos-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        app:
+          - { name: housetally, dir: apps/home_inventory, title: Housetally, hour: 10 }
+        device: ['iPhone 17', 'iPad Pro 13-inch']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.9
+          channel: stable
+          cache: true
+      - name: Build for the simulator
+        working-directory: ${{ matrix.app.dir }}
+        run: flutter build ios --simulator --debug
+      - name: Start the simulator
+        id: sim
+        run: |
+          sudo ln -sf /var/db/timezone/zoneinfo/America/New_York /etc/localtime
+          runtime=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; r=[x for x in json.load(sys.stdin)['runtimes'] if x.get('isAvailable') and x['name'].startswith('iOS')]; print(max(r,key=lambda x:[int(n) for n in x['version'].split('.')])['identifier'])")
+          type=$(xcrun simctl list devicetypes -j | python3 -c "import json,sys; w=sys.argv[1]; n=[t['name'] for t in json.load(sys.stdin)['devicetypes']]; print(w if w in n else [x for x in n if x.startswith(w)][-1])" "${{ matrix.device }}")
+          udid=$(xcrun simctl create check "$type" "$runtime")
+          xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"; echo "label=$type" >> "$GITHUB_OUTPUT"
+      - name: Launch twice, then run every end-to-end test
+        run: tool/ios_gate.sh "${{ matrix.app.dir }}" "com.studioswiddle.${{ matrix.app.name }}" "${{ steps.sim.outputs.udid }}" out/ios "${{ steps.sim.outputs.label }}"
+      - name: Summary
+        if: always()
+        run: cat out/ios/summary.txt >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+      - name: Keep the proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stories-${{ matrix.app.name }}-${{ matrix.device }}-${{ github.run_number }}
+          path: out/ios
+          if-no-files-found: warn

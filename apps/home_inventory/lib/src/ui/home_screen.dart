@@ -360,7 +360,7 @@ class RoomsTab extends ConsumerWidget {
           key: const Key('room-name-field'),
           controller: c,
           autofocus: true,
-          decoration: const InputDecoration(hintText: 'e.g. Kitchen, Garage, Office'),
+          decoration: const InputDecoration(hintText: 'Kitchen, garage, office'),
         ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
@@ -516,7 +516,7 @@ class RoomScreen extends ConsumerWidget {
           controller: c,
           autofocus: true,
           textCapitalization: TextCapitalization.words,
-          decoration: const InputDecoration(hintText: 'e.g. Kitchen, Garage, Office'),
+          decoration: const InputDecoration(hintText: 'Kitchen, garage, office'),
           onSubmitted: (v) => Navigator.pop(ctx, v),
         ),
         actions: [
@@ -632,7 +632,7 @@ class _ItemsTabState extends ConsumerState<ItemsTab> {
             key: const Key('item-search'),
             decoration: const InputDecoration(
               prefixIcon: Icon(Icons.search_rounded),
-              hintText: 'Search name, brand or serial',
+              hintText: 'Name, brand or serial',
             ),
             onChanged: (v) => setState(() => _q = v.trim().toLowerCase()),
           ),
@@ -689,7 +689,7 @@ class ItemList extends ConsumerWidget {
                       ),
                     )
                   : IconBadge(icon: roomIcon(room), size: 48),
-              title: Text(it.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+              title: Text(it.name, maxLines: bigText(context) ? 2 : 1, overflow: TextOverflow.ellipsis),
               subtitle: Row(
                 children: [
                   Flexible(child: Text(room, maxLines: 1, overflow: TextOverflow.ellipsis)),
