@@ -1,0 +1,43 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/ReminderProof_iphonesimulator26.5-arm64.xctestrun -destination id=CE1056D4-20A4-46B5-A9DD-1EB668CE4B1E "-only-testing:ReminderProof/ReminderProof/testOpenAndClose"
+
+2027-01-02 10:00:21.230 xcodebuild[29602:310789] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-02 10:00:21.243 xcodebuild[29602:310789] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:CE1056D4-20A4-46B5-A9DD-1EB668CE4B1E, OS:26.5, name:reminders-housetally }
+{ platform:iOS Simulator, arch:x86_64, id:CE1056D4-20A4-46B5-A9DD-1EB668CE4B1E, OS:26.5, name:reminders-housetally }
+2027-01-02 10:00:23.356 xcodebuild[29602:310789] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-02 10:00:25.737237+0500 ReminderProof-Runner[29632:311058] [Default] Running tests...
+2027-01-02 10:00:25.862239+0500 ReminderProof-Runner[29632:311139] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-02 10:00:26.551.
+Test Suite 'ReminderProof.xctest' started at 2027-01-02 10:00:26.552.
+Test Suite 'ReminderProof' started at 2027-01-02 10:00:26.552.
+Test Case '-[ReminderProof.ReminderProof testOpenAndClose]' started.
+    t =     0.00s Start Test at 2027-01-02 10:00:26.553
+2027-01-02 10:00:26.596699+0500 ReminderProof-Runner[29632:311134] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =     0.06s Set Up
+    t =     0.06s Open com.studioswiddle.housetally
+    t =     0.06s     Launch com.studioswiddle.housetally
+    t =     0.81s         Setting up automation session
+    t =     1.20s         Wait for com.studioswiddle.housetally to idle
+objc[29632]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10a8a8310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a8dc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =    12.51s Terminate com.studioswiddle.housetally:29644
+    t =    14.56s Tear Down
+Test Case '-[ReminderProof.ReminderProof testOpenAndClose]' passed (14.615 seconds).
+Test Suite 'ReminderProof' passed at 2027-01-02 10:00:41.168.
+	 Executed 1 test, with 0 failures (0 unexpected) in 14.615 (14.617) seconds
+Test Suite 'ReminderProof.xctest' passed at 2027-01-02 10:00:41.169.
+	 Executed 1 test, with 0 failures (0 unexpected) in 14.615 (14.617) seconds
+Test Suite 'Selected tests' passed at 2027-01-02 10:00:41.169.
+	 Executed 1 test, with 0 failures (0 unexpected) in 14.615 (14.618) seconds
+2027-01-02 10:00:41.753 xcodebuild[29602:310789] [MT] IDETestOperationsObserverDebug: 18.391 elapsed -- Testing started completed.
+2027-01-02 10:00:41.753 xcodebuild[29602:310789] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 10:00:41.754 xcodebuild[29602:310789] [MT] IDETestOperationsObserverDebug: 18.391 sec, +18.391 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/ReminderProof-bmqlkichczbudzeuxduuityhrfhb/Logs/Test/Test-ReminderProof-2027.01.02_10-00-21-+0500.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

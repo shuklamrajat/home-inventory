@@ -1,0 +1,16 @@
+housetally on iPhone 17, com.apple.CoreSimulator.SimRuntime.iOS-26-5, 2027-01-02 09:28 +05
+its database was ready after 2 seconds
+PASS allow
+PASS iOS holds it for the right minute (2027-01-02T05:00Z)
+PASS open-four-times
+PASS opening the app again never doubles one (1)
+PASS app-killed
+PASS edited
+PASS an edit moves it (2027-01-03T05:00Z)
+PASS gone
+PASS nothing left about it (0)
+its database was ready after 2 seconds
+PASS deny
+FAIL fix-in-settings: -[ReminderProof.ReminderProof test2FixInSettings] : XCTAssertTrue failed - no Allow Notifications switch for the app 
+FAIL held again once it is allowed: want 2027-01-03T05:00Z, got 
+2 failed

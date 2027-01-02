@@ -1,0 +1,392 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild build-for-testing -project /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders/ReminderProof.xcodeproj -scheme ReminderProof -destination id=CE1056D4-20A4-46B5-A9DD-1EB668CE4B1E -derivedDataPath /Users/runner/work/home-inventory/home-inventory/out/.dd CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:CE1056D4-20A4-46B5-A9DD-1EB668CE4B1E, OS:26.5, name:reminders-housetally }
+{ platform:iOS Simulator, arch:x86_64, id:CE1056D4-20A4-46B5-A9DD-1EB668CE4B1E, OS:26.5, name:reminders-housetally }
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'ReminderProof' in project 'ReminderProof' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 1fdc754967764e9f49fd9cba03a8386a
+Build description path: /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/XCBuildData/1fdc754967764e9f49fd9cba03a8386a.xcbuilddata
+CreateBuildDirectory /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders/ReminderProof.xcodeproj
+    builtin-create-build-directory /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products
+
+CreateBuildDirectory /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders/ReminderProof.xcodeproj
+    builtin-create-build-directory /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex
+
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /Users/runner/work/home-inventory/home-inventory/out/.dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders/ReminderProof.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /Users/runner/work/home-inventory/home-inventory/out/.dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+WriteAuxiliaryFile /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof-34aefa427183587785533d5e81b5f46e-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders/ReminderProof.xcodeproj
+    write-file /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof-34aefa427183587785533d5e81b5f46e-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders/ReminderProof.xcodeproj
+    builtin-create-build-directory /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator
+
+CreateBuildDirectory /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders/ReminderProof.xcodeproj
+    builtin-create-build-directory /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders/ReminderProof.xcodeproj
+    builtin-create-build-directory /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders/ReminderProof.xcodeproj
+    builtin-create-build-directory /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/empty-ReminderProof.plist (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    write-file /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/empty-ReminderProof.plist
+
+WriteAuxiliaryFile /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof.hmap (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    write-file /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof.hmap
+
+WriteAuxiliaryFile /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof.DependencyStaticMetadataFileList (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    write-file /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof.DependencyMetadataFileList (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    write-file /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof-project-headers.hmap (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    write-file /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof-own-target-headers.hmap (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    write-file /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof-generated-files.hmap (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    write-file /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof-all-target-headers.hmap (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    write-file /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof-all-non-framework-target-headers.hmap (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    write-file /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ProductTypeInfoPlistAdditions.plist (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    write-file /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ProductTypeInfoPlistAdditions.plist
+
+WriteAuxiliaryFile /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof_const_extract_protocols.json (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    write-file /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof.SwiftFileList (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    write-file /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof.SwiftConstValuesFileList (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    write-file /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof.LinkFileList (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    write-file /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof-OutputFileMap.json (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    write-file /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof-OutputFileMap.json
+
+MkDir /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PlugIns/ReminderProof.xctest (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    /bin/mkdir -p /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PlugIns/ReminderProof.xctest
+
+ProcessInfoPlistFile /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PlugIns/ReminderProof.xctest/Info.plist /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/empty-ReminderProof.plist (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    builtin-infoPlistUtility /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/empty-ReminderProof.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ProductTypeInfoPlistAdditions.plist -o /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PlugIns/ReminderProof.xctest/Info.plist
+
+SwiftDriver ReminderProof normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ReminderProof -O @/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof.SwiftFileList -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios16.0-simulator -g -module-cache-path /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/home-inventory/home-inventory/out/.dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof-generated-files.hmap -Xcc -I/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof-own-target-headers.hmap -Xcc -I/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof-project-headers.hmap -Xcc -I/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof-Swift.h -working-directory /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/_AvailabilityInternal-DHPGZY5V4Q4F6P8RFF6SDVLQM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/_SwiftConcurrencyShims-6LID6B07PVR8EWBPBKEO13CCG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/_Builtin_stdbool-8KKPK7SCFKEMVPTF1R9YTLPK4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/DeveloperToolsSupport-41847B1D7EI6VZRA8254Z7QAK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/ptrauth-C4BKKBTA8E3Q98DH6QR21G93X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/_Builtin_stddef-CEJ8SNE0T519YXFEUXNLDXVN1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/SwiftShims-OEC91GWRU0WE26O4IRO86ASM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/_Builtin_stdarg-F20CVIW97FM9A4FL3ICJ4AW2V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/_Builtin_float-EXZ0WLHRLBHIAA8S8AH4AGDWL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/ptrcheck-EF7JL4YB8GOQBXZJWFK4A25G7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/_DarwinFoundation1-1DZ0UY14PO7VKCKUHRHAGJA48.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/_Builtin_limits-4O2X9E33BAR4MI7EW6Z0TX9EW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/_DarwinFoundation2-75FQSS3QHGK5UQF055IET5GBN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/_Builtin_tgmath-D4DC7B569IQIKSRVPWH6SFHLJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/sys_types-9LZPV35BM06Z8LVKRQ11OBYAZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/_Builtin_stdint-R76RRIITOC70N5ASBL0VA16M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/_Builtin_stdatomic-1VF7XS34ZDG4TDJMMQ7C6YQ41.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/_DarwinFoundation3-4JVFN2B4EPQTJ7FVBFS4C6P04.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/_Builtin_intrinsics-F3M9THGK5CS22ZLBZQNREHZW1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/_Builtin_inttypes-5OO3UEOJZKUGJ56XD9M08KZI4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/Darwin-B8069SBUZXIVCQ6VWQOR1835Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/simd-AMGH6LWWBC182C43D2MWXMUX0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/MachO-6EMF4LV25BCW13U1C3H4B1FFP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/ObjectiveC-9FWG7H9BFDM8K7OYNSUTWXI0G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/os_object-9FC67K15ZJN2FZBD1ZL3DPQJX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/os_workgroup-22398ASBFT8E4BLGZQROSMGMF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/Dispatch-18SWB2CST2GIUFTY3I6QD7I8O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/Spatial-C0KMASXC9Z5NQSE3UA1IKEGA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/CoreFoundation-2EZ98W4D0UB37SWKF3I5TJC32.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/XPC-BIBLS3QBNJ5XTSH064GVIXOAU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/os-D3V5GGZ8FZJZDEPS9FXX6X6JR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/CoreGraphics-2IEM0M10T7KE0NOK8813PJ6J6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/Security-6NJ7953H7IJ5C136OCZ5862ZI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/CFNetwork-C2ZRUC3R8W519ETHVBZDG92M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/CoreText-CRQE0C2GETWDIEAZ4GSZ7Z0RP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/ImageIO-8XKYX59SXR9L29RKKM2NWVSOI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/Foundation-5V7ABND1F2PNNU9BAVAHZJW93.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/UIUtilities-3R93C87IDPDT9PZWHS232SWNA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/CoreTransferable-7WXUEIZDXDBVWF67EFMVW0ALC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/OSLog-AZE09GWD7MXB72GJKIIUCGTAM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/FileProvider-2V69Q2VK7Z86UGWFTZTSJZHL6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/OpenGLES-4OSHT5WSISA6TB6L7JO2DT60X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/Accessibility-AD9QD88IA6QPMGSHJKOJSK4FQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/Symbols-3E76P44XS5FMTCVYQBLSNZIN5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/UserNotifications-5YC9ZZ270TIAF4XB7E57K9WGW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/IOSurface-AJCV1U8XXTBPIFG78G3J9R850.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/UniformTypeIdentifiers-8EDHX6XQEAQX56CVMTHCEPNWW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/DataDetection-15ELC24U7PMDNJ7XVD6VOCYC0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/Metal-CI9G47TNCFT781KUASCC0JNLZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/CoreVideo-4G3O1UFO5EGYP8E6YC5IHNI6N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/CoreImage-DB7TB41D6719R0GWU6NE4WR63.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/QuartzCore-6IE8WGAY7FDTMCNECCQO2FW00.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/SwiftUICore-440M3SWWXW8WA0MNCOQE8LTEU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/UIKit-28JU4UJE5QJOPG91RP5ZP085O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-DZ8LOF3US2TK8MYX1T868JT5Q.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-3KJOS54V92DAL.swiftmodule
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-8LYQUDSLWG9K9CB19Q2L7WLPZ.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-24VM98FF01RKW.swiftmodule
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ ReminderProof (in target 'ReminderProof' from project 'ReminderProof')
+
+SwiftCompile normal arm64 /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders/Tests/ReminderProof.swift (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    
+
+SwiftCompile normal arm64 Compiling\ ReminderProof.swift /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders/Tests/ReminderProof.swift (in target 'ReminderProof' from project 'ReminderProof')
+SwiftCompile normal arm64 /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders/Tests/ReminderProof.swift (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for ReminderProof (in target 'ReminderProof' from project 'ReminderProof')
+
+SwiftDriver\ Compilation\ Requirements ReminderProof normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ReminderProof -O @/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof.SwiftFileList -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios16.0-simulator -g -module-cache-path /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/home-inventory/home-inventory/out/.dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof-generated-files.hmap -Xcc -I/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof-own-target-headers.hmap -Xcc -I/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof-project-headers.hmap -Xcc -I/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof-Swift.h -working-directory /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders -experimental-emit-module-separately -disable-cmo
+
+Copy /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof.swiftmodule (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof.swiftmodule /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+SwiftMergeGeneratedHeaders /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/DerivedSources/ReminderProof-Swift.h /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof-Swift.h (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof-Swift.h -o /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/DerivedSources/ReminderProof-Swift.h
+
+Copy /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof.swiftdoc (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof.swiftdoc /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof.abi.json (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof.abi.json /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof.swiftsourceinfo (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof.swiftsourceinfo /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling ReminderProof.swift (in target 'ReminderProof' from project 'ReminderProof')
+
+SwiftDriver\ Compilation ReminderProof normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ReminderProof -O @/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof.SwiftFileList -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios16.0-simulator -g -module-cache-path /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/home-inventory/home-inventory/out/.dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/home-inventory/home-inventory/out/.dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof-generated-files.hmap -Xcc -I/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof-own-target-headers.hmap -Xcc -I/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof-project-headers.hmap -Xcc -I/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof-Swift.h -working-directory /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PlugIns/ReminderProof.xctest/ReminderProof normal (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0-simulator -bundle -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -Os -L/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof_lto.o -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof.swiftmodule @/Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof-linker-args.resp -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -o /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PlugIns/ReminderProof.xctest/ReminderProof
+
+GenerateDSYMFile /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PlugIns/ReminderProof.xctest.dSYM /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PlugIns/ReminderProof.xctest/ReminderProof (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PlugIns/ReminderProof.xctest/ReminderProof -o /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PlugIns/ReminderProof.xctest.dSYM
+
+ExtractAppIntentsMetadata (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.QOTB8u/Metal.xctoolchain --module-name ReminderProof --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 16.0 --bundle-identifier com.studioswiddle.reminderproof --output /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PlugIns/ReminderProof.xctest --target-triple arm64-apple-ios16.0-simulator --binary-file /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PlugIns/ReminderProof.xctest/ReminderProof --dependency-file /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof_dependency_info.dat --stringsdata-file /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof.SwiftFileList --metadata-file-list /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/Objects-normal/arm64/ReminderProof.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2027-01-02 09:28:51.652 appintentsmetadataprocessor[11743:44601] Starting appintentsmetadataprocessor export
+2027-01-02 09:28:51.663 appintentsmetadataprocessor[11743:44601] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PlugIns/ReminderProof.xctest (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PlugIns/ReminderProof.xctest/ReminderProof --scan-folder /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PlugIns/ReminderProof.xctest/Frameworks --scan-folder /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PlugIns/ReminderProof.xctest/PlugIns --scan-folder /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PlugIns/ReminderProof.xctest/SystemExtensions --scan-folder /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PlugIns/ReminderProof.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.QOTB8u/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PlugIns/ReminderProof.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PlugIns/ReminderProof.xctest/Info.plist --temp-dir-path /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ssu --bundle-id com.studioswiddle.reminderproof --product-path /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PlugIns/ReminderProof.xctest --extracted-metadata-path /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PlugIns/ReminderProof.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Intermediates.noindex/ReminderProof.build/Debug-iphonesimulator/ReminderProof.build/ReminderProof.DependencyMetadataFileList --source-file /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PlugIns/ReminderProof.xctest/Info.plist --archive-ssu-assets
+2027-01-02 09:28:51.723 appintentsnltrainingprocessor[11744:44617] Parsing options for appintentsnltrainingprocessor
+2027-01-02 09:28:51.723 appintentsnltrainingprocessor[11744:44617] Starting AppIntents SSU YAML Generation
+2027-01-02 09:28:51.727 appintentsnltrainingprocessor[11744:44617] No AppShortcuts found - Skipping.
+
+MkDir /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    /bin/mkdir -p /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app
+
+CopyPlistFile /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/Info.plist /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME ReminderProof-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER com.studioswiddle.reminderproof.xctrunner --macro-expansion TESTPRODUCTNAME ReminderProof --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER com.studioswiddle.reminderproof --copy-value UIDeviceFamily /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PlugIns/ReminderProof.xctest/Info.plist --outdir /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app -- /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+CopyAndPreserveArchs /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/ReminderProof-Runner (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/ReminderProof-Runner -extract arm64
+
+Copy /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PkgInfo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app
+
+Copy /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'ReminderProof' from project 'ReminderProof')
+
+Copy /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/Frameworks/XCUnit.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework/XCUnit (in target 'ReminderProof' from project 'ReminderProof')
+
+Copy /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/XCUIAutomation (in target 'ReminderProof' from project 'ReminderProof')
+
+Copy /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework/XCTestSupport (in target 'ReminderProof' from project 'ReminderProof')
+
+Copy /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore (in target 'ReminderProof' from project 'ReminderProof')
+
+Copy /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/XCTest (in target 'ReminderProof' from project 'ReminderProof')
+
+Copy /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework/XCTAutomationSupport (in target 'ReminderProof' from project 'ReminderProof')
+
+Copy /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/Frameworks/Testing.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Testing (in target 'ReminderProof' from project 'ReminderProof')
+
+RegisterExecutionPolicyException /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PlugIns/ReminderProof.xctest (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    builtin-RegisterExecutionPolicyException /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PlugIns/ReminderProof.xctest
+
+Touch /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PlugIns/ReminderProof.xctest (in target 'ReminderProof' from project 'ReminderProof')
+    cd /Users/runner/work/home-inventory/home-inventory/tool/ios_reminders
+    /usr/bin/touch -c /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/Debug-iphonesimulator/ReminderProof-Runner.app/PlugIns/ReminderProof.xctest
+
+warning: Traditional headermap style is no longer supported; please migrate to using separate headermaps and set 'ALWAYS_SEARCH_USER_PATHS' to NO. (in target 'ReminderProof' from project 'ReminderProof')
+** TEST BUILD SUCCEEDED **
+
