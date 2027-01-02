@@ -74,6 +74,8 @@ test_started() {
 
 for t in "$app"/integration_test/*_test.dart; do
   name=$(basename "$t" .dart)
+  # TESTS="app_e2e_test ads_e2e_test" runs just those.
+  case " ${TESTS:-$name} " in *" $name "*) ;; *) continue ;; esac
   art="$out/files/$name"
   mkdir -p "$art" "$out/shots/$name"
   xcrun simctl uninstall "$udid" "$bundle" >/dev/null 2>&1 || true

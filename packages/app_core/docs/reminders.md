@@ -106,3 +106,17 @@ no setting on the Mac, and keeps it awake while it runs (the lid stays open).
 If it says packages are missing, ask the Mac's owner before downloading them.
 The step `fix-in-settings` was rewritten on 1 Jan and had not passed anywhere
 by then, so a failure there may be the test and not the app.
+
+## Uploading to TestFlight from that Mac
+
+`tool/ios_reminders/mac_testflight.sh` builds one app, signs it and uploads it
+to TestFlight, the same way the GitHub workflow does. It never sends anything
+to App Review. It needs the App Store Connect key file (`AuthKey_23CY62U443.p8`),
+Xcode, Flutter and about 4 GB free (`MIN_FREE_GB=3` lowers that). It installs
+nothing, and removes its own certificate, profile and keychain when it ends.
+
+    KEY_PATH=/path/to/AuthKey_23CY62U443.p8 \
+      tool/ios_reminders/mac_testflight.sh stashbird apps/pump_log 200
+
+Build numbers only go up, and an upload can't be taken back: one app at a time,
+after its tests pass.

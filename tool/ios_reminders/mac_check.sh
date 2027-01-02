@@ -9,6 +9,8 @@
 #   tool/ios_reminders/mac_check.sh glowshelf apps/beauty_shelf
 # With no parts named it does all three. Reminders take most of an hour,
 # since they wait for real minutes and restart the simulator.
+# To run again only what is left: TESTS="name name" before the command picks
+# stories by file name, and ONLY=settings picks the reminders' last part.
 #
 # It uses the iPhone 17 and the 13-inch iPad Pro already on the Mac and never
 # makes or deletes a simulator. This app is removed from them first, with
