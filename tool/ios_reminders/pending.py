@@ -98,8 +98,15 @@ for piece in text.split('# ')[1:]:
         raw[name] = open_up(plistlib.loads(body.encode()))
     except Exception as e:  # kept, so the run shows what it couldn't read
         raw[name] = f'unreadable: {e}'
+# iOS keeps every app's reminders side by side and lists whose folder is whose.
+# Another app's leftovers on the same simulator are not this app's.
+folders = next((v.get('root') for k, v in raw.items() if k.endswith('/Library.plist') and isinstance(v, dict)), None) or {}
+if folders and len(sys.argv) > 2:
+    mine = folders.get(sys.argv[2])
+    raw = {k: v for k, v in raw.items() if mine and f'/{mine}/' in k}
+for name, value in raw.items():
     if 'Pending' in name:
-        find(raw[name], found)
+        find(value, found)
 pathlib.Path(sys.argv[1]).with_suffix('.raw.json').write_text(json.dumps(raw, default=str, indent=1))
 lines = []
 for n in found:

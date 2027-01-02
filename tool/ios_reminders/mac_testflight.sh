@@ -21,7 +21,8 @@
 #   4. The Mac's own keychains drop out of the search list: the list is
 #      read first and put back at the end.
 #   5. It fails halfway and leaves a certificate at Apple: removed on exit.
-#   6. The disk fills up: it checks first, and deletes the archive after.
+#   6. The disk fills up: it checks first, and deletes the
+#      archive and Xcode's own build files for it after.
 #   7. The signing edit to project.pbxproj gets committed: put back on exit.
 set -euo pipefail
 app=$1 dir=$2 build=$3
@@ -47,7 +48,7 @@ tidy() {
   security delete-keychain "$kc" 2>/dev/null
   [ -n "$profile" ] && rm -f "$HOME/Library/MobileDevice/Provisioning Profiles/$profile.mobileprovision" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/$profile.mobileprovision"
   git checkout -q -- "$dir/ios" # it was clean at the start
-  rm -rf "$work/app.xcarchive" "$work/export" "$sign"/dist.* "$sign"/cert.*
+  rm -rf "$work/app.xcarchive" "$work/derived" "$work/export" "$sign"/dist.* "$sign"/cert.*
 }
 trap tidy EXIT
 command -v caffeinate >/dev/null && { caffeinate -i -w $$ & }
@@ -98,7 +99,7 @@ PY
 log=$work/build.log
 run() { "$@" > "$log" 2>&1 || { tail -n 40 "$log"; echo "FAIL $1 $2, whole log: $log"; exit 1; }; }
 run xcodebuild -workspace "$dir/ios/Runner.xcworkspace" -scheme Runner -configuration Release \
-  -destination 'generic/platform=iOS' -archivePath "$work/app.xcarchive" archive OTHER_CODE_SIGN_FLAGS="--keychain $kc"
+  -destination 'generic/platform=iOS' -archivePath "$work/app.xcarchive" -derivedDataPath "$work/derived" archive OTHER_CODE_SIGN_FLAGS="--keychain $kc"
 info=$work/app.xcarchive/Products/Applications/Runner.app/Info.plist
 echo "archived $(plutil -extract CFBundleIdentifier raw "$info") $(plutil -extract CFBundleShortVersionString raw "$info") ($(plutil -extract CFBundleVersion raw "$info"))"
 cat > "$work/export.plist" <<PLIST

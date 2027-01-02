@@ -121,7 +121,7 @@ case $app in
     # An evening routine set between midnight and 5 AM belongs to the day
     # before; a check running that late uses one without a part of the day.
     part=evening; h=$(date +%-H); { [ "$h" -ge 22 ] || [ "$h" -lt 5 ]; } && part=any
-    seed() { sql "insert into products(id,name,area,category,status,created_at) values(1,'Cleanser','skincare','cleanser','inUse',${now}000); insert into routines(id,name,time_of_day,created_at) values(1,'Evening','$part',${now}000); insert into routine_steps(routine_id,product_id) values(1,1);"; }
+    seed() { sql "insert into products(id,name,area,category,status,created_at,updated_at) values(1,'Cleanser','skincare','cleanser','inUse',${now}000,${now}000); insert into routines(id,name,time_of_day,created_at) values(1,'Evening','$part',${now}000); insert into routine_steps(routine_id,product_id) values(1,1);"; }
     due() { sql "delete from usage_log; update routines set reminder_minute=$(( $(date -r "$at" +%-H) * 60 + $(date -r "$at" +%-M) ));"; }
     gone() { sql "insert into usage_log(product_id,day,routine_id,created_at) values(1,'$(date -r "$at" +%Y-%m-%d)',1,${now}000);"; } ;;
   wrenchnote)
