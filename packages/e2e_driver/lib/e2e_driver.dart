@@ -5,6 +5,9 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'large_text.dart';
+export 'large_text.dart';
+
 /// Drives a running app by widget keys. Waits for real I/O (SQLite, files)
 /// that pumpAndSettle alone does not wait for, and scrolls lazily built lists.
 class E2eDriver {
@@ -43,7 +46,7 @@ class E2eDriver {
     await tester.pumpAndSettle();
   }
 
-  Future<void> tap(Finder f) async {
+  Future<void> tap(Finder f, [String name = 'a tap']) async {
     // As in [type]: while the keyboard opens or closes, the list can drop the
     // button or move it out of reach. Scroll to it again until a tap would land.
     for (var i = 0; i < 4; i++) {
@@ -65,9 +68,10 @@ class E2eDriver {
     }
     await tester.tap(f.first);
     await tester.pumpAndSettle();
+    LargeText.current?.glance('after $name');
   }
 
-  Future<void> tapKey(String k) => tap(find.byKey(Key(k)));
+  Future<void> tapKey(String k) => tap(find.byKey(Key(k)), k);
 
   Future<void> type(String k, String text) async {
     final f = find.byKey(Key(k));
@@ -82,6 +86,7 @@ class E2eDriver {
     }
     await tester.enterText(f, text);
     await tester.pump();
+    LargeText.current?.glance('typing in $k');
   }
 
   Future<String> textOf(String k) async {
@@ -115,6 +120,15 @@ void useUsPhone(WidgetTester tester) {
     ..alwaysUse24HourFormatTestValue = false;
   addTearDown(tester.platformDispatcher.clearLocaleTestValue);
   addTearDown(tester.platformDispatcher.clearAlwaysUse24HourTestValue);
+}
+
+/// The same story's backup as the first App Store version wrote it, kept in
+/// integration_test/first_version. Restoring it instead of [own] proves that
+/// people who saved one back then still get everything back. On a simulator
+/// the file isn't there, and the story goes on with its own.
+List<int> firstVersionBackup(String file, List<int> own) {
+  final f = File('integration_test/first_version/$file');
+  return f.existsSync() ? f.readAsBytesSync() : own;
 }
 
 /// Where the docked banner ad sits relative to the bottom navigation and the
@@ -185,8 +199,9 @@ const shotSizeSpec = String.fromEnvironment('SHOT_SIZE');
 /// for phones. When enabled, the whole E2E run happens at phone size, so its
 /// checks also prove the layout works on a phone screen.
 class StoreShots {
-  StoreShots(this.tester);
+  StoreShots(this.tester) : _large = textScale != null && shotsDir.isNotEmpty ? LargeText(tester, shotsDir) : null;
   final WidgetTester tester;
+  final LargeText? _large;
   final taken = <String>[];
 
   bool get enabled => shotsDir.isNotEmpty;
@@ -211,6 +226,7 @@ class StoreShots {
       if (pos.position.hasPixels) pos.position.jumpTo(pos.position.minScrollExtent);
     }
     await tester.pumpAndSettle();
+    await _large?.read(name);
     final view = tester.binding.renderViews.first;
     final layer = view.debugLayer! as OffsetLayer;
     // The root layer already carries the view's own transform to physical

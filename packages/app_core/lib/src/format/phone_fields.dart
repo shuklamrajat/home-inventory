@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 import 'phone_format.dart';
 
 /// At the end of a typed time: a clock to pick from and, on a 12-hour
-/// phone, AM or PM. "2:30" alone reads as morning, and this shows it, so a
-/// 2:30 in the afternoon is one tap away instead of a wrong entry.
+/// phone, AM or PM while the time typed doesn't say. "2:30" alone reads as
+/// morning, and this shows it, so a 2:30 in the afternoon is one tap away
+/// instead of a wrong entry.
 class ClockSuffix extends StatefulWidget {
   const ClockSuffix({super.key, required this.controller, this.onChanged, this.startAt = 8 * 60});
   final TextEditingController controller;
@@ -51,10 +52,11 @@ class _ClockSuffixState extends State<ClockSuffix> {
   @override
   Widget build(BuildContext context) {
     final m = parseClock(widget.controller.text);
+    final says = RegExp('[ap]', caseSensitive: false).hasMatch(widget.controller.text);
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (!PhoneFormat.current.use24h && m != null)
+        if (!PhoneFormat.current.use24h && m != null && !says)
           Semantics(
             button: true,
             label: m < 720 ? 'AM. Change to PM' : 'PM. Change to AM',

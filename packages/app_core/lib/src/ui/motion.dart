@@ -101,7 +101,8 @@ class CountUpText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final settled = Text(format(value), key: textKey, style: style, maxLines: 1);
+    // A figure never loses its last digit: in a narrow place it shrinks.
+    final settled = FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: Text(format(value), key: textKey, style: style, maxLines: 1));
     if (Motion.reduced(context)) return settled;
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: value),
@@ -115,8 +116,9 @@ class CountUpText extends StatelessWidget {
             Opacity(opacity: 0, alwaysIncludeSemantics: true, child: settled),
             Positioned(
               left: 0,
+              right: 0,
               top: 0,
-              child: ExcludeSemantics(child: Text(format(v), style: style, maxLines: 1)),
+              child: ExcludeSemantics(child: FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: Text(format(v), style: style, maxLines: 1))),
             ),
           ],
         );

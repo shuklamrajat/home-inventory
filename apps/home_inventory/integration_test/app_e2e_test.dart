@@ -69,6 +69,7 @@ void main() {
   testWidgets('30 items, photos, warranties, free limit, delete cleanup, exports', (tester) async {
     WidgetController.hitTestWarningShouldBeFatal = true;
     Motion.ambient = false; // endless decorative loops would block pumpAndSettle
+    useUsPhone(tester);
     addTearDown(() => Motion.ambient = true);
     final semantics = tester.ensureSemantics();
     final log = E2eLog('home_inventory: 30 items, photos, warranties, free limit, delete, exports', artifactRoot);

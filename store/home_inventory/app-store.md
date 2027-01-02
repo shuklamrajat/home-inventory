@@ -52,7 +52,8 @@ No account, no sign-up, and your photos and details stay on your phone.
 • Keep the receipt photo with the item, so proof of purchase is never lost
 • Enter the warranty length in months and the end date is worked out for you, even across month ends and leap years
 • The Warranties tab lists what's ending soon first, with a countdown in days
-• See at a glance which warranties are active and which have expired
+• Turn on reminders: your phone tells you a month and a week before a warranty ends
+• See which warranties are active and which have expired
 • A bar on each warranty shows how much of it has been used
 
 📄 CLAIM-READY REPORT (PRO)
@@ -62,7 +63,7 @@ No account, no sign-up, and your photos and details stay on your phone.
 • Share it straight to your insurer, your email or your cloud drive
 
 🏡 MEET HOUSETALLY
-Housetally is a little house that keeps count, so you don't have to. It's designed to feel good to use: smooth animations, rooms that fill up as you add things, and a warm dark mode for late-night counting. Prefer less movement? Housetally follows your phone's reduce-motion setting.
+Housetally is a little house that keeps count, so you don't have to. It's designed to feel good to use: smooth animations, rooms that fill up as you add things, and a warm dark mode for late-night counting.
 
 🔒 PRIVATE BY DEFAULT
 • No account and no sign-up
@@ -85,7 +86,7 @@ WHO IT'S FOR
 Homeowners and renters getting their insurance in order, families keeping track of electronics, appliances, furniture and jewellery, people moving house, landlords listing what's in a furnished let, and anyone who wants their warranties in one place.
 
 FREE AND PRO
-Housetally is free for up to 25 items, with rooms, photos, receipts and warranties. Housetally Pro adds unlimited items, the insurance PDF and CSV export and no ads: $9.99 a year after a 7-day free trial. Pro renews yearly unless cancelled at least 24 hours before the period ends; manage or cancel it in your Apple Account settings. Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Housetally is free for up to 25 items, with rooms, photos, receipts and warranties. Housetally Pro removes the ads and adds unlimited items and the insurance PDF and CSV export: $9.99 a year after a 7-day free trial. Pro renews yearly unless cancelled at least 24 hours before the period ends; manage or cancel it in your Apple Account settings. Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
 Housetally helps you keep records for insurance. It doesn't value items or guarantee a claim, so check what your insurer needs.
 ```

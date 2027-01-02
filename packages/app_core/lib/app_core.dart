@@ -31,6 +31,7 @@ export 'src/ui/brand_logo.dart';
 export 'src/ui/celebrate.dart';
 export 'src/ui/charts.dart';
 export 'src/ui/core_scenes.dart';
+export 'src/ui/big_text.dart';
 export 'src/ui/motion.dart';
 export 'src/ui/panels.dart';
 export 'src/ui/scene.dart';

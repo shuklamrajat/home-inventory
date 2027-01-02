@@ -232,7 +232,8 @@ void main() {
       );
       log.check('refused files changed nothing, on disk too', afterMistake, await state());
 
-      toPick = saved.readAsBytesSync();
+      // The same story as the first App Store version saved it.
+      toPick = Uint8List.fromList(firstVersionBackup('housetally-0.2.0.json', saved.readAsBytesSync()));
       await d.tapKey('backup-restore-file');
       await d.waitFor(find.byKey(const Key('restore-preview')));
       log.check(
