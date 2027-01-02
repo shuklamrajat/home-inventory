@@ -125,6 +125,8 @@ wait_for() { echo $(( at - $(date +%s) + 90 )); }
 # ---- Yes, then the app closed, then the reminder, then a tap.
 fresh; soon 6; seed; due
 sit allow test1Allow
+# Nothing after this means much without it, and the waits are long.
+if [ "$fails" != 0 ]; then rm -rf "$out/.dd"; held 1-not-allowed; echo "$fails" > "$out/status"; say "stopped here: it was never switched on"; exit 1; fi
 xcrun simctl terminate "$udid" "$bundle" >/dev/null 2>&1
 held 1-allowed
 want=$(date -u -r "$at" +%Y-%m-%dT%H:%MZ)

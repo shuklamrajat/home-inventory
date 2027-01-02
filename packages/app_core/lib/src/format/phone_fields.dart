@@ -56,7 +56,7 @@ class _ClockSuffixState extends State<ClockSuffix> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (!PhoneFormat.current.use24h && m != null && !says)
+        if (!PhoneFormat.current.use24h && m != null && m < 13 * 60 && !says)
           Semantics(
             button: true,
             label: m < 720 ? 'AM. Change to PM' : 'PM. Change to AM',

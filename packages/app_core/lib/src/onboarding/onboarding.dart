@@ -173,10 +173,12 @@ class _PageBody extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, box) {
         final artSize = math.min(box.maxWidth - 48, box.maxHeight * 0.58).clamp(120.0, 340.0);
-        return Padding(
+        // Scrolls when larger text needs more than the screen.
+        return Center(
+          child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 28),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
             children: [
               // The art drifts slower than the page for a bit of depth.
               Transform.translate(
@@ -209,6 +211,7 @@ class _PageBody extends StatelessWidget {
                 ),
               ),
             ],
+          ),
           ),
         );
       },

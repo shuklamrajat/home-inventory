@@ -36,6 +36,8 @@ import 'package:home_inventory/src/data/repository.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'store_photos.dart';
+
 const artifactRoot = String.fromEnvironment('ARTIFACT_DIR', defaultValue: 'test-artifacts/manual');
 
 /// Stands in for the camera: each pick is a small PNG in a new colour, so
@@ -52,6 +54,7 @@ class FakePhotoSource implements PhotoSource {
 
   @override
   Future<PickedImage?> pick({required bool camera}) async {
+    if (shotsDir.isNotEmpty && picks < 3) return PickedImage([laptopPhoto, serialPhoto, receiptPhoto][picks++], 'jpg');
     final rec = ui.PictureRecorder();
     final c = Canvas(rec);
     c.drawRect(const Rect.fromLTWH(0, 0, 160, 120), Paint()..color = _colors[picks % _colors.length]);
