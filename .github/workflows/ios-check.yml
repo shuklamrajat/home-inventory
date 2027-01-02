@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   reminders:
-    if: ${{ !endsWith(github.ref_name, '-stories') }}
+    if: ${{ !endsWith(github.ref_name, '-stories') && !endsWith(github.ref_name, '-desk') }}
     runs-on: macos-latest
     timeout-minutes: 90
     strategy:
@@ -90,7 +90,7 @@ jobs:
           if-no-files-found: warn
 
   stories:
-    if: ${{ !endsWith(github.ref_name, '-reminders') }}
+    if: ${{ !endsWith(github.ref_name, '-reminders') && !endsWith(github.ref_name, '-desk') }}
     runs-on: macos-latest
     timeout-minutes: 120
     strategy:
@@ -145,3 +145,26 @@ jobs:
           name: stories-${{ matrix.app.name }}-${{ matrix.device }}-${{ github.run_number }}
           path: out/ios
           if-no-files-found: warn
+
+  # The one-command check for a Mac at a desk, tried on a Mac that has never
+  # seen it: a branch ending -desk runs its reminders part.
+  desk:
+    if: ${{ endsWith(github.ref_name, '-desk') }}
+    runs-on: macos-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        app:
+          - { name: housetally, dir: apps/home_inventory, title: Housetally, hour: 10 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.9
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: tool/ios_reminders/mac_check.sh ${{ matrix.app.name }} ${{ matrix.app.dir }} reminders
+      - if: always()
+        run: cat tool/test-output/mac-check/*/summary.txt

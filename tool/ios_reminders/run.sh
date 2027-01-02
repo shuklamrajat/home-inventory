@@ -15,6 +15,8 @@
 #   8. Another time zone: a clock-time reminder keeps its clock time.
 #
 # Usage: tool/ios_reminders/run.sh <app> <Runner.app> <simulator name> <out dir>
+# It makes a simulator of its own and deletes it after. SIM=<udid> uses one
+# that is already there instead, and only removes this app from it first.
 # Evidence in <out dir>: pictures, what iOS stored (pending-*.txt), status.
 set -uo pipefail
 app=$1 runner=$2 device=$3 out=$4
@@ -28,10 +30,13 @@ check() { # check <what> <want> <got>
 bundle=com.studioswiddle.$app
 
 runtime=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; r=[x for x in json.load(sys.stdin)['runtimes'] if x.get('isAvailable') and x['name'].startswith('iOS')]; print(max(r,key=lambda x:[int(n) for n in x['version'].split('.')])['identifier'])")
-udid=$(xcrun simctl create "reminders-$app" "$device" "$runtime") || exit 1
-trap 'xcrun simctl shutdown "$udid" >/dev/null 2>&1; xcrun simctl delete "$udid" >/dev/null 2>&1' EXIT
+if [ -n "${SIM:-}" ]; then udid=$SIM
+else
+  udid=$(xcrun simctl create "reminders-$app" "$device" "$runtime") || exit 1
+  trap 'xcrun simctl shutdown "$udid" >/dev/null 2>&1; xcrun simctl delete "$udid" >/dev/null 2>&1' EXIT
+fi
 data="$HOME/Library/Developer/CoreSimulator/Devices/$udid/data"
-boot() { xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b >/dev/null; }
+boot() { xcrun simctl boot "$udid" 2>/dev/null; xcrun simctl bootstatus "$udid" -b >/dev/null; }
 boot
 say "$app on $device, $runtime, $(date '+%Y-%m-%d %H:%M %Z')"
 
@@ -107,12 +112,15 @@ case $app in
     gone() { sql "update shifts set \"end\"=$now;"; } ;;
   stashbird)
     title='It’s time' opens='Start' never='pump|milk|breast|baby|session|stash'
-    seed() { pref pump.day_interval_min -int 180; pref pump.night_interval_min -int 180; }
+    seed() { pref pump.day_interval_min -int 180; pref pump.night_interval_min -int 180; pref pump.remind_at_night -bool true; } # so it can run at any hour
     due() { local e=$(( at - 10800 )); sql "delete from sessions; insert into sessions(id,start_ms,end_ms,day,left_tenths,right_tenths,created_ms,updated_ms) values(1,$((e - 1200))000,${e}000,'$(date -r "$e" +%Y-%m-%d)',900,850,${e}000,${e}000);"; }
     gone() { sql "delete from sessions;"; } ;;
   glowshelf)
     title='Evening routine' opens='Cleanser'
-    seed() { sql "insert into products(id,name,area,category,status,created_at) values(1,'Cleanser','skincare','cleanser','inUse',${now}000); insert into routines(id,name,time_of_day,created_at) values(1,'Evening','evening',${now}000); insert into routine_steps(routine_id,product_id) values(1,1);"; }
+    # An evening routine set between midnight and 5 AM belongs to the day
+    # before; a check running that late uses one without a part of the day.
+    part=evening; h=$(date +%-H); { [ "$h" -ge 22 ] || [ "$h" -lt 5 ]; } && part=any
+    seed() { sql "insert into products(id,name,area,category,status,created_at) values(1,'Cleanser','skincare','cleanser','inUse',${now}000); insert into routines(id,name,time_of_day,created_at) values(1,'Evening','$part',${now}000); insert into routine_steps(routine_id,product_id) values(1,1);"; }
     due() { sql "delete from usage_log; update routines set reminder_minute=$(( $(date -r "$at" +%-H) * 60 + $(date -r "$at" +%-M) ));"; }
     gone() { sql "insert into usage_log(product_id,day,routine_id,created_at) values(1,'$(date -r "$at" +%Y-%m-%d)',1,${now}000);"; } ;;
   wrenchnote)

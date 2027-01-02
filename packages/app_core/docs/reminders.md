@@ -76,3 +76,24 @@ Tapping a notification opens the app where the reminder can be acted on
 17. **Someone stops using the app.** Repeating reminders are planned two weeks ahead, one by one, so an unused app goes quiet by itself.
 18. **Just opened.** The data takes a moment to read. An empty plan in that moment must not clear what the phone holds or shows.
 19. **A form half filled in when a notification is tapped.** The form stays; nothing typed is lost.
+
+## Checking it on a real iOS
+
+On a Mac, from the repository's root, with a clean checkout of the branch:
+
+    tool/ios_reminders/mac_check.sh stashbird apps/pump_log
+    tool/ios_reminders/mac_check.sh glowshelf apps/beauty_shelf
+
+One after the other, not side by side: both use the same iPhone 17 and 13-inch
+iPad Pro simulators already on the Mac. Reminders run first, then every story
+on the iPhone, then on the iPad. Add `reminders`, `iphone` or `ipad` to run
+one part. Needs Flutter, Xcode and Python 3; downloads nothing and stops with
+a message if a package is missing. Don't use the simulator while it runs. It
+removes this app and its test data from the simulator first.
+
+Read `tool/test-output/mac-check/<app>/summary.txt`. `reminders/` holds the
+pictures: `1_card_first`, `2_ios_asks`, `killed_1_shown`, `killed_2_opened`,
+`restarted_1_shown`, `denied_2_app_says_so` to `denied_5_back`, and
+`pending-*.txt`, which is what iOS itself was holding. The words on the lock
+screen are in `killed.txt`. For a step that failed, `<step>.log` and
+`<step>-failed.png` show what was on screen.
