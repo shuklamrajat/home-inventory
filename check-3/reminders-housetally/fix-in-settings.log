@@ -1,0 +1,52 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/home-inventory/home-inventory/out/.dd/Build/Products/ReminderProof_iphonesimulator26.5-arm64.xctestrun -destination id=74A742FD-F87B-48E6-98AF-0431E340DEF2 "-only-testing:ReminderProof/ReminderProof/test2FixInSettings"
+
+2027-01-02 10:04:25.438 xcodebuild[57534:162693] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-02 10:04:25.583 xcodebuild[57534:162693] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-02 10:04:25.852 xcodebuild[57534:162693] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:74A742FD-F87B-48E6-98AF-0431E340DEF2, OS:26.5, name:reminders-housetally }
+{ platform:iOS Simulator, arch:x86_64, id:74A742FD-F87B-48E6-98AF-0431E340DEF2, OS:26.5, name:reminders-housetally }
+2027-01-02 10:04:35.067 xcodebuild[57534:162693] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-02 10:04:35.336 xcodebuild[57534:162693] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-02 10:04:46.332410+0600 ReminderProof-Runner[58703:165533] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-02 10:04:55.033.
+Test Suite 'ReminderProof.xctest' started at 2027-01-02 10:04:55.042.
+Test Suite 'ReminderProof' started at 2027-01-02 10:04:55.046.
+Test Case '-[ReminderProof.ReminderProof test2FixInSettings]' started.
+    t =     0.05s Start Test at 2027-01-02 10:04:55.092
+    t =     0.37s Set Up
+    t =     0.38s Open com.studioswiddle.housetally
+    t =     0.43s     Launch com.studioswiddle.housetally
+    t =     0.43s         Terminate com.studioswiddle.housetally:56748
+objc[58703]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10afd8310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10af3c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     2.88s         Setting up automation session
+    t =     3.89s         Wait for com.studioswiddle.housetally to idle
+    t =    17.53s Waiting 3.0s for Any (First Match) to exist
+    t =    18.61s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    18.62s         Checking existence of `Any (First Match)`
+    t =    18.70s Checking existence of `Any (First Match)`
+    t =    18.74s Find the Any (First Match)
+    t =    18.91s Checking existence of `"Settings" Button`
+    t =    19.01s Find the "Settings" Button
+    t =    19.21s Checking existence of `"Settings" Button`
+    t =    19.25s Find the "Settings" Button
+    t =    19.67s Checking existence of `"Settings" Button`
+    t =    19.69s Find the "Settings" Button
+    t =    19.76s Checking existence of `"Settings" Button`
+    t =    19.80s Find the "Settings" Button
+    t =    19.91s Checking existence of `"Settings" Button`
+    t =    19.95s Find the "Settings" Button
+    t =    20.07s Checking existence of `"Settings" Button`
+    t =    20.10s Find the "Settings" Button
+    t =    20.28s Checking existence of `"Settings" Button`
+    t =    20.30s Find the "Settings" Button
+    t =    20.56s Checking existence of `"Settings" Button`
+    t =    20.59s Tap "Settings" Button
+    t =    20.59s     Wait for com.studioswiddle.housetally to idle
+    t =    20.60s     Find the "Settings" Button
+    t =    20.64s     Check for interrupting elements affecting "Settings" Button
+    t =    20.99s     Synthesize event
+    t =    21.39s     Wait for com.studioswiddle.housetally to idle
+    t =    23.57s Waiting 5.0s for Any (First Match) to exist

@@ -1,0 +1,11 @@
+housetally on iPhone 17, com.apple.CoreSimulator.SimRuntime.iOS-26-5, 2027-01-02 09:44 +06
+PASS allow
+PASS iOS holds it for the right minute (2027-01-02T04:00Z)
+PASS open-four-times
+PASS opening the app again never doubles one (1)
+PASS app-killed
+PASS edited
+PASS an edit moves it (2027-01-03T04:00Z)
+PASS gone
+PASS nothing left about it (0)
+PASS deny
